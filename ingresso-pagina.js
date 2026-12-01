@@ -61,8 +61,9 @@ async function main() {
   const turma = por[m.turmaId] || {};
   const cfg = por.config || {};
 
-  const evento = turma.nome || curso.nome || 'Evento';
+  const evento = curso.nome || turma.nome || 'Evento';
   const linhas = [];
+  if (turma.nome && turma.nome !== evento && !turma.nome.toLowerCase().includes(evento.toLowerCase())) linhas.push(turma.nome);
   if (turma.data) {
     const d = new Date(turma.data + 'T12:00:00');
     const dia = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });

@@ -41,7 +41,11 @@ const ehEvento = (m) => { const c = GE.porId('curso', m.cursoId); return !!c && 
 const linkIngresso = (cod) => `${location.origin}/i/${cod}`;
 const quando = (iso) => { const d = new Date(iso); return `${d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`; };
 const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-const nomeEvento = (m) => { const t = GE.porId('turma', m.turmaId); return t?.nome || GE.nomeCurso(m.cursoId); };
+const nomeEvento = (m) => {
+  const c = GE.nomeCurso(m.cursoId);
+  const t = GE.porId('turma', m.turmaId)?.nome || '';
+  return t && !normaliza(t).includes(normaliza(c)) ? `${c} (${t})` : c;
+};
 
 function situacao(m) {
   if (m.status === 'cancelada') return { k: 'cancelado', t: 'Matrícula cancelada', tag: 'atrasado' };
