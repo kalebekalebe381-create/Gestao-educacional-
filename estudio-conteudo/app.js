@@ -20,6 +20,17 @@
     try { var d = JSON.parse(localStorage.getItem(CHAVE)); if (d && d.clientes) return d; } catch (e) {}
     return novoEstado();
   }
+  (function () {
+    if (D.equipeInicial) return;
+    D.equipe = D.equipe || [];
+    if (!D.equipe.some(function (e) { return e.cliente === 'c1'; })) {
+      ['Luckas', 'Eduardo', 'Ramses', 'Antonio', 'Wemdel', 'Sanglard', 'Joao', 'Wemerson'].forEach(function (n, k) {
+        D.equipe.push({ id: 'eq' + k + Date.now().toString(36), cliente: 'c1', nome: n, whats: '', rosto: true, especialidade: '' });
+      });
+    }
+    D.equipeInicial = 1;
+    try { localStorage.setItem(CHAVE, JSON.stringify(D)); } catch (e) {}
+  })();
   function salvar() { localStorage.setItem(CHAVE, JSON.stringify(D)); agendarNuvem(); }
 
   // ---------- nuvem (cópia automática no Supabase) ----------
@@ -533,7 +544,16 @@
     var seta = function (id, rot, path) { return '<button class="seta" id="' + id + '" aria-label="' + rot + '"><svg viewBox="0 0 24 24"><path d="' + path + '"/></svg></button>'; };
     return '<h2>Stories da semana</h2><div class="sub">Um quadro fixo pra cada dia. Sempre o mesmo, toda semana, pra virar costume de quem segue.</div>' +
       '<div class="card story-sem">' + seta('sAnt', 'Semana anterior', 'M15 6l-6 6 6 6') + '<div style="text-align:center"><b>' + dataCurta(storySeg) + ' a ' + dataCurta(somaDias(storySeg, 6)) + '</b><div class="sub" style="margin:0">' + n + ' de 7 postados</div></div>' + seta('sProx', 'Próxima semana', 'M9 6l6 6-6 6') + '</div>' +
-      (storySeg !== segundaDe(h) ? '<button class="link" id="sHoje" style="margin:0 0 8px">Voltar pra esta semana</button>' : '') + cards;
+      (storySeg !== segundaDe(h) ? '<button class="link" id="sHoje" style="margin:0 0 8px">Voltar pra esta semana</button>' : '') + cards + bancoStories();
+  }
+  var storyTipo = '';
+  function bancoStories() {
+    var B = window.STORY_BANCO || []; if (!B.length) return '';
+    if (!storyTipo) storyTipo = B[0].tipo;
+    var g = B.find(function (x) { return x.tipo === storyTipo; }) || B[0];
+    return '<h3 id="bancoStories">Banco de stories</h3><div class="sub">Textos prontos pra copiar e postar. Na caixinha, você mesmo pode responder as perguntas da lista.</div>' +
+      '<div class="filtros">' + B.map(function (x) { return '<button data-stipo="' + esc(x.tipo) + '" class="' + (x.tipo === g.tipo ? 'ativo' : '') + '">' + esc(x.tipo) + '</button>'; }).join('') + '</div>' +
+      g.textos.map(function (t, n) { return '<div class="card story-item"><span>' + esc(t) + '</span><button class="btn peq" data-stxt="' + n + '">Copiar</button></div>'; }).join('');
   }
 
   function telaEventos() {
@@ -718,6 +738,8 @@
     on('#qIdeias', function () { ir('ideias'); });
     $$('[data-sok]', r).forEach(function (el) { el.onchange = function () { var f = storiesFeitos(storySeg); if (el.checked) f[el.dataset.sok] = 1; else delete f[el.dataset.sok]; salvar(); render(); }; });
     $$('[data-scopia]', r).forEach(function (el) { el.onclick = function () { var q = STORIES.find(function (x) { return String(x.dow) === el.dataset.scopia; }); copiar(q.ex); }; });
+    $$('[data-stipo]', r).forEach(function (el) { el.onclick = function () { storyTipo = el.dataset.stipo; render(); var b = $('#bancoStories'); if (b) b.scrollIntoView(); }; });
+    $$('[data-stxt]', r).forEach(function (el) { el.onclick = function () { var g = (window.STORY_BANCO || []).find(function (x) { return x.tipo === storyTipo; }); if (g) copiar(g.textos[+el.dataset.stxt]); }; });
     on('#sAnt', function () { storySeg = somaDias(storySeg, -7); render(); });
     on('#sProx', function () { storySeg = somaDias(storySeg, 7); render(); });
     on('#sHoje', function () { storySeg = ''; render(); });

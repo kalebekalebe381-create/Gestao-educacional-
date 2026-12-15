@@ -19,3 +19,5 @@
 .story-ok{display:flex;align-items:center;gap:8px;margin:0;color:var(--tinta);font-weight:600;font-size:14px}
 .story-ok input{width:22px;height:22px;margin:0}
 .nav button span{font-size:10.5px}
+.story-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px}
+.story-item span{flex:1;font-size:14.5px}
