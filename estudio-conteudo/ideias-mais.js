@@ -8,15 +8,15 @@
   }
   f('O Festival de Prêmios tá rolando!', '"Tá valendo! O Festival de Prêmios começou."',
     ['Barbeiro animado de frente pra câmera.', 'Mostra os prêmios em cima da bancada.', 'Fala como participa em uma frase.', 'Aponta pro link da bio.'],
-    'Tá valendo! O Festival de Prêmios da Inova já começou. Tem moto elétrica, cafeteira, brindes, procedimentos e muito mais. Pra participar é só fazer a partir de R$ 200 em serviços aqui na Inova. Corre que vai até [data].',
-    'O Festival de Prêmios tá rolando! Como participar: a partir de R$ 200 em serviços aqui na Inova você já concorre. Vai até [data].');
+    'Tá valendo! O Festival de Prêmios da Inova já começou. Tem moto elétrica, cafeteira, brindes, procedimentos e muito mais. Fez a partir de R$ 200 em serviços aqui na Inova, já gira a roleta. Corre que vai até [data].',
+    'O Festival de Prêmios tá rolando! Como participar: a partir de R$ 200 em serviços aqui na Inova você já gira a roleta e concorre aos prêmios. Vai até [data].');
   f('Como participar em 15 segundos', '"Quer ganhar? Presta atenção que é rapidinho."',
     ['Texto na tela: 1, 2, 3.', 'Barbeiro mostra cada passo com a mão.', 'Prêmio aparece no final.'],
     'Pra participar do Festival é simples: um, [passo 1]. Dois, [passo 2]. Três, [passo 3]. Pronto, já tá concorrendo.',
     'Três passos e você já tá concorrendo. Salva pra não esquecer.');
   f('Prêmio do dia', '"Olha o que você pode levar pra casa."',
     ['Close do prêmio girando na mão.', 'Barbeiro fala o que é.', 'Lembra como participa.'],
-    'Esse aqui é um dos prêmios do Festival: [prêmio]. Quer levar? É só fazer a partir de R$ 200 em serviços aqui na Inova. Amanhã eu mostro outro.',
+    'Esse aqui é um dos prêmios do Festival: [prêmio]. Quer levar? É só fazer a partir de R$ 200 em serviços aqui na Inova e girar a roleta. Amanhã eu mostro outro.',
     'Prêmio do dia no Festival de Prêmios Inova. Qual você quer ganhar?');
   f('Unboxing dos prêmios', '"Chegaram os prêmios do Festival!"',
     ['Caixa fechada na bancada.', 'Abrindo devagar.', 'Cada prêmio aparecendo.', 'Equipe reagindo.'],
@@ -40,7 +40,7 @@
     'Marca o amigo que vem com você no Festival.');
   f('Faltam X dias pra acabar', '"Atenção: o Festival tá acabando."',
     ['Número grande na tela.', 'Prêmios na bancada.', 'Barbeiro chama com urgência.'],
-    'Faltam só [X] dias pro Festival de Prêmios acabar. Se você ainda não tá participando, é agora: a partir de R$ 200 em serviços aqui na Inova você já concorre.',
+    'Faltam só [X] dias pro Festival de Prêmios acabar. Se você ainda não tá participando, é agora: a partir de R$ 200 em serviços aqui na Inova você já gira a roleta e concorre aos prêmios.',
     'Últimos dias do Festival de Prêmios. Não fica de fora.');
   f('Bastidores: separando os prêmios', '"Olha a gente separando os prêmios."',
     ['Mesa com os prêmios.', 'Equipe organizando e embalando.', 'Laço, sacola, etiqueta.'],
@@ -63,6 +63,23 @@
     'Barbeiro: "Parabéns, [nome]! Você ganhou [prêmio] no Festival de Prêmios da Inova!"',
     'Parabéns ao ganhador! Obrigado a todos que participaram.');
 
+  f('Girando a roleta', '"Ele fez R$ 200 em serviços e olha o que ganhou na roleta."',
+    ['Cliente de frente pra roleta, depois do serviço.', 'Close na roleta girando (deixa o suspense).', 'Reação do cliente quando para.', 'Barbeiro fala a regra pra câmera.'],
+    '"Fez a partir de R$ 200 em serviços aqui na Inova, você gira a roleta e ganha na hora: desconto ou procedimento, aqui na barbearia ou na Inova Mulher. Vem girar a sua!"',
+    'Fez a partir de R$ 200 em serviços? Gira a roleta e ganha na hora! Festival de Prêmios Inova.');
+  f('Presente pra ela na Inova Mulher', '"Você corta o cabelo e quem ganha é ela."',
+    ['Barbeiro de frente pra câmera, tom de quem conta um segredo.', 'Mostra a roleta.', 'Corta pra fachada ou espaço da Inova Mulher.', 'Fecha com o barbeiro piscando pra câmera.'],
+    '"Sabia que no nosso Festival o prêmio da roleta pode ser pra sua esposa, sua namorada ou sua mãe? Tem procedimento na Inova Mulher também. Você se cuida e ainda leva presente pra ela."',
+    'Você se cuida e ela ganha também. Na roleta do Festival tem procedimento na Inova Mulher pra esposa, namorada ou mãe.');
+  f('Marca quem você levaria', '"Se você ganhar na roleta, quem vai na Inova Mulher com o presente?"',
+    ['Barbeiro faz a pergunta olhando pra câmera.', 'Mostra a roleta parando num procedimento da Inova Mulher.', 'Texto na tela: marca ela aqui.'],
+    '"Se você tirar um procedimento da Inova Mulher na roleta, pra quem vai ser o presente? Mãe, esposa ou namorada? Marca ela aqui nos comentários."',
+    'Marca aqui quem ganharia o presente da roleta. Festival de Prêmios Inova.');
+  f('Reações na roleta', '"As melhores reações da roleta essa semana."',
+    ['Sequência rápida de 3 a 5 clientes girando a roleta (pede autorização pra filmar).', 'Corta no momento que a roleta para.', 'Fecha com o texto: a próxima é a sua.'],
+    'Sem fala, só a música e as reações. No final, texto: "Fez R$ 200 em serviços? Gira a roleta."',
+    'Cada giro, uma surpresa! A partir de R$ 200 em serviços, você gira a roleta do Festival.');
+
   var B = window.STORY_BANCO || (window.STORY_BANCO = []);
   function grupo(t) { var g = B.find(function (x) { return x.tipo === t; }); if (!g) { g = { tipo: t, textos: [] }; B.push(g); } return g; }
 
@@ -78,14 +95,18 @@
   ];
 
   grupo('Festival (stories)').textos = [
-    'O Festival de Prêmios tá rolando! Como participar: a partir de R$ 200 em serviços aqui na Inova você já concorre.',
+    'O Festival de Prêmios tá rolando! Como participar: a partir de R$ 200 em serviços aqui na Inova você já gira a roleta e concorre aos prêmios.',
     'Prêmio do dia: [prêmio]. Quer levar?',
     'Faltam [X] dias pro fim do Festival.',
     'Enquete: qual prêmio você quer? moto elétrica ou cafeteira',
     'Caixinha: tem dúvida sobre o Festival? Pergunta aqui.',
     'Quantos cupons você já tem? (slider)',
     'Sorteio dia [data] às [hora]. Ativa o lembrete.',
-    'Olha quem tá participando! (repost de cliente)'
+    'Olha quem tá participando! (repost de cliente)',
+    'Vídeo curto da roleta girando: "O que será que ele ganhou?" (resposta no story seguinte)',
+    'Enquete: se você ganhasse um procedimento na Inova Mulher, dava pra quem? Mãe / Esposa / Namorada',
+    'Fez R$ 200 em serviços? Gira a roleta e ganha desconto ou procedimento na hora.',
+    'Presente pra ela: na roleta tem procedimento na Inova Mulher. Marca ela aqui.'
   ];
 
   var dr = grupo('Dica rápida'); dr.reels = true;

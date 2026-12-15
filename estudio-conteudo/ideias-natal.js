@@ -14,7 +14,7 @@
    "Mostra os prêmios (ou caixa fechada de suspense)",
    "Fala a data: [data do festival]"
   ],
-  "fala": "\"Atenção, clientes Inova! Chegou o nosso Festival de Prêmios! Tem moto elétrica, cafeteira, brindes, procedimentos e muito mais. A partir de R$ 200 em serviços você já concorre. Vem pra Inova!\"",
+  "fala": "\"Atenção, clientes Inova! Chegou o nosso Festival de Prêmios! Tem moto elétrica, cafeteira, brindes, procedimentos e muito mais. A partir de R$ 200 em serviços você já gira a roleta e concorre aos prêmios. Vem pra Inova!\"",
   "legenda": "Fica ligado e ativa o sininho.",
   "dica": "Troque o que está entre colchetes pela informação real do Festival antes de gravar."
  },
@@ -36,10 +36,10 @@
   "titulo": "Como participar do Festival de Prêmios",
   "gancho": "\"Quer ganhar? Presta atenção.\"",
   "cenas": [
-   "Barbeiro explica a regra: a partir de R$ 200 em serviços na Inova, já concorre",
+   "Barbeiro explica a regra: a partir de R$ 200 em serviços na Inova, já gira a roleta",
    "Mostra os prêmios de novo"
   ],
-  "fala": "\"Pra participar do Festival de Prêmios é muito simples: a partir de R$ 200 em serviços aqui na Inova, você já concorre aos prêmios. Tem moto elétrica, cafeteira, brindes e procedimentos. Bora?\"",
+  "fala": "\"Pra participar do Festival de Prêmios é muito simples: a partir de R$ 200 em serviços aqui na Inova, você já gira a roleta e concorre aos prêmios. Tem moto elétrica, cafeteira, brindes e procedimentos. Bora?\"",
   "legenda": "Corre que ainda dá tempo.",
   "dica": "Troque o que está entre colchetes pela informação real do Festival antes de gravar."
  },
