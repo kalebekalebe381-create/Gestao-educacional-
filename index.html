@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coleção Inova 3.0 · Livros Inova</title>
+<meta name="claude:search" content="Landing page de vendas da Coleção Inova 3.0, uma coleção de 30 livros para profissionais de barbearia organizados em 8 eixos. O visitante toca em cada eixo para abrir os livros com suas capas e lê o pitch de cada livro, com as competências que ele desenvolve. Visual escuro com verde-água, capas neon e o hexágono do Método GTAV². Catálogo de livros, vitrine editorial, página de oferta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--bg2:#0d0f0f;--card:#141716;--line:#262a29;--ink:#f3f6f5;--mut:#a7b1ae;--aqua:#02dbca;--teal:#04817b;--deep:#00534f;--gold:#d9b25c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+h2{font-size:clamp(28px,5vw,46px)}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.sec{padding:clamp(56px,9vw,104px) 0}
+.kick{color:var(--aqua);font-weight:600;font-size:14px;margin-bottom:10px}
+.lead{color:var(--mut);font-size:17px;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--aqua);color:#032421;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #3a403e}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.86);backdrop-filter:blur(10px);border-bottom:1px solid #161918}
+.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:.02em}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--aqua),var(--deep));display:grid;place-items:center;font-style:normal;color:#022;font-size:15px}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--mut);letter-spacing:0;line-height:1}
+.menu{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--mut)}
+.menu a{text-decoration:none}.menu a:hover{color:var(--ink)}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:860px){.menu{display:none}.top .btn{margin-left:auto}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio"><i>i</i><span>INOVA<small>Instituto Inova</small></span></a>
+  <nav class="menu"><a href="#eixos">Eixos</a><a href="#metodo">Método GTAV²</a><a href="#competencias">Competências</a><a href="#livros">Livros</a><a href="#oferta">Coleção</a></nav>
+  <a class="btn" href="#oferta">Quero a coleção</a>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(80% 70% at 85% 30%,rgba(2,219,202,.16),transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(4,129,123,.18),transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:28px;padding-bottom:40px}
+.hero .eb{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--aqua);font-weight:600;border:1px solid rgba(2,219,202,.35);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(38px,7.4vw,72px);margin-top:14px;letter-spacing:-.01em}
+.hero h1 span{display:block;font-size:.42em;font-weight:600;color:var(--mut);margin-top:6px;letter-spacing:0}
+.hero .kill{font-size:clamp(16px,2.2vw,20px);margin-top:14px;max-width:34ch;font-weight:500}
+.hero .kill b{color:var(--aqua);font-weight:700}
+.axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.ax{--c:#04817b;position:relative;text-align:left;border:1px solid color-mix(in srgb,var(--c) 55%,#000);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 34%,#050505),#0b0c0c 75%);color:var(--ink);border-radius:14px;padding:10px 10px 11px;min-height:92px;cursor:pointer;font:inherit;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,box-shadow .2s}
+.ax:hover{transform:translateY(-3px);box-shadow:0 10px 30px -10px var(--c)}
+.ax .n{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--c) 45%,#fff)}
+.ax .t{font-size:13px;font-weight:700;line-height:1.15}
+.ax .q{font-size:11px;color:var(--mut)}
+.ax::after{content:"";position:absolute;right:10px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 2px var(--c)}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.fan{position:relative;height:520px}
+.fan img{position:absolute;width:52%;border-radius:10px;box-shadow:0 30px 60px -20px #000,0 0 0 1px #222;transition:transform .4s}
+.fan img:nth-child(1){left:2%;top:60px;transform:rotate(-9deg)}
+.fan img:nth-child(2){left:24%;top:10px;z-index:2}
+.fan img:nth-child(3){left:46%;top:70px;transform:rotate(8deg)}
+.fan:hover img:nth-child(1){transform:rotate(-12deg) translateX(-12px)}
+.fan:hover img:nth-child(3){transform:rotate(11deg) translateX(12px)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:18px}.fan{display:none}}
+@media(max-width:420px){.ax{min-height:82px;padding:8px}.ax .t{font-size:11.5px}.ax .q{font-size:10px}.axes{gap:7px}}
+</style>
+<section class="hero" id="inicio"><div class="wrap">
+  <div>
+    <span class="eb">Instituto Inova · Método GTAV²</span>
+    <h1>Coleção Inova 3.0<span>Livros Inova · 30 livros em 8 eixos</span></h1>
+    <p class="kill">O conhecimento começa nos livros. Cada livro forma uma <b>competência</b>, as competências formam o seu <b>currículo</b> — e o seu currículo <b>conquista o sucesso e a sua independência financeira</b>.</p>
+    <div class="axes" id="eixos"></div>
+    <div class="cta"><a class="btn" href="#livros">Conhecer os livros</a><a class="btn ghost" href="#metodo">O Método GTAV²</a></div>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <img src="capas/livro-06.jpg" alt=""><img src="capas/livro-13.jpg" alt=""><img src="capas/livro-25.jpg" alt="">
+  </div>
+</div></section>
+
+<style>
+.nums{border-block:1px solid #161918;background:var(--bg2)}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:22px}
+.nums div b{display:block;font-size:clamp(28px,5vw,42px);font-weight:800;color:var(--aqua);line-height:1}
+.nums div span{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.nums .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="nums"><div class="wrap">
+  <div><b>30</b><span>livros Inova</span></div>
+  <div><b>8</b><span>eixos de formação</span></div>
+  <div><b>6</b><span>pilares do Método GTAV²</span></div>
+  <div><b>11</b><span>anos de barbearia escola</span></div>
+</div></div>
+
+<style>
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px;counter-reset:s}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px}
+.step svg{width:34px;height:34px;color:var(--aqua)}
+.step h3{font-size:18px;margin-top:12px}
+.step p{font-size:14px;color:var(--mut);margin-top:6px}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--aqua);font-weight:800;z-index:1}
+.step:last-child{background:linear-gradient(150deg,var(--deep),#0a1f1d);border-color:var(--teal)}
+@media(max-width:860px){.road{grid-template-columns:1fr}.step:not(:last-child)::after{content:"↓";right:auto;left:24px;top:auto;bottom:-20px;transform:none}}
+</style>
+<section class="sec"><div class="wrap">
+  <p class="kick">A jornada do Profissional 3.0</p>
+  <h2>Do livro à liberdade financeira</h2>
+  <p class="lead">Conhecimento só vira dinheiro quando vira prática. A Coleção Inova foi desenhada como um currículo: cada eixo desenvolve um grupo de competências, e o conjunto forma o profissional completo que o mercado disputa.</p>
+  <div class="road">
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><h3>Livro</h3><p>Conteúdo simples, direto e prático, escrito por quem vive a barbearia.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="m8.5 12.5-1.5 8.5 5-3 5 3-1.5-8.5"/></svg><h3>Competência</h3><p>Cada livro entrega habilidades que você aplica no próximo cliente.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h3>Currículo</h3><p>As competências viram o seu PPP: prova do que você sabe fazer.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg><h3>Sucesso</h3><p>Agenda cheia, ticket maior, clientes que voltam e indicam.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><h3>Independência</h3><p>Renda previsível, reserva e liberdade para escolher o seu caminho.</p></div>
+  </div>
+</div></section>
+
+<style>
+.met{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.met .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}.met .lead+.lead{margin-top:10px}
+.hex{width:100%;max-width:440px;margin:0 auto;display:block}
+.hex text{font-family:Poppins,sans-serif}
+.pil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.pil div{--c:#fff;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pil b{display:flex;align-items:center;gap:8px;font-size:17px}
+.pil b::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.pil p{font-size:14px;color:var(--mut);margin-top:6px}
+.pil small{display:block;font-size:12px;color:color-mix(in srgb,var(--c) 50%,#fff);margin-top:8px;font-weight:600}
+@media(max-width:900px){.met .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.pil{grid-template-columns:1fr}}
+</style>
+<section class="sec met" id="metodo"><div class="wrap">
+  <svg class="hex" id="hex" viewBox="0 0 400 400" role="img" aria-label="Hexágono do Método GTAV² com os seis pilares ao redor do Profissional 3.0"></svg>
+  <div>
+    <p class="kick">A metodologia por trás da coleção</p>
+    <h2>Método GTAV²</h2>
+    <p class="lead">O Método GTAV² é a metodologia do Instituto Inova para formar o Profissional 3.0: Gestão, Técnica, Tecnologia, Atendimento, Visagismo e Vendas. São seis pilares que trabalham juntos, e o ² mostra isso: um pilar não se soma ao outro, ele potencializa o outro.</p>
+    <p class="lead">Quem domina a técnica mas não sabe atender perde o cliente. Quem atende bem mas não sabe vender deixa dinheiro na mesa. Quem vende mas não faz gestão não guarda o que ganha. O GTAV² fecha esse ciclo, e cada eixo da Coleção Inova 3.0 desenvolve um dos pilares, com você no centro.</p>
+    <div class="pil" id="pil"></div>
+  </div>
+</div></section>
+
+<style>
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.cp{--c:#04817b;display:flex;flex-direction:column;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 22%,#0b0c0c),#0c0d0d 60%);border:1px solid color-mix(in srgb,var(--c) 45%,#1b1d1d);border-radius:18px;padding:20px}
+.cp .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cp .h span{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--c) 45%,#fff)}
+.cp .h em{font-style:normal;font-size:12px;color:var(--mut)}
+.cp h3{font-size:19px;margin-top:6px}
+.cp .pl{font-size:12px;color:var(--mut);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,#121414);border:1px solid color-mix(in srgb,var(--c) 40%,#222)}
+.cp ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:4px;font-size:13px}
+.cp ul button{all:unset;cursor:pointer;color:#d5dbd9}
+.cp ul button:hover{color:var(--ink);text-decoration:underline}
+.cp ul button:focus-visible{outline:2px solid var(--aqua)}
+.cp .go{margin-top:auto;padding-top:16px}
+.cp .go button{min-height:44px;width:100%;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 60%,#333);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.cp .go button:hover{background:color-mix(in srgb,var(--c) 30%,transparent)}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="competencias"><div class="wrap">
+  <p class="kick">Habilidades, skills e competências</p>
+  <h2>O que você domina em cada eixo</h2>
+  <p class="lead">Quatro eixos de base, quatro eixos de expansão. Toque no nome de um livro para ver o pitch completo.</p>
+  <div class="grid4" id="comp"></div>
+</div></section>
+
+<style>
+.lv{background:var(--bg2)}
+.eix{margin-top:52px}
+.eix>header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.eix>header i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c)}
+.eix>header h3{font-size:clamp(20px,3vw,26px)}
+.eix>header p{color:var(--mut);font-size:14px;flex-basis:100%}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;margin-top:20px}
+.bk{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.bk:focus-visible{outline:3px solid var(--aqua);outline-offset:4px;border-radius:12px}
+.cv{--c:#04817b;position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#050505;box-shadow:0 18px 40px -18px #000,0 0 0 1px #202322;transition:transform .25s,box-shadow .25s}
+.bk:hover .cv{transform:translateY(-4px);box-shadow:0 24px 40px -16px var(--c),0 0 0 1px var(--c)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12% 9% 9%;background:radial-gradient(60% 45% at 50% 42%,color-mix(in srgb,var(--c) 70%,transparent),transparent 70%),#050505}
+.ph .tp{font-size:9px;font-weight:600;letter-spacing:.14em;color:#e8ecea;display:flex;gap:6px;align-items:center;width:100%;justify-content:center}
+.ph .tp::before,.ph .tp::after{content:"";height:1px;flex:1;background:#ffffff66}
+.ph .orb{margin:auto 0;width:46%;aspect-ratio:1;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 40%,#fff);box-shadow:0 0 24px 4px var(--c),inset 0 0 24px var(--c);display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
+.ph .tt{font-weight:800;font-size:13px;line-height:1.15;text-transform:uppercase}
+.ph .st{font-size:9px;color:#c9d0ce;margin-top:6px;line-height:1.3}
+.ph .soon{position:absolute;top:8px;right:8px;font-size:9px;background:#ffffff1a;padding:2px 7px;border-radius:99px;color:#ddd}
+.bk .nm{font-size:14px;font-weight:600;line-height:1.3}
+.bk .nm small{display:block;color:var(--mut);font-weight:500;font-size:12px;margin-top:2px}
+@media(max-width:480px){.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+</style>
+<section class="sec lv" id="livros"><div class="wrap">
+  <p class="kick">Livro a livro</p>
+  <h2>Os 30 livros da coleção</h2>
+  <p class="lead">Toque em qualquer capa para ver o que o livro ensina, as competências que entram no seu currículo e para quem ele foi escrito. Capas em produção aparecem com a arte provisória na cor do livro.</p>
+  <div id="cat"></div>
+</div></section>
+
+<style>
+.off .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.price{display:grid;gap:14px}
+.pc{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px}
+.pc.hi{border-color:var(--aqua);background:linear-gradient(150deg,#06302c,#0b1312 70%);box-shadow:0 20px 60px -30px var(--aqua)}
+.pc h3{font-size:18px}
+.pc .v{font-size:clamp(34px,6vw,50px);font-weight:800;line-height:1.05;margin-top:8px}
+.pc .v small{font-size:15px;color:var(--mut);font-weight:500}
+.pc p{color:var(--mut);font-size:14px;margin-top:6px}
+.pc .sv{display:inline-block;margin-top:12px;background:var(--aqua);color:#032421;font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px}
+.bars{display:grid;gap:9px;margin-top:22px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.bar .tr{height:12px;border-radius:99px;background:#191c1b;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:99px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.bar b{font-weight:600;color:var(--mut);font-size:12px;white-space:nowrap}
+@media(max-width:900px){.off .wrap{grid-template-columns:1fr}}.tv{border:1px solid var(--teal);border-radius:18px;padding:22px;background:radial-gradient(90% 80% at 100% 0%,rgba(2,219,202,.18),transparent 60%),#0a1110}
+.tv .bn{display:inline-block;font-size:12px;font-weight:700;color:#032421;background:var(--gold);border-radius:99px;padding:3px 12px}
+.tv h3{font-size:20px;margin-top:10px}
+.tv>p{color:var(--mut);font-size:14px;margin-top:6px}
+.tv ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tv li{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:500;background:#0f1716;border:1px solid #1d2b29;border-radius:10px;padding:10px 12px}
+.tv li::before{content:"▶";color:var(--aqua);font-size:10px;margin-top:5px}
+@media(max-width:480px){.tv ul{grid-template-columns:1fr}}
+
+</style>
+<section class="sec off" id="oferta"><div class="wrap">
+  <div>
+    <p class="kick">Monte o seu currículo completo</p>
+    <h2>Leve a coleção inteira e pague menos por livro</h2>
+    <p class="lead">Os 30 livros cobrem do primeiro dia na cadeira à gestão da própria empresa. Quanto mais eixos você domina, mais valor o seu atendimento entrega.</p>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="price">
+    <div class="pc hi"><h3>Coleção completa · 30 livros</h3><div class="v">R$ 1.437,00</div><p>R$ 47,90 por livro, nos 8 eixos do Método GTAV², + a plataforma educacional TV Inova de bônus.</p><span class="sv">Você economiza R$ 600,00</span><div style="margin-top:18px"><a class="btn" href="https://institutoinova.com.br/colecaoinova" target="_blank" rel="noopener">Quero a coleção completa</a></div></div>
+    <div class="tv"><span class="bn">Bônus dos 30 livros</span><h3>Comprou os 30 livros, ganhou a plataforma educacional TV Inova</h3><p>Na compra da coleção completa você recebe acesso à TV Inova com todos estes cursos:</p><ul><li>Atendimento 3.0 para Profissionais</li><li>Biossegurança</li><li>Educação Financeira</li><li>Gestão Financeira Profissional</li><li>Gestão de Barbearias</li><li>Design de Sobrancelha Masculino</li><li>Design de Sobrancelha Feminino</li></ul></div>
+    <div class="pc"><h3>Livro avulso</h3><div class="v">R$ 67,90 <small>por livro</small></div><p>Escolha o eixo que você quer fortalecer agora. Na compra avulsa, os 30 somam R$ 2.037,00.</p></div>
+  </div>
+</div></section>
+
+<style>
+.ft{border-top:1px solid #161918;padding:44px 0 56px;background:#030303}
+.ft .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:30px}
+.ft h4{margin:0 0 10px;font-size:14px;color:var(--aqua)}
+.ft p,.ft li{font-size:14px;color:var(--mut)}
+.ft ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.ft .cp2{grid-column:1/-1;border-top:1px solid #161918;padding-top:18px;font-size:12px;color:#7d8784}
+@media(max-width:760px){.ft .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="ft"><div class="wrap">
+  <div><a class="logo" href="#inicio"><i>i</i><span>INOVA<small>Holding Inova</small></span></a><p style="margin-top:12px;max-width:44ch">Instituto Inova · Inova Barbearia Experience. Nosso talento é formar profissionais 3.0.</p></div>
+  <div><h4>Autor e coautores</h4><ul><li>Júnior Inova</li><li>Keli Rodrigues</li><li>Prof. Dr. Jorge Luiz</li><li>Wemerson Neves</li><li>Lukas Queiroz</li><li>João Ribeiro · Jerciel Branco · Angel Gabriel</li></ul></div>
+  <div><h4>Patrocinadores oficiais</h4><ul><li>Instituto Inova</li><li>Van de Velde</li><li>B458</li><li>Visamen Education</li></ul></div>
+  <p class="cp2">Coleção Inova 3.0 · Método GTAV² — Gestão, Técnica, Tecnologia, Atendimento, Visagismo e Vendas.</p>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(980px,94vw);width:100%;max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+.md{--c:#04817b;position:relative;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 24%,#0b0c0c),#0b0c0c 45%);border:1px solid color-mix(in srgb,var(--c) 50%,#222);border-radius:20px;padding:24px;max-height:92vh;overflow:auto}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #333;background:#0b0c0c;color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
+.md .tag{display:inline-block;font-size:12px;font-weight:700;color:color-mix(in srgb,var(--c) 45%,#fff);border:1px solid color-mix(in srgb,var(--c) 55%,#333);border-radius:99px;padding:3px 10px}
+.md h2{font-size:clamp(24px,4vw,36px);margin-top:10px;padding-right:44px}
+.md .books{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.bd{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.bd .cv{max-width:300px}
+.bd .sub{color:var(--mut);margin-top:8px;font-size:15px}
+.bd .au{font-size:13px;margin-top:10px;color:#cfd6d4}
+.bd .pt{font-size:16.5px;margin-top:16px}
+.bd h4{margin:20px 0 8px;font-size:14px;color:color-mix(in srgb,var(--c) 45%,#fff)}
+.bd .cvl{margin-top:16px;padding:14px;border-radius:12px;background:#0f1211;border:1px dashed color-mix(in srgb,var(--c) 60%,#333);font-size:14px}
+.bd .cvl b{color:var(--aqua)}
+.bd .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.bd .pr{font-size:14px;color:var(--mut)}.bd .pr b{color:var(--ink);font-size:20px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.nav2 button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #333;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+@media(max-width:700px){.bd{grid-template-columns:1fr}.bd .cv{max-width:220px;margin:0 auto}.md{padding:18px}}
+</style>
+<dialog id="dlg"><div class="md" id="md"></div></dialog>
+
+<script>
+{
+const EIXOS=[
+ {n:1,nome:'História da Inova',curto:'História da Inova',c:'#04817B',pil:'Base de todos os pilares',d:'Origem, cultura e identidade da Inova. O eixo que abre a coleção.',sk:['Propósito','Cultura de excelência','Identidade','Visão empreendedora']},
+ {n:2,nome:'Gestão Empresarial em Barbearias',curto:'Gestão Empresarial',c:'#2BB670',pil:'Pilar Gestão',d:'Gestão do negócio, administração e finanças, liderança, pessoas e relações profissionais.',sk:['Liderança','Finanças da empresa','Processos e indicadores','Gestão de pessoas','Segurança jurídica']},
+ {n:3,nome:'Gestão de Si Mesmo e Desenvolvimento Pessoal',curto:'Gestão de Si Mesmo',c:'#9B3AB0',pil:'Pilar Gestão',d:'Emoções, comunicação, finanças individuais, portfólio e posicionamento profissional.',sk:['Inteligência emocional','Comunicação','Finanças pessoais','Marca pessoal','Currículo PPP']},
+ {n:4,nome:'Técnica',curto:'Técnica',c:'#2B54B6',pil:'Pilar Técnica',d:'Aberto pela Biossegurança: tricologia, cortes, serviços essenciais, prótese, dermoterapia, estética facial e manicure.',sk:['Biossegurança','Tricologia','Design de corte e barba','Dermoterapia capilar','Estética masculina']},
+ {n:5,nome:'Tecnologia',curto:'Tecnologia',c:'#0E8FB0',pil:'Pilar Tecnologia',d:'Marketing com IA, tecnologia aplicada à barbearia, gestão de tráfego e fotografia com celular.',sk:['Marketing com IA','Tráfego pago','Fotografia','Sistemas e automação']},
+ {n:6,nome:'Atendimento e Experiência do Cliente',curto:'Atendimento',c:'#C67A2F',pil:'Pilar Atendimento',d:'Recepção, gestão da qualidade, as 8 fases do atendimento profissional e a Experiência Inova.',sk:['8 fases do atendimento','Recepção e agenda','Inova Quality','Experiência','Fidelização']},
+ {n:7,nome:'Visagismo',curto:'Visagismo',c:'#8A8F95',pil:'Pilar Visagismo',d:'Renovação da imagem e da identidade do cliente.',sk:['Análise facial','Temperamentos','Consultoria de imagem','Corte visagístico']},
+ {n:8,nome:'Vendas',curto:'Vendas',c:'#B8303A',pil:'Pilar Vendas',d:'Apresentação e comercialização dos serviços.',sk:['Método AIDAS','Venda consultiva','Contorno de objeções','Ticket médio']}
+];
+const J='Júnior Inova';
+const L=(n,e,c,t,s,a,p,k,cv,img)=>({n,e,c,t,s,a:a||J,p,k,cv,img});
+const LIVROS=[
+ L(1,1,'#04817B','A História da Inova','11 anos de história formando profissionais 3.0 e entregando a experiência Inova aos clientes.','', 'Antes do método, uma barbearia. Depois, uma escola, um instituto e uma holding. Este livro conta como a Inova nasceu, errou, acertou e construiu o seu jeito de cuidar do homem — e prova que carreira se constrói com propósito, disciplina e método.',['Propósito','Cultura de excelência','Visão empreendedora','Pertencimento'],'Formação na cultura e no padrão Inova',1),
+ L(2,2,'#36AB9D','Gestão de Barbearias 3.0','Gestão, Técnica e Atendimento em equilíbrio para a empresa durar.','','Agenda cheia não é empresa saudável. Aqui você aprende a equilibrar Gestão, Técnica e Atendimento, montar processos, acompanhar indicadores e aplicar o Inova Quality para a barbearia durar e crescer.',['Gestão por indicadores','Processos e POPs','Inova Quality','Planejamento'],'Gestor de barbearia com método'),
+ L(3,2,'#2BB670','Gestão Administrativa e Financeira da Barbearia','Controle o caixa, os contratos e a rotina para o lucro aparecer.','','Fluxo de caixa, custos, precificação, contratos e rotina administrativa sem complicação. O livro que mostra onde o lucro se esconde — e como fazer ele aparecer no fim do mês.',['Fluxo de caixa','Precificação','Controle de custos','Rotina administrativa'],'Administração financeira do negócio'),
+ L(4,2,'#259D35','Gestão Moderna de Pessoas','Liderar, dar feedback e formar uma equipe que cresce junto.','','Contratar bem, treinar, dar feedback e manter talentos. Com o método de feedback Inova, você forma uma equipe que cresce junto com a casa — e para de perder gente boa.',['Liderança','Feedback','Clima organizacional','Formação de equipe'],'Liderança e gestão de pessoas'),
+ L(5,2,'#3DA928','Descomplicando a Lei do Salão Parceiro','A parceria legal explicada em linguagem simples para barbeiro e dono.','','A Lei do Salão Parceiro em linguagem de barbearia: contrato, cota-parte, direitos e deveres de cada lado. Segurança jurídica para o dono e tranquilidade para o profissional parceiro.',['Contrato de parceria','Cota-parte','Direitos e deveres','Prevenção de conflitos'],'Domínio da Lei do Salão Parceiro'),
+ L(6,3,'#89259D','Inteligência Emocional no Atendimento 3.0 na Barbearia','Cuide da sua emoção e encante os 27 tipos de clientes.','Keli Rodrigues e Júnior Inova','Cliente difícil, dia ruim, colega complicado: quem domina as emoções domina a cadeira. Equilíbrio entre vida pessoal e profissional, os 27 tipos de clientes e a neurociência do atendimento para você encantar qualquer pessoa.',['Autocontrole','Empatia','Gestão de conflitos','Leitura de perfis'],'Inteligência emocional aplicada ao atendimento',1),
+ L(7,3,'#C62FC6','Oratória Comunicacional','Falar com segurança, ouvir com atenção e vencer objeções na cadeira.','','A palavra certa em cada fase do atendimento: abordagem, diagnóstico, explicação técnica, objeções e despedida. Fale com segurança e o cliente confia — e compra.',['Comunicação verbal','Escuta ativa','Perguntas que conectam','Neutralizar objeções'],'Comunicação e oratória profissional'),
+ L(8,3,'#8C217B','Educação Financeira Pessoal','Do primeiro salário à liberdade: o dinheiro do barbeiro sob controle.','','Ganhar bem e não sobrar nada é o problema mais comum da profissão. Organize o orçamento, saia das dívidas, monte a sua reserva e comece a investir com o que você ganha na cadeira.',['Orçamento pessoal','Reserva de emergência','Saída das dívidas','Hábito de investir'],'Educação financeira pessoal',1),
+ L(9,3,'#B62B87','Gestão Financeira Profissional','Quanto você ganha, quanto você guarda e como fazer a agenda render mais.','','O seu talento é uma empresa. Aprenda a calcular comissão, metas e ticket médio, ocupar os horários vazios e transformar a agenda numa fonte previsível de renda.',['Metas e indicadores','Ticket médio','Gestão da agenda','Planejamento de renda'],'Gestão financeira da carreira',1),
+ L(10,3,'#9D2561','Como Fazer o seu PPP – Portfólio do Profissional Parceiro','Monte o seu plano de aprimoramento e o currículo que convence o cliente.','','Primeiro o PAP, o seu plano de aprimoramento pessoal e profissional. Depois o PPP: o currículo de posicionamento que você manda no WhatsApp, mostra nas redes e que convence o cliente antes da primeira visita.',['PAP','Currículo profissional','Portfólio','Autopromoção'],'Portfólio profissional estruturado (PPP)'),
+ L(11,3,'#6E4FBF','Posicionamento 3.0 na Barbearia','O manual da marca que não se compara.','Júnior Inova e João Ribeiro','O posicionamento começa na cadeira: postura, vestimenta, técnica demonstrada, lavatório como palco e o checklist da cadeira. Depois vem a marca — da empresa, do gestor, do profissional 3.0 e da gestora de atendimento.',['Marca pessoal','Diferenciação','Postura profissional','Checklist da cadeira'],'Posicionamento e marca pessoal',1),
+ L(12,4,'#25719D','Biossegurança na Barbearia','Fideliza o cliente e eleva o valor do seu atendimento, transformando-o numa experiência única.','Prof. Dr. Jorge Luiz (Dr. Biossegurança) e Júnior Inova','O livro que abre o eixo Técnica e transforma o profissional da beleza em profissional da saúde, beleza e bem-estar. Limpeza, desinfecção, esterilização, EPIs e as normas que protegem o cliente, você e a reputação da casa.',['Esterilização','Uso de EPIs','Controle de contaminação','Normas sanitárias'],'Biossegurança em serviços de beleza',1),
+ L(13,4,'#2F7FC6','Noções Básicas de Tricologia','Para um serviço de qualidade, comece conhecendo a sua matéria-prima.','','Couro cabeludo, fibra capilar, tipos de fio, produtos, proteção térmica e patologias básicas. A ciência simples que separa o barbeiro comum do profissional 3.0.',['Anatomia do fio','Tipos de cabelo 1A a 4C','Diagnóstico capilar','Escolha de produtos'],'Fundamentos de tricologia',1),
+ L(14,4,'#214E8C','Técnicas de Corte de Cabelo 3.0','Os 8 passos técnicos do fade, do corte afro e do corte na tesoura.','Júnior Inova, Wemerson Neves, Carlos Júnior e Sonic Barber','Dos cortes que marcaram o mundo ao fade, ao corte afro e ao corte na tesoura, cada um nos 8 passos técnicos, com noções de visagismo e finalização. Do básico ao corte de campeão.',['Fade','Corte afro','Corte na tesoura','8 passos técnicos'],'Design de corte masculino'),
+ L(15,4,'#2B54B6','Técnicas de Corte da Barba 3.0','Desenho, contorno e acabamento da barba em 8 passos técnicos.','Júnior Inova, Wemerson Neves, Carlos Júnior e Sonic Barber','Barba curta, média e longa: desenho, contorno, navalha, pigmentação e finalização com balm e óleo. A barba feita como assinatura, nos 8 passos técnicos.',['Design de barba','Navalhado','Pigmentação','Finalização'],'Design de barba'),
+ L(16,4,'#253B9D','Serviços Essenciais da Barbearia 3.0','Detox, hidratação, limpeza de pele e barboterapia: os serviços que fidelizam.','','Detox do couro cabeludo, reposição hídrica, lipídica e proteica, umectação, limpeza de pele express, barboterapia e epilação. Serviços rápidos que aumentam o ticket e fazem o cliente voltar.',['Tratamentos capilares','Barboterapia','Limpeza de pele express','Serviços agregados'],'Terapias essenciais da barbearia'),
+ L(17,4,'#2F39C6','Prótese Capilar Renova','Tipos, aplicação e manutenção da prótese dentro do Visagismo Renova.','Lukas Queiroz e Júnior Inova','Um mercado em expansão e de ticket alto. Tipos de prótese, aplicação, manutenção e a prótese dentro do Visagismo Renova, nos 8 passos técnicos, devolvendo autoestima com técnica.',['Tipos de prótese','Aplicação','Manutenção','Visagismo aplicado'],'Protético capilar'),
+ L(18,4,'#422BB6','Dermoterapia do Couro Cabeludo e Fibra Capilar','Protocolos simples para as principais doenças do couro cabeludo e do fio.','','Caspa, oleosidade, queda, sensibilidade e fio danificado: reconheça, oriente e aplique o protocolo certo — e saiba quando encaminhar ao médico. O barbeiro como dermoterapeuta capilar.',['Anamnese capilar','Protocolos por necessidade','Cosméticos de tratamento','Encaminhamento responsável'],'Dermoterapeuta capilar'),
+ L(19,4,'#47259D','Design de Sobrancelhas Masculinas e Estética Facial','Mapeamento, harmonia facial e cuidados com a pele para o homem.','Gabriele Rabello e Júnior Inova','Sobrancelha masculina natural, mapeamento facial, fototipo, tipo de pele e ficha de anamnese. Um serviço rápido, recorrente e lucrativo para completar o visual do cliente.',['Mapeamento facial','Design de sobrancelhas','Análise de pele','Anamnese'],'Design de sobrancelhas e estética facial'),
+ L(20,4,'#5A6BD0','Manicure e Pedicure na Barbearia','O cuidado das mãos e dos pés como novo serviço do homem moderno.','Maria Cristiane e Júnior Inova','O cuidado das mãos e dos pés como serviço do homem moderno: higienização, cutilagem, lixamento e acabamento com biossegurança. Mais um serviço na mesma visita.',['Higienização','Cutilagem','Acabamento','Biossegurança'],'Cuidado das mãos e pés masculinos'),
+ L(21,5,'#1E8FA8','Marketing, Publicidade e Propaganda na Barbearia 3.0 com IA','Faça a barbearia ser vista, lembrada e procurada, com a ajuda da IA.','','Método GTAi: Gestão, Técnica, Atendimento e Inteligência Artificial. Conteúdo, campanhas, copies, cronograma temático e atendimento com IA para a barbearia ser vista, lembrada e procurada.',['Marketing com IA','Copy e social media','Cronograma temático','Campanhas'],'Marketing digital com IA'),
+ L(22,5,'#0E8FB0','Tecnologia na Barbearia 3.0','Tecnologias leves e duras para ganhar tempo e reduzir custo.','','Agendamento, aplicativo, sistema integrado, endomarketing nas TVs e consumo inteligente. Tecnologias leves e duras para ganhar tempo, reduzir custo e atender melhor.',['Sistemas de gestão','Agendamento online','Automação','Redução de custos'],'Tecnologia aplicada à barbearia'),
+ L(23,5,'#17A9C9','Gestão de Tráfego para Barbearia 3.0','Transforme anúncios em cadeira ocupada com os 8 passos do tráfego.','Angel Gabriel e Júnior Inova','Público, criativo, orçamento e métricas nos 8 passos do tráfego. Do primeiro anúncio ao cliente sentado na cadeira, sem queimar dinheiro.',['Anúncios pagos','Segmentação','Métricas','Otimização'],'Gestão de tráfego pago'),
+ L(24,5,'#0B6E85','Fotografia com Celular para Barbearia','Registre o seu trabalho como um profissional, só com o celular.','Jerciel Branco e Júnior Inova','Luz, enquadramento, antes e depois e edição no celular. Fotos que mostram a qualidade do seu trabalho e vendem por você nas redes.',['Iluminação','Enquadramento','Antes e depois','Edição no celular'],'Fotografia profissional com celular'),
+ L(25,6,'#D0644A','Atendimento 3.0 para Recepcionistas nas Barbearias','O segredo do seu atendimento é sentir-se como um cliente.','','A gestão do atendimento começa na recepção. As 8 fases do atendimento administrativo, o Inova Quality da pré-venda ao pós-venda e o cliente oculto INOVA, para a recepção agendar, encantar e fidelizar.',['Atendimento administrativo','Gestão da agenda','Inova Quality','WhatsApp profissional'],'Gestão de atendimento e recepção',1),
+ L(26,6,'#9D4925','Gestão de Atendimento ao Cliente','Os 5 momentos e os pontos de contato que garantem a qualidade.','','Os 5 momentos do Inova Quality e os pontos de contato: recepção, profissional, bar e caixa. Atendimento como sistema, com padrão medido, e não como sorte.',['Jornada do cliente','Padrões de atendimento','Cliente oculto','Pesquisa de satisfação'],'Gestão da qualidade no atendimento'),
+ L(27,6,'#C67A2F','Atendimento Profissional 3.0','As 8 fases do atendimento na cadeira que fazem o cliente voltar.','','As 8 fases do atendimento na cadeira, da abordagem ao até logo. O método que transforma um corte numa experiência que o cliente quer repetir e indicar.',['8 fases do atendimento','Diagnóstico do cliente','Encantamento','Fidelização'],'Atendimento profissional 3.0'),
+ L(28,6,'#8C7021','A Experiência Inova – Encantar antes de Cortar','Tudo o que o cliente sente antes, durante e depois da tesoura.','','Os 5 sentidos, as cortesias, o bar, a Roleta Inova e o Club Fidelidade. Tudo o que o cliente sente antes, durante e depois da tesoura — o jeito Inova de transformar visita em experiência.',['Experiência do cliente','Hospitalidade','Endomarketing','Programa de fidelidade'],'Design da experiência do cliente'),
+ L(29,7,'#767A7F','Visagismo Renova','A imagem certa para cada rosto, cada personalidade e cada história.','','Formato do rosto, temperamento, estilo e história de vida para criar a imagem certa de cada cliente. O serviço consultivo de maior valor da barbearia — e a sua assinatura como visagista.',['Análise facial','Temperamentos','Consultoria de imagem','Corte visagístico'],'Visagista'),
+ L(30,8,'#9D2529','Técnicas de Vendas 3.0','Método AIDAS Inova: atenção, interesse, desejo, ação e sucesso do cliente.','','Venda a sua imagem, o seu conhecimento e cada procedimento como consultor de saúde, beleza e bem-estar — sem parecer vendedor. Atenção, Interesse, Desejo, Ação e Sucesso do cliente, passo a passo.',['Método AIDAS','Venda consultiva','Contorno de objeções','Aumento do ticket'],'Vendas consultivas')
+];
+const PILARES=[
+ {n:'Gestão',c:'#2BB670',d:'Gestão de si mesmo e do negócio: emoções, finanças pessoais e da empresa, pessoas, processos e posicionamento.',e:'Eixos 2 e 3'},
+ {n:'Técnica',c:'#3B6FE0',d:'O profissional da saúde, beleza e bem-estar: biossegurança, tricologia, design de corte e barba, dermoterapia e estética.',e:'Eixo 4'},
+ {n:'Tecnologia',c:'#0EA5C9',d:'Inteligência artificial, marketing, tráfego, fotografia e sistemas que economizam tempo e reduzem custo.',e:'Eixo 5'},
+ {n:'Atendimento',c:'#D8873A',d:'As 8 fases do atendimento na cadeira e na recepção, o Inova Quality e a Experiência Inova que fideliza.',e:'Eixo 6'},
+ {n:'Visagismo',c:'#9AA0A6',d:'Visagismo Renova: a imagem certa para cada rosto, personalidade e história, com o serviço consultivo de maior valor.',e:'Eixo 7'},
+ {n:'Vendas',c:'#D0383F',d:'Método AIDAS: atenção, interesse, desejo, ação e sucesso do cliente. Vender como consultor, sem parecer vendedor.',e:'Eixo 8'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const pad=n=>String(n).padStart(2,'0');
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const doEixo=n=>LIVROS.filter(l=>l.e===n);
+
+const cover=l=>`<div class="cv" style="--c:${l.c}">${l.img?`<img src="capas/livro-${pad(l.n)}.jpg" alt="Capa do livro ${esc(l.t)}" loading="lazy">`:`<div class="ph"><span class="soon">capa em produção</span><div class="tp">COLEÇÃO INOVA 3.0</div><div class="orb">${pad(l.n)}</div><div class="tt">${esc(l.t)}</div><div class="st">${esc(l.s)}</div></div>`}</div>`;
+const bookBtn=l=>`<button class="bk" data-b="${l.n}">${cover(l)}<span class="nm">${pad(l.n)} · ${esc(l.t)}<small>${esc(l.s)}</small></span></button>`;
+
+document.getElementById('eixos').innerHTML=EIXOS.map(e=>{const q=doEixo(e.n).length;return `<button class="ax" style="--c:${e.c}" data-e="${e.n}"><span class="n">Eixo ${e.n}</span><span class="t">${esc(e.curto)}</span><span class="q">${q} ${q>1?'livros':'livro'}</span></button>`}).join('');
+
+document.getElementById('pil').innerHTML=PILARES.map(p=>`<div style="--c:${p.c}"><b>${p.n}</b><p>${p.d}</p><small>${p.e}</small></div>`).join('');
+
+/* hexágono GTAV² */
+{const cx=200,cy=200,R=178,r=72,pt=(a,rad)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];let s='<defs><radialGradient id="gd"><stop offset="0" stop-color="#f3dc9a"/><stop offset="1" stop-color="#a97f2c"/></radialGradient></defs>';
+ PILARES.forEach((p,i)=>{const a0=(-120+i*60)*Math.PI/180,a1=a0+Math.PI/3,am=(a0+a1)/2;
+  const P=[pt(a0,R),pt(a1,R),pt(a1,r+8),pt(a0,r+8)].map(v=>v.map(x=>x.toFixed(1)).join(',')).join(' ');
+  const [tx,ty]=pt(am,(R+r)/2+6);
+  s+=`<polygon points="${P}" fill="${p.c}" fill-opacity=".22" stroke="${p.c}" stroke-width="2"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="15" font-weight="700">${p.n}</text>`});
+ const H=[...Array(6)].map((_,i)=>pt((-90+i*60)*Math.PI/180,r).map(x=>x.toFixed(1)).join(',')).join(' ');
+ s+=`<polygon points="${H}" fill="url(#gd)"/><text x="200" y="190" text-anchor="middle" fill="#1d1406" font-size="22" font-weight="800">GTAV²</text><text x="200" y="214" text-anchor="middle" fill="#1d1406" font-size="11" font-weight="600">Profissional 3.0</text>`;
+ document.getElementById('hex').innerHTML=s;}
+
+document.getElementById('comp').innerHTML=EIXOS.map(e=>`<article class="cp" style="--c:${e.c}"><div class="h"><span>Eixo ${e.n}</span><em>${e.pil}</em></div><h3>${esc(e.nome)}</h3><div class="chips">${e.sk.map(k=>`<span>${esc(k)}</span>`).join('')}</div><ul>${doEixo(e.n).map(l=>`<li><button data-b="${l.n}">${pad(l.n)} · ${esc(l.t)}</button></li>`).join('')}</ul><div class="go"><button data-e="${e.n}">Ver os livros do eixo</button></div></article>`).join('');
+
+document.getElementById('cat').innerHTML=EIXOS.map(e=>`<div class="eix" style="--c:${e.c}"><header><i></i><h3>Eixo ${e.n} · ${esc(e.nome)}</h3><p>${esc(e.d)}</p></header><div class="books">${doEixo(e.n).map(bookBtn).join('')}</div></div>`).join('');
+
+const max=Math.max(...EIXOS.map(e=>doEixo(e.n).length));
+document.getElementById('bars').innerHTML=EIXOS.map(e=>{const q=doEixo(e.n).length;return `<div class="bar" style="--c:${e.c}"><span>${e.n} · ${esc(e.curto)}</span><span class="tr"><i style="width:${q/max*100}%"></i></span><b>${q} · ${brl(q*47.9)}</b></div>`}).join('');
+
+/* pop-ups */
+const dlg=document.getElementById('dlg'),md=document.getElementById('md');
+const open=()=>{if(!dlg.open){try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}md.scrollTop=0};
+const showEixo=n=>{const e=EIXOS.find(x=>x.n===n);md.style.setProperty('--c',e.c);
+ md.innerHTML=`<button class="x" aria-label="Fechar">×</button><span class="tag">Eixo ${e.n} · ${e.pil}</span><h2>${esc(e.nome)}</h2><p class="lead">${esc(e.d)}</p><div class="chips">${e.sk.map(k=>`<span>${esc(k)}</span>`).join('')}</div><div class="books" style="margin-top:22px">${doEixo(n).map(bookBtn).join('')}</div>`;open()};
+const showLivro=n=>{const l=LIVROS.find(x=>x.n===n),e=EIXOS.find(x=>x.n===l.e),i=LIVROS.indexOf(l),pv=LIVROS[(i+29)%30],nx=LIVROS[(i+1)%30];md.style.setProperty('--c',l.c);
+ md.innerHTML=`<button class="x" aria-label="Fechar">×</button><div class="bd"><div>${cover(l)}</div><div><span class="tag">Livro ${pad(l.n)} · Eixo ${e.n} · ${esc(e.curto)}</span><h2>${esc(l.t)}</h2><p class="sub">${esc(l.s)}</p><p class="au">Autoria: ${esc(l.a)}</p><p class="pt">${esc(l.p)}</p><h4>O que você vai dominar</h4><div class="chips">${l.k.map(k=>`<span>${esc(k)}</span>`).join('')}</div><div class="cvl">Entra no seu currículo como: <b>${esc(l.cv)}</b></div><div class="row"><span class="pr"><b>R$ 67,90</b> avulso · R$ 47,90 na coleção</span><a class="btn" href="https://institutoinova.com.br/colecaoinova" target="_blank" rel="noopener">Quero este livro</a><button class="btn ghost" data-e="${e.n}">Ver o eixo</button></div></div></div><div class="nav2"><button data-b="${pv.n}">← ${pad(pv.n)} · ${esc(pv.t.length>28?pv.t.slice(0,28)+'…':pv.t)}</button><button data-b="${nx.n}">${pad(nx.n)} · ${esc(nx.t.length>28?nx.t.slice(0,28)+'…':nx.t)} →</button></div>`;open()};
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-b]'),e=ev.target.closest('[data-e]');
+ if(ev.target.closest('.x')){dlg.close();return}
+ if(b){ev.preventDefault();showLivro(+b.dataset.b)}else if(e){ev.preventDefault();showEixo(+e.dataset.e)}});
+dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
+document.addEventListener('keydown',ev=>{if(!dlg.open)return;const nb=md.querySelectorAll('.nav2 [data-b]');if(!nb.length)return;if(ev.key==='ArrowLeft')nb[0].click();if(ev.key==='ArrowRight')nb[1].click()});
+}
+</script>
+</body>
+</html>
