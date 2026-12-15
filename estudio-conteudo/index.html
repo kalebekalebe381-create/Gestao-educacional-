@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#014a43">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Estúdio de Conteúdo · Inova</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/logo-inova.png">
+<link rel="apple-touch-icon" href="/logo-inova.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/estilos2.css">
+<link rel="stylesheet" href="/estilos3.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca-bloco">
+    <img class="logo" src="/logo-inova.png" alt="Inova" onerror="this.style.display='none'">
+    <div>
+      <div class="marca">Estúdio de Conteúdo</div>
+      <div class="cliente" id="nomeCliente">Inova Barbearia</div>
+    </div>
+  </div>
+  <button class="btn-icone" id="btnSurpresa" title="Ideia aleatória" aria-label="Ideia aleatória"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+</header>
+
+<main id="tela"></main>
+
+<button class="fab" id="btnRapida" aria-label="Anotar ideia rápida"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<nav class="nav">
+  <button data-tela="painel"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Painel</span></button>
+  <button data-tela="quadro"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span>Quadro</span></button>
+  <button data-tela="ideias"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Ideias</span></button>
+  <button data-tela="stories"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="4 2.5"/><circle cx="12" cy="12" r="4.5"/></svg><span>Stories</span></button>
+  <button data-tela="eventos"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Eventos</span></button>
+  <button data-tela="mais"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Ajustes</span></button>
+</nav>
+
+<div class="fundo-folha" id="fundoFolha"></div>
+<section class="folha" id="folha"><div class="folha-topo"><div class="puxador"></div><button class="fechar" id="btnFechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="folhaConteudo"></div></section>
+<div class="aviso" id="aviso"></div>
+
+<script src="/ideias.js"></script>
+<script src="/ideias-extra.js"></script>
+<script src="/ideias-extra2.js"></script>
+<script src="/ideias-natal.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

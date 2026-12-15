@@ -1,0 +1,1 @@
+{"buildCommand":"sh build.sh","outputDirectory":"public","rewrites":[{"source":"/logo-inova.png","destination":"https://gestao-educacional-inova.netlify.app/logo-inova.png"}],"headers":[{"source":"/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex"},{"key":"Cache-Control","value":"no-cache"}]}]}

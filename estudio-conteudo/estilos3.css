@@ -1,0 +1,21 @@
+/* quadro (kanban) */
+.kboard{display:flex;gap:10px;overflow-x:auto;margin:0 -14px;padding:0 14px 10px;scroll-snap-type:x mandatory}
+.kcol{flex:0 0 78%;max-width:280px;background:#eef2f0;border-radius:14px;padding:8px;scroll-snap-align:start;align-self:flex-start}
+@media (min-width:700px){.kboard{margin:0;padding:0 0 10px}.kcol{flex:1 1 0;min-width:150px}}
+.khead{display:flex;justify-content:space-between;align-items:center;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;margin-bottom:8px}
+.kcard{background:var(--branco);border:1px solid var(--linha);border-left:4px solid var(--verde-3);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer;box-shadow:var(--sombra)}
+.kcard .titulo{font-size:14px;line-height:1.3}
+.kmove{display:flex;justify-content:space-between;gap:6px;margin-top:8px}
+.kmove button{border:1px solid var(--linha);background:var(--creme);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--verde)}
+.kmove button:last-child{flex:1}
+.kmove button[data-d="-1"]{flex:none}
+.kvazio{color:var(--suave);font-size:13px;text-align:center;padding:14px 4px}
+/* stories */
+.story-sem{display:flex;justify-content:space-between;align-items:center;padding:10px;margin-bottom:10px}
+.story.hoje{border:1.5px solid var(--ouro)}
+.story.feito{background:#f3faf6}
+.story-ex{background:var(--ouro-claro);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.story-acoes{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.story-ok{display:flex;align-items:center;gap:8px;margin:0;color:var(--tinta);font-weight:600;font-size:14px}
+.story-ok input{width:22px;height:22px;margin:0}
+.nav button span{font-size:10.5px}

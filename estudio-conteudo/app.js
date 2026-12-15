@@ -1,0 +1,798 @@
+(function () {
+  'use strict';
+  var CHAVE = 'estudioConteudo.v1';
+  var STATUS = [
+    ['planejado', 'Planejado'], ['enviado', 'Roteiro enviado'], ['gravado', 'Gravado'],
+    ['editado', 'Editado'], ['postado', 'Postado']
+  ];
+  var HORAS = ['12:00', '18:00', '20:30'];
+  var RODIZIO = window.RODIZIO || ['didatico', 'antesdepois', 'trend', 'detalhes', 'dicas', 'didatico', 'bastidores', 'cliente', 'curiosidade', 'equipe', 'antesdepois', 'curso', 'trend', 'produto', 'didatico', 'estilo', 'serie', 'venda'];
+  var TIPOS_EVENTO = ['Festival de prêmios', 'Curso', 'Aula', 'Workshop', 'Aniversário da barbearia', 'Data comemorativa', 'Outro'];
+  var SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+  // ---------- dados ----------
+  var D = carregar();
+  function novoEstado() {
+    return { clienteAtual: 'c1', clientes: [{ id: 'c1', nome: 'Inova Barbearia', postsPorDia: 2 }], posts: [], ideiasProprias: [], eventos: [], equipe: [], escondidas: [], favoritas: [] };
+  }
+  function carregar() {
+    try { var d = JSON.parse(localStorage.getItem(CHAVE)); if (d && d.clientes) return d; } catch (e) {}
+    return novoEstado();
+  }
+  function salvar() { localStorage.setItem(CHAVE, JSON.stringify(D)); agendarNuvem(); }
+
+  // ---------- nuvem (cópia automática no Supabase) ----------
+  var NUVEM_URL = 'https://aqlajwprfrszlfowyxrv.supabase.co/rest/v1/rpc/', NUVEM_CHAVE = 'sb_publishable_WV16iIgQgiw4wX1N653LYA_MLCrLPjM';
+  var nuvem = (function () { try { return JSON.parse(localStorage.getItem(CHAVE + '.nuvem')) || {}; } catch (e) { return {}; } })();
+  function guardaNuvem() { localStorage.setItem(CHAVE + '.nuvem', JSON.stringify(nuvem)); }
+  function novoCodigo() {
+    var abc = 'abcdefghjkmnpqrstuvwxyz23456789', a = new Uint8Array(20), t = '';
+    crypto.getRandomValues(a);
+    for (var k = 0; k < 20; k++) { if (k && k % 5 === 0) t += '-'; t += abc[a[k] % abc.length]; }
+    return t;
+  }
+  function rpc(nome, corpo, keep) {
+    return fetch(NUVEM_URL + nome, { method: 'POST', keepalive: !!keep, headers: { apikey: NUVEM_CHAVE, Authorization: 'Bearer ' + NUVEM_CHAVE, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  var timerNuvem = 0, nuvemPendente = false;
+  function agendarNuvem() { if (!nuvem.codigo) return; nuvemPendente = true; clearTimeout(timerNuvem); timerNuvem = setTimeout(enviarNuvem, 3000); }
+  function enviarNuvem(keep) {
+    if (!nuvem.codigo || !nuvemPendente) return Promise.resolve();
+    nuvemPendente = false; clearTimeout(timerNuvem);
+    var corpo = JSON.stringify(D);
+    if (keep && corpo.length > 60000) keep = false;
+    return rpc('estudio_salvar', { p_codigo: nuvem.codigo, p_dados: D }, keep)
+      .then(function () { nuvem.ultimo = new Date().toISOString(); nuvem.erro = ''; guardaNuvem(); atualizaNuvemTela(); })
+      .catch(function () { nuvemPendente = true; nuvem.erro = 'sem internet'; guardaNuvem(); atualizaNuvemTela(); });
+  }
+  function atualizaNuvemTela() { var el = document.getElementById('nuvemStatus'); if (el) el.textContent = textoNuvem(); }
+  function textoNuvem() {
+    if (nuvem.erro && nuvemPendente) return 'Sem internet agora. Salvo no celular, e vai pra nuvem quando a conexão voltar.';
+    if (!nuvem.ultimo) return 'Salvando pela primeira vez...';
+    var d = new Date(nuvem.ultimo);
+    return 'Último salvamento: ' + (iso(d) === hojeIso() ? 'hoje' : dataCurta(iso(d))) + ' às ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function ativarNuvem() {
+    if (nuvem.codigo || !window.fetch || !window.crypto) return;
+    nuvem.codigo = novoCodigo(); guardaNuvem(); nuvemPendente = true; enviarNuvem();
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') enviarNuvem(true); });
+  window.addEventListener('online', function () { if (nuvemPendente) enviarNuvem(); });
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function cli() { return D.clientes.find(function (c) { return c.id === D.clienteAtual; }) || D.clientes[0]; }
+  function doCliente(lista) { return lista.filter(function (x) { return x.cliente === D.clienteAtual; }); }
+  function posts() { return doCliente(D.posts); }
+  function equipe() { return doCliente(D.equipe); }
+  function eventos() { return doCliente(D.eventos); }
+  function todasIdeias() {
+    return window.BANCO_IDEIAS.concat(doCliente(D.ideiasProprias)).filter(function (i) { return D.escondidas.indexOf(i.id) < 0; });
+  }
+  function acharIdeia(id) { return window.BANCO_IDEIAS.concat(D.ideiasProprias).find(function (i) { return i.id === id; }); }
+
+  // ---------- datas ----------
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function hojeIso() { return iso(new Date()); }
+  function deIso(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function somaDias(s, n) { var d = deIso(s); d.setDate(d.getDate() + n); return iso(d); }
+  function dataBonita(s) { if (!s) return 'sem data'; var d = deIso(s); return SEMANA[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
+  function dataCurta(s) { if (!s) return 'sem data'; var d = deIso(s); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); }
+
+  // ---------- util ----------
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function aviso(t) { var a = $('#aviso'); a.textContent = t; a.classList.add('mostra'); clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.classList.remove('mostra'); }, 2200); }
+  function cat(c) { return window.CATEGORIAS[c] || { nome: c, cor: '#888' }; }
+  function copiar(t) {
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { aviso('Copiado!'); }, function () { prompt('Copie:', t); });
+    else prompt('Copie:', t);
+  }
+  function statusNome(s) { var x = STATUS.find(function (y) { return y[0] === s; }); return x ? x[1] : s; }
+  function postsDoDia(dia) { return posts().filter(function (p) { return p.data === dia; }).sort(function (a, b) { return (a.hora || '').localeCompare(b.hora || ''); }); }
+  function copiaIdeia(i) { return JSON.parse(JSON.stringify({ origem: i.id, cat: i.cat, titulo: i.titulo, duracao: i.duracao, rosto: i.rosto, gancho: i.gancho, cenas: i.cenas || [], fala: i.fala, anotacao: i.anotacao || '', legenda: i.legenda, dica: i.dica })); }
+
+  // ---------- sugestão automática ----------
+  function usos(id) { return posts().filter(function (p) { return p.ideia.origem === id; }).length; }
+  function sugerir(catPreferida, evitar) {
+    var pool = todasIdeias().filter(function (i) { return !i.rascunho && (evitar || []).indexOf(i.id) < 0; });
+    var naCat = pool.filter(function (i) { return i.cat === catPreferida; });
+    if (naCat.length) pool = naCat;
+    var min = Infinity;
+    pool.forEach(function (i) { var u = usos(i.id) - (D.favoritas.indexOf(i.id) >= 0 ? 0.5 : 0); i._u = u; if (u < min) min = u; });
+    var melhores = pool.filter(function (i) { return i._u === min; });
+    return melhores[Math.floor(Math.random() * melhores.length)];
+  }
+  function criarPost(dia, ideia, hora, extra) {
+    var p = { id: uid(), cliente: D.clienteAtual, data: dia, hora: hora || '', status: 'planejado', barbeiro: '', ideia: copiaIdeia(ideia), notas: '' };
+    if (extra) Object.keys(extra).forEach(function (k) { p[k] = extra[k]; });
+    D.posts.push(p);
+    return p;
+  }
+  function preencherDia(dia, contador) {
+    var lista = postsDoDia(dia);
+    var meta = cli().postsPorDia || 2;
+    var feitos = 0;
+    var usadasHoje = lista.map(function (p) { return p.ideia.origem; });
+    for (var s = lista.length; s < meta; s++) {
+      var c = RODIZIO[(contador.n++) % RODIZIO.length];
+      var i = sugerir(c, usadasHoje);
+      if (!i) break;
+      usadasHoje.push(i.id);
+      var horasLivres = HORAS.filter(function (h) { return !lista.some(function (p) { return p.hora === h; }); });
+      var p = criarPost(dia, i, horasLivres[0] || HORAS[s % 3]);
+      lista.push(p);
+      feitos++;
+    }
+    return feitos;
+  }
+  function preencherDias(inicio, qtd) {
+    var contador = { n: Math.floor(Math.random() * RODIZIO.length) }, total = 0;
+    for (var k = 0; k < qtd; k++) total += preencherDia(somaDias(inicio, k), contador);
+    salvar();
+    return total;
+  }
+
+  // ---------- texto pro WhatsApp ----------
+  function textoRoteiro(p) {
+    var i = p.ideia, b = equipe().find(function (e) { return e.id === p.barbeiro; });
+    var t = '*ROTEIRO DE REELS*\n*' + i.titulo + '*\n\n';
+    if (b) t += 'Barbeiro: ' + b.nome + '\n';
+    return t + corpoRoteiro(p) + '\nQualquer dúvida me chama!';
+  }
+  function corpoRoteiro(p) {
+    var i = p.ideia, t = '';
+    t += 'Gravação: ' + dataBonita(p.dataGravacao || p.data) + (p.horaGravacao ? ' às ' + p.horaGravacao : '') + '\n';
+    t += 'Duração: ' + (i.duracao || '15 a 30s') + '\n';
+    if (i.rosto === false) t += 'Só mãos e detalhes, sem aparecer o rosto\n';
+    t += '\n*Começo (primeiros 3 segundos)*\n' + i.gancho + '\n';
+    if (i.cenas && i.cenas.length) { t += '\n*Cenas*\n'; i.cenas.forEach(function (c, n) { t += (n + 1) + '. ' + c + '\n'; }); }
+    if (i.fala) t += '\n*O que falar*\n' + i.fala + '\n';
+    if (p.notas) t += '\n*Observação*\n' + p.notas + '\n';
+    return t;
+  }
+  function abrirUrlWhats(num, texto) {
+    num = (num || '').replace(/\D/g, ''); if (num && num.length <= 11) num = '55' + num;
+    window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(texto), '_blank');
+  }
+  function roteirosDaSemana() {
+    var h = hojeIso(), fim = somaDias(h, 6);
+    return posts().filter(function (p) { return p.data >= h && p.data <= fim && (p.status === 'planejado' || p.status === 'enviado'); })
+      .sort(function (x, y) { return ((x.dataGravacao || x.data) + (x.horaGravacao || '')).localeCompare((y.dataGravacao || y.data) + (y.horaGravacao || '')); });
+  }
+  function folhaBarbeiros() {
+    var lista = roteirosDaSemana(), semB = lista.filter(function (p) { return !p.barbeiro; }).length;
+    var grupos = equipe().map(function (e) { return { b: e, ps: lista.filter(function (p) { return p.barbeiro === e.id; }) }; }).filter(function (g) { return g.ps.length; });
+    abrirFolha('<h2>Roteiros da semana</h2><div class="sub">Manda todos os roteiros de cada barbeiro numa mensagem só.</div>' +
+      (grupos.length ? grupos.map(function (g) {
+        var novos = g.ps.filter(function (p) { return p.status === 'planejado'; }).length;
+        return '<div class="card"><div class="titulo">' + esc(g.b.nome) + '</div><div class="meta"><span>' + g.ps.length + ' roteiro(s)</span>' + (novos ? '<span class="chip st-planejado">' + novos + ' ainda não enviado(s)</span>' : '<span class="chip st-enviado">tudo enviado</span>') + (g.b.whats ? '' : '<span>sem WhatsApp cadastrado</span>') + '</div>' +
+          '<button class="btn whats" data-wb="' + g.b.id + '" style="margin-top:10px">Mandar no WhatsApp</button></div>';
+      }).join('') : '<div class="card vazio">' + (equipe().length ? 'Nenhum roteiro com barbeiro definido nos próximos 7 dias.' : 'Cadastre a equipe em Ajustes primeiro.') + '</div>') +
+      (semB ? '<div class="sub" style="margin-top:10px">' + semB + ' roteiro(s) da semana ainda sem barbeiro. Abra o post e escolha quem vai gravar.</div>' : ''),
+      function (r) {
+        $$('[data-wb]', r).forEach(function (el) {
+          el.onclick = function () {
+            var g = grupos.find(function (x) { return x.b.id === el.dataset.wb; }); if (!g) return;
+            var t = '*ROTEIROS DA SEMANA*\nBarbeiro: ' + g.b.nome + '\n' + g.ps.length + ' vídeo(s) pra gravar\n';
+            g.ps.forEach(function (p, n) { t += '\n----------\n*' + (n + 1) + ') ' + p.ideia.titulo + '*\n' + corpoRoteiro(p); });
+            t += '\nQualquer dúvida me chama!';
+            g.ps.forEach(function (p) { if (p.status === 'planejado') p.status = 'enviado'; });
+            salvar(); abrirUrlWhats(g.b.whats, t); render(); folhaBarbeiros();
+          };
+        });
+      });
+  }
+  function sequencia() {
+    var feitos = {}; posts().forEach(function (p) { if (p.status === 'postado') feitos[p.data] = 1; });
+    var d = hojeIso(), n = 0;
+    if (!feitos[d]) d = somaDias(d, -1);
+    while (feitos[d]) { n++; d = somaDias(d, -1); }
+    return { n: n, hoje: !!feitos[hojeIso()] };
+  }
+  function ligarLeg(r) {
+    $$('[data-leg]', r).forEach(function (el) { el.onclick = function (e) { e.stopPropagation(); var p = D.posts.find(function (x) { return x.id === el.dataset.leg; }); if (p) copiar(p.ideia.legenda || ''); }; });
+  }
+  function abrirWhats(p) {
+    var b = equipe().find(function (e) { return e.id === p.barbeiro; });
+    var num = b && b.whats ? b.whats.replace(/\D/g, '') : '';
+    if (num && num.length <= 11) num = '55' + num;
+    var url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(textoRoteiro(p));
+    if (p.status === 'planejado') { p.status = 'enviado'; salvar(); }
+    window.open(url, '_blank');
+    render();
+  }
+
+  // ---------- componentes ----------
+  function cardPost(p, mostrarData) {
+    var c = cat(p.ideia.cat), b = equipe().find(function (e) { return e.id === p.barbeiro; });
+    return '<div class="card post" data-post="' + p.id + '"><div class="barra" style="background:' + c.cor + '"></div><div class="corpo">' +
+      '<div class="titulo">' + esc(p.ideia.titulo) + '</div><div class="meta">' +
+      (mostrarData ? '<span>' + dataCurta(p.data) + '</span>' : '') +
+      (p.hora ? '<span>' + esc(p.hora) + '</span>' : '') +
+      '<span class="chip" style="color:' + c.cor + '">' + esc(c.nome) + '</span>' +
+      '<span class="chip st-' + p.status + '">' + statusNome(p.status) + '</span>' +
+      (b ? '<span>com ' + esc(b.nome) + '</span>' : '') +
+      '</div>' + (p.ideia.legenda && p.status !== 'postado' ? '<button class="leg-btn" data-leg="' + p.id + '">Copiar legenda</button>' : '') + '</div></div>';
+  }
+  function cardIdeia(i) {
+    var c = cat(i.cat), fav = D.favoritas.indexOf(i.id) >= 0, u = usos(i.id);
+    return '<div class="card post" data-ideia="' + i.id + '"><div class="barra" style="background:' + c.cor + '"></div><div class="corpo">' +
+      '<div class="titulo">' + (fav ? '<span class="marcador" style="background:var(--ouro)"></span>' : '') + esc(i.titulo) + '</div><div class="meta">' +
+      '<span class="chip" style="color:' + c.cor + '">' + esc(c.nome) + '</span><span>' + esc(i.duracao || '') + '</span>' +
+      (i.rosto === false ? '<span>sem rosto</span>' : '') + (u ? '<span class="ok">usada ' + u + 'x</span>' : '') +
+      (i.propria ? '<span>' + (i.rascunho ? 'rascunho' : 'sua ideia') + '</span>' : '') + '</div></div></div>';
+  }
+  function blocoRoteiro(i) {
+    var h = '<div class="roteiro">';
+    if (i.anotacao) h += '<div class="rot-tit">Sua anotação</div><p>' + esc(i.anotacao).replace(/\n/g, '<br>') + '</p>';
+    if (i.gancho) h += '<div class="rot-tit">Começo (3 primeiros segundos)</div><p>' + esc(i.gancho) + '</p>';
+    if (i.cenas && i.cenas.length) h += '<div class="rot-tit">Cenas</div><ol>' + i.cenas.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ol>';
+    if (i.fala) h += '<div class="rot-tit">Fala</div><p>' + esc(i.fala) + '</p>';
+    if (i.legenda) h += '<div class="rot-tit">Legenda</div><p>' + esc(i.legenda) + '</p>';
+    if (i.dica) h += '<div class="rot-tit">Dica de gravação</div><p>' + esc(i.dica) + '</p>';
+    return h + '</div>';
+  }
+
+  // ---------- folha (modal) ----------
+  function abrirFolha(html, depois) {
+    $('#folhaConteudo').innerHTML = html;
+    $('#folha').scrollTop = 0;
+    $('#folha').classList.add('aberto'); $('#fundoFolha').classList.add('aberto');
+    if (depois) depois($('#folhaConteudo'));
+  }
+  function fecharFolha() { $('#folha').classList.remove('aberto'); $('#fundoFolha').classList.remove('aberto'); }
+  $('#fundoFolha').onclick = fecharFolha; $('#btnFechar').onclick = fecharFolha;
+
+  function folhaPost(id) {
+    var p = D.posts.find(function (x) { return x.id === id; }); if (!p) return;
+    var c = cat(p.ideia.cat);
+    var opBarb = '<option value="">Escolher barbeiro…</option>' + equipe().map(function (e) { return '<option value="' + e.id + '"' + (e.id === p.barbeiro ? ' selected' : '') + '>' + esc(e.nome) + (e.rosto ? '' : ' (sem rosto)') + '</option>'; }).join('');
+    abrirFolha(
+      '<span class="chip" style="color:' + c.cor + '">' + esc(c.nome) + '</span>' +
+      '<h2>' + esc(p.ideia.titulo) + '</h2><div class="sub">Post de ' + dataBonita(p.data) + (p.hora ? ' às ' + esc(p.hora) : '') + ' · ' + esc(p.ideia.duracao || '') + '</div>' +
+      '<div class="rot-tit">Status</div><div class="status-sel">' + STATUS.map(function (s) { return '<button data-st="' + s[0] + '" class="st-' + s[0] + (p.status === s[0] ? ' ativo' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>' +
+      '<label>Barbeiro que vai gravar</label><select id="fBarb">' + opBarb + '</select>' +
+      (equipe().length ? '' : '<div class="sub" style="margin-top:6px">Cadastre a equipe em Ajustes pra mandar direto no WhatsApp de cada um.</div>') +
+      '<div class="linha-btns"><div style="flex:1"><label>Dia da gravação</label><input type="date" id="fGravData" value="' + (p.dataGravacao || p.data) + '"></div><div style="flex:1"><label>Hora</label><input type="time" id="fGravHora" value="' + (p.horaGravacao || '') + '"></div></div>' +
+      '<button class="btn whats" id="fWhats">Mandar roteiro no WhatsApp</button>' +
+      '<button class="btn ouro" id="fGravar">Modo gravação (cenas e teleprompter)</button>' +
+      blocoRoteiro(p.ideia) +
+      '<label>Observação pro barbeiro</label><textarea id="fNotas" placeholder="Ex.: chegar 10 min antes, usar camisa preta">' + esc(p.notas) + '</textarea>' +
+      '<div class="linha-btns"><button class="btn" id="fLeg">Copiar legenda</button><button class="btn" id="fRot">Copiar roteiro</button></div>' +
+      '<div class="linha-btns"><button class="btn" id="fTrocar">Trocar ideia</button><button class="btn" id="fEditar">Editar roteiro</button></div>' +
+      '<div class="linha-btns"><div style="flex:1"><label>Dia do post</label><input type="date" id="fData" value="' + p.data + '"></div><div style="flex:1"><label>Hora do post</label><input type="time" id="fHora" value="' + esc(p.hora) + '"></div></div>' +
+      '<button class="btn perigo" id="fExcluir">Excluir post</button>',
+      function (r) {
+        function guarda() { p.barbeiro = $('#fBarb', r).value; p.notas = $('#fNotas', r).value; p.dataGravacao = $('#fGravData', r).value; p.horaGravacao = $('#fGravHora', r).value; if ($('#fData', r).value) p.data = $('#fData', r).value; p.hora = $('#fHora', r).value; salvar(); render(); }
+        $$('[data-st]', r).forEach(function (b) { b.onclick = function () { p.status = b.dataset.st; guarda(); folhaPost(id); }; });
+        ['#fBarb', '#fNotas', '#fGravData', '#fGravHora', '#fData', '#fHora'].forEach(function (s) { $(s, r).onchange = guarda; });
+        $('#fWhats', r).onclick = function () { guarda(); abrirWhats(p); folhaPost(id); };
+        $('#fLeg', r).onclick = function () { copiar(p.ideia.legenda || ''); };
+        $('#fGravar', r).onclick = function () { guarda(); fecharFolha(); modoGravacao(p.ideia, p); };
+        $('#fRot', r).onclick = function () { guarda(); copiar(textoRoteiro(p)); };
+        $('#fTrocar', r).onclick = function () {
+          var nova = sugerir(p.ideia.cat, [p.ideia.origem]); if (!nova) return;
+          p.ideia = copiaIdeia(nova); salvar(); render(); folhaPost(id); aviso('Trocada por outra ideia');
+        };
+        $('#fEditar', r).onclick = function () { guarda(); folhaEditar(p.ideia, function () { salvar(); render(); folhaPost(id); }); };
+        $('#fExcluir', r).onclick = function () { if (confirm('Excluir este post?')) { D.posts = D.posts.filter(function (x) { return x.id !== id; }); salvar(); fecharFolha(); render(); } };
+      });
+  }
+
+  function folhaIdeia(id) {
+    var i = acharIdeia(id); if (!i) return;
+    var c = cat(i.cat), fav = D.favoritas.indexOf(id) >= 0;
+    abrirFolha(
+      '<span class="chip" style="color:' + c.cor + '">' + esc(c.nome) + '</span>' +
+      '<h2>' + esc(i.titulo) + '</h2><div class="sub">' + esc(i.duracao || '') + (i.rosto === false ? ' · dá pra gravar sem rosto' : '') + '</div>' +
+      blocoRoteiro(i) +
+      '<div class="linha-btns"><div style="flex:1"><label>Postar no dia</label><input type="date" id="iData" value="' + hojeIso() + '"></div><div style="flex:1"><label>Hora</label><input type="time" id="iHora" value="18:00"></div></div>' +
+      '<button class="btn ouro" id="iAgendar">Colocar no calendário</button>' +
+      '<button class="btn" id="iQuadro">Só colocar no quadro (sem data)</button>' +
+      '<button class="btn" id="iGravar">Modo gravação</button>' +
+      '<div class="linha-btns"><button class="btn" id="iFav">' + (fav ? 'Tirar dos favoritos' : 'Favoritar') + '</button><button class="btn" id="iLeg">Copiar legenda</button></div>' +
+      (i.propria ? '<div class="linha-btns"><button class="btn" id="iEdit">' + (i.rascunho ? 'Completar roteiro' : 'Editar') + '</button><button class="btn perigo" id="iDel">Apagar ideia</button></div>' : '<button class="btn perigo" id="iEsconder">Não gostei, esconder</button>'),
+      function (r) {
+        $('#iAgendar', r).onclick = function () {
+          var p = criarPost($('#iData', r).value || hojeIso(), i, $('#iHora', r).value); salvar(); render(); aviso('Colocado no calendário'); folhaPost(p.id);
+        };
+        $('#iQuadro', r).onclick = function () {
+          var p = criarPost('', i, ''); salvar(); render(); aviso('Foi pro quadro, em Planejado'); folhaPost(p.id);
+        };
+        $('#iFav', r).onclick = function () { if (fav) D.favoritas.splice(D.favoritas.indexOf(id), 1); else D.favoritas.push(id); salvar(); render(); folhaIdeia(id); };
+        $('#iLeg', r).onclick = function () { copiar(i.legenda || ''); };
+        $('#iGravar', r).onclick = function () { fecharFolha(); modoGravacao(i, null); };
+        if ($('#iEsconder', r)) $('#iEsconder', r).onclick = function () { D.escondidas.push(id); salvar(); fecharFolha(); render(); aviso('Ideia escondida. Dá pra voltar em Ajustes.'); };
+        if ($('#iEdit', r)) $('#iEdit', r).onclick = function () { folhaEditar(i, function () { salvar(); render(); folhaIdeia(id); }); };
+        if ($('#iDel', r)) $('#iDel', r).onclick = function () { if (confirm('Apagar esta ideia?')) { D.ideiasProprias = D.ideiasProprias.filter(function (x) { return x.id !== id; }); salvar(); fecharFolha(); render(); } };
+      });
+  }
+
+  function folhaEditar(i, pronto) {
+    var ops = Object.keys(window.CATEGORIAS).map(function (k) { return '<option value="' + k + '"' + (i.cat === k ? ' selected' : '') + '>' + window.CATEGORIAS[k].nome + '</option>'; }).join('');
+    abrirFolha(
+      '<h2>' + (i.titulo ? 'Editar roteiro' : 'Nova ideia') + '</h2>' +
+      '<label>Título</label><input id="eTit" value="' + esc(i.titulo) + '" placeholder="Ex.: Corte do jogador da semana">' +
+      '<label>Tipo</label><select id="eCat">' + ops + '</select>' +
+      '<div class="linha-btns"><div style="flex:1"><label>Duração</label><input id="eDur" value="' + esc(i.duracao || '15 a 30s') + '"></div><div style="flex:1"><label>Aparece rosto?</label><select id="eRosto"><option value="1">Sim</option><option value="0"' + (i.rosto === false ? ' selected' : '') + '>Não, só mãos</option></select></div></div>' +
+      '<label>Começo (o que prende nos 3 primeiros segundos)</label><textarea id="eGan">' + esc(i.gancho) + '</textarea>' +
+      '<label>Cenas (uma por linha)</label><textarea id="eCenas" style="min-height:130px">' + esc((i.cenas || []).join('\n')) + '</textarea>' +
+      '<label>O que o barbeiro fala</label><textarea id="eFala">' + esc(i.fala) + '</textarea>' +
+      '<label>Legenda</label><textarea id="eLeg">' + esc(i.legenda) + '</textarea>' +
+      '<label>Dica de gravação</label><textarea id="eDica">' + esc(i.dica) + '</textarea>' +
+      '<button class="btn ouro" id="eSalvar">Salvar</button><button class="btn" id="eCancelar">Cancelar</button>',
+      function (r) {
+        $('#eCancelar', r).onclick = function () { pronto ? pronto() : fecharFolha(); };
+        $('#eSalvar', r).onclick = function () {
+          var t = $('#eTit', r).value.trim(); if (!t) { aviso('Coloque um título'); return; }
+          i.titulo = t; i.cat = $('#eCat', r).value; i.duracao = $('#eDur', r).value; i.rosto = $('#eRosto', r).value === '1';
+          i.gancho = $('#eGan', r).value; i.cenas = $('#eCenas', r).value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+          i.fala = $('#eFala', r).value; i.legenda = $('#eLeg', r).value; i.dica = $('#eDica', r).value;
+          if (i.rascunho && (i.gancho.trim() || i.cenas.length || i.fala.trim())) delete i.rascunho;
+          if (pronto) pronto(); else fecharFolha();
+        };
+      });
+  }
+
+  function folhaDia(dia) {
+    var lista = postsDoDia(dia), evs = eventos().filter(function (e) { return e.data === dia; });
+    abrirFolha('<h2>' + dataBonita(dia) + '</h2>' +
+      evs.map(function (e) { return '<div class="card"><b>' + esc(e.nome) + '</b><div class="meta">' + esc(e.tipo) + (e.hora ? ' · ' + esc(e.hora) : '') + '</div></div>'; }).join('') +
+      (lista.length ? lista.map(function (p) { return cardPost(p); }).join('') : '<div class="vazio">Nenhum post neste dia.</div>') +
+      '<button class="btn ouro" id="dSug">Completar com ideias prontas (' + (cli().postsPorDia || 2) + ' por dia)</button>' +
+      '<button class="btn" id="dEsc">Escolher uma ideia do banco</button>',
+      function (r) {
+        $$('[data-post]', r).forEach(function (el) { el.onclick = function () { folhaPost(el.dataset.post); }; });
+        ligarLeg(r);
+        $('#dSug', r).onclick = function () { var n = preencherDias(dia, 1); render(); aviso(n ? n + ' post(s) sugerido(s)' : 'O dia já está completo'); folhaDia(dia); };
+        $('#dEsc', r).onclick = function () { fecharFolha(); filtroIdeia.diaAlvo = dia; ir('ideias'); aviso('Escolha uma ideia pra ' + dataCurta(dia)); };
+      });
+  }
+
+  function folhaEvento(ev) {
+    var novo = !ev; ev = ev || { id: uid(), cliente: D.clienteAtual, nome: '', tipo: TIPOS_EVENTO[0], data: somaDias(hojeIso(), 10), hora: '', local: '', notas: '' };
+    abrirFolha('<h2>' + (novo ? 'Novo evento' : esc(ev.nome)) + '</h2>' +
+      '<label>Nome do evento</label><input id="vNome" value="' + esc(ev.nome) + '" placeholder="Ex.: Festival de Prêmios Inova">' +
+      '<label>Tipo</label><select id="vTipo">' + TIPOS_EVENTO.map(function (t) { return '<option' + (t === ev.tipo ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
+      '<div class="linha-btns"><div style="flex:1"><label>Data</label><input type="date" id="vData" value="' + ev.data + '"></div><div style="flex:1"><label>Hora</label><input type="time" id="vHora" value="' + esc(ev.hora) + '"></div></div>' +
+      '<label>O que precisa gravar / observações</label><textarea id="vNotas" placeholder="Ex.: gravar entrega dos prêmios, entrevistar ganhadores">' + esc(ev.notas) + '</textarea>' +
+      (novo ? '<label style="display:flex;gap:10px;align-items:center;color:var(--tinta)"><input type="checkbox" id="vPauta" checked style="width:22px;height:22px;margin:0"> Criar posts automáticos (anúncio, contagem, cobertura, resumo e depoimentos)</label>' : '') +
+      '<button class="btn ouro" id="vSalvar">Salvar evento</button>' +
+      (novo ? '' : '<button class="btn perigo" id="vDel">Excluir evento</button>'),
+      function (r) {
+        $('#vSalvar', r).onclick = function () {
+          ev.nome = $('#vNome', r).value.trim(); if (!ev.nome) { aviso('Coloque o nome do evento'); return; }
+          ev.tipo = $('#vTipo', r).value; ev.data = $('#vData', r).value; ev.hora = $('#vHora', r).value; ev.notas = $('#vNotas', r).value;
+          var n = 0;
+          if (novo) {
+            D.eventos.push(ev);
+            if ($('#vPauta', r).checked) {
+              window.PAUTA_EVENTO.forEach(function (m) {
+                var dia = somaDias(ev.data, m.dias);
+                if (dia < hojeIso()) return;
+                function tr(s) { return String(s).split('{evento}').join(ev.nome).split('{data}').join(dataCurta(ev.data)); }
+                var ideia = { id: 'evt', cat: 'evento', titulo: tr(m.titulo), duracao: '15 a 30s', rosto: true, gancho: tr(m.gancho), cenas: m.cenas.map(tr), fala: tr(m.fala), legenda: tr(m.legenda), dica: tr(m.dica) };
+                criarPost(dia, ideia, m.dias === 0 ? (ev.hora || '19:00') : '12:00', { evento: ev.id, notas: m.dias === 0 ? ev.notas : '' });
+                n++;
+              });
+            }
+          }
+          salvar(); fecharFolha(); render(); aviso(novo ? 'Evento salvo' + (n ? ' + ' + n + ' posts no calendário' : '') : 'Evento atualizado');
+        };
+        if ($('#vDel', r)) $('#vDel', r).onclick = function () {
+          if (!confirm('Excluir o evento e os posts ligados a ele que ainda não foram postados?')) return;
+          D.eventos = D.eventos.filter(function (x) { return x.id !== ev.id; });
+          D.posts = D.posts.filter(function (p) { return !(p.evento === ev.id && p.status !== 'postado'); });
+          salvar(); fecharFolha(); render();
+        };
+      });
+  }
+
+  function folhaMembro(m) {
+    var novo = !m; m = m || { id: uid(), cliente: D.clienteAtual, nome: '', whats: '', rosto: true, especialidade: '' };
+    abrirFolha('<h2>' + (novo ? 'Novo barbeiro' : esc(m.nome)) + '</h2>' +
+      '<label>Nome</label><input id="mNome" value="' + esc(m.nome) + '">' +
+      '<label>WhatsApp (com DDD)</label><input id="mWhats" inputmode="tel" value="' + esc(m.whats) + '" placeholder="61 99999-9999">' +
+      '<label>Especialidade</label><input id="mEsp" value="' + esc(m.especialidade) + '" placeholder="Ex.: degradê, barba, freestyle">' +
+      '<label>Topa aparecer o rosto nos vídeos?</label><select id="mRosto"><option value="1">Sim</option><option value="0"' + (m.rosto ? '' : ' selected') + '>Não, só mãos</option></select>' +
+      '<button class="btn ouro" id="mSalvar">Salvar</button>' + (novo ? '' : '<button class="btn perigo" id="mDel">Remover</button>'),
+      function (r) {
+        $('#mSalvar', r).onclick = function () {
+          m.nome = $('#mNome', r).value.trim(); if (!m.nome) { aviso('Coloque o nome'); return; }
+          m.whats = $('#mWhats', r).value; m.especialidade = $('#mEsp', r).value; m.rosto = $('#mRosto', r).value === '1';
+          if (novo) D.equipe.push(m); salvar(); fecharFolha(); render();
+        };
+        if ($('#mDel', r)) $('#mDel', r).onclick = function () { D.equipe = D.equipe.filter(function (x) { return x.id !== m.id; }); salvar(); fecharFolha(); render(); };
+      });
+  }
+
+  // ---------- telas ----------
+  var telaAtual = 'painel', diaSel = '', verMes = false, mesVisto = new Date(), filtroIdeia = { cat: '', busca: '', diaAlvo: '' };
+
+  function telaPainel() {
+    var h = hojeIso(), meta = cli().postsPorDia || 2;
+    if (!diaSel) diaSel = h;
+    var a = mesVisto.getFullYear(), m = mesVisto.getMonth(), primeiro = new Date(a, m, 1), ini = new Date(a, m, 1 - primeiro.getDay());
+    var ACAO = { planejado: 'Mandar o roteiro pro barbeiro', enviado: 'Gravar', gravado: 'Editar o vídeo', editado: 'Postar' };
+    var foco = posts().filter(function (p) { return p.status !== 'postado' && p.data >= somaDias(h, -2); })
+      .sort(function (x, y) { return (x.data + (x.hora || '')).localeCompare(y.data + (y.hora || '')); })[0];
+    var html = '', focoHtml = '';
+    if (foco) {
+      focoHtml += '<div class="card foco"><div class="rot-tit" style="margin-top:0">Sua próxima tarefa</div>' +
+        '<div class="foco-acao">' + ACAO[foco.status] + '</div><div class="titulo">' + esc(foco.ideia.titulo) + '</div>' +
+        '<div class="meta"><span>Post de ' + dataCurta(foco.data) + (foco.hora ? ' às ' + esc(foco.hora) : '') + '</span></div>' +
+        '<div class="linha-btns">' + (foco.status === 'enviado' ? '<button class="btn" id="hGravar" data-foco="' + foco.id + '">Modo gravação</button>' : '<button class="btn" data-post="' + foco.id + '">Abrir roteiro</button>') + '<button class="btn ouro" id="hFeito" data-foco="' + foco.id + '">Feito</button></div>' +
+        (foco.status === 'editado' && foco.ideia.legenda ? '<button class="btn" data-leg="' + foco.id + '">Copiar legenda pra postar</button>' : '') + '</div>';
+    }
+    var celula = function (d, s, fora) {
+      var lp = postsDoDia(s), ev = eventos().some(function (e) { return e.data === s; });
+      return '<div class="dia' + (fora ? ' fora' : '') + (s === h ? ' hoje' : '') + (s === diaSel ? ' sel' : '') + '" data-dia="' + s + '"><span>' + d.getDate() + '</span>' +
+        '<div class="pts">' + lp.map(function (p) { return '<i class="pt" style="background:' + (p.status === 'postado' ? 'var(--ok)' : cat(p.ideia.cat).cor) + '"></i>'; }).join('') + '</div>' +
+        (ev ? '<i class="ev"></i>' : '') + '</div>';
+    };
+    var seta = function (id, rot, path) { return '<button class="seta" id="' + id + '" aria-label="' + rot + '"><svg viewBox="0 0 24 24"><path d="' + path + '"/></svg></button>'; };
+    var cab = SEMANA.map(function (s) { return '<div class="sem">' + s + '</div>'; }).join('');
+    if (verMes) {
+      html += '<div class="card cal-card"><div class="cal-topo">' + seta('cAnt', 'Mês anterior', 'M15 6l-6 6 6 6') + '<div class="mes">' + MESES[m] + ' ' + a + '</div>' + seta('cProx', 'Próximo mês', 'M9 6l6 6-6 6') + '</div><div class="cal" id="calArrasta" data-modo="mes">' + cab;
+      for (var k = 0; k < 42; k++) {
+        var d = new Date(ini); d.setDate(ini.getDate() + k);
+        if (k >= 35 && d.getMonth() !== m) break;
+        html += celula(d, iso(d), d.getMonth() !== m);
+      }
+    } else {
+      var ws = somaDias(diaSel, -deIso(diaSel).getDay()), dSel = deIso(diaSel);
+      html += '<div class="card cal-card"><div class="cal-topo">' + seta('wAnt', 'Semana anterior', 'M15 6l-6 6 6 6') + '<div class="mes">' + MESES[dSel.getMonth()] + ' ' + dSel.getFullYear() + '</div>' + seta('wProx', 'Próxima semana', 'M9 6l6 6-6 6') + '</div><div class="cal faixa" id="calArrasta" data-modo="semana">' + cab;
+      for (var j = 0; j < 7; j++) { var sj = somaDias(ws, j); html += celula(deIso(sj), sj, false); }
+    }
+    html += '</div><div class="legenda-cal"><span><i style="background:var(--ok)"></i>postado</span><span><i style="background:#b9c4c1"></i>a fazer (cor = tipo)</span><span><i class="ev"></i>evento</span></div>' +
+      '<div class="cal-acoes">' + (diaSel !== h ? '<button class="link" id="cHoje">Voltar pra hoje</button>' : '<span class="sub" style="margin:0;font-size:12px">Arraste pro lado pra mudar ' + (verMes ? 'o mês' : 'a semana') + '</span>') +
+      '<button class="link" id="cModo">' + (verMes ? 'Ver só a semana' : 'Ver mês inteiro') + '</button></div></div>';
+    html += focoHtml;
+    var lista = postsDoDia(diaSel), evs = eventos().filter(function (e) { return e.data === diaSel; });
+    html += '<div class="dia-tit"><b>' + (diaSel === h ? 'Hoje, ' : '') + dataBonita(diaSel) + '</b><span class="sub" style="margin:0">' + lista.length + '/' + meta + ' posts</span></div>' +
+      evs.map(function (e) { return '<div class="card post" data-evento="' + e.id + '"><div class="barra" style="background:var(--ouro)"></div><div class="corpo"><div class="titulo">' + esc(e.nome) + '</div><div class="meta"><span class="chip">' + esc(e.tipo) + '</span>' + (e.hora ? '<span>' + esc(e.hora) + '</span>' : '') + '</div></div></div>'; }).join('') +
+      (lista.length ? lista.map(function (p) { return cardPost(p); }).join('') : '<div class="card vazio">Nenhum post neste dia.</div>') +
+      '<div class="linha-btns">' + (lista.length < meta ? '<button class="btn ouro" id="pDia">Completar com ideias prontas</button>' : '') + '<button class="btn" id="pEsc">Escolher do banco</button></div>';
+    var semanaFim = somaDias(h, 6);
+    var daSemana = posts().filter(function (p) { return p.data >= h && p.data <= semanaFim; });
+    var postados = daSemana.filter(function (p) { return p.status === 'postado'; }).length;
+    var aGravar = posts().filter(function (p) { return p.data >= h && (p.status === 'planejado' || p.status === 'enviado'); }).length;
+    var sq = sequencia();
+    html += '<div class="card seq"><b>' + sq.n + '</b><div><div class="titulo">' + (sq.n === 1 ? 'dia seguido postando' : 'dias seguidos postando') + '</div><div class="sub" style="margin:2px 0 0">' +
+      (sq.n === 0 ? 'Marque um post como Postado pra começar a sequência.' : sq.hoje ? 'Hoje já tá garantido. Boa!' : 'Posta hoje pra não perder a sequência.') + '</div></div></div>';
+    html += '<h3>Planejamento</h3><div class="resumo"><div class="card"><b>' + daSemana.length + '</b><span>posts na semana</span></div><div class="card"><b>' + aGravar + '</b><span>pra gravar</span></div><div class="card"><b>' + postados + '</b><span>postados</span></div></div>' +
+      '<div class="linha-btns"><button class="btn" id="hSemana">Montar os próximos 7 dias</button><button class="btn" id="cMes">Completar o mês</button></div>' +
+      '<button class="btn whats" id="hBarb">Mandar roteiros da semana pros barbeiros</button>';
+    var pend = posts().filter(function (p) { return p.data >= h && p.status === 'planejado' && !p.barbeiro; }).length;
+    if (pend) html += '<div class="sub" style="margin-top:12px">' + pend + ' roteiro(s) ainda sem barbeiro definido.</div>';
+    return html;
+  }
+
+  function telaIdeias() {
+    var lista = todasIdeias();
+    if (filtroIdeia.cat === 'fav') lista = lista.filter(function (i) { return D.favoritas.indexOf(i.id) >= 0; });
+    else if (filtroIdeia.cat === 'minhas') lista = lista.filter(function (i) { return i.propria; });
+    else if (filtroIdeia.cat === 'semrosto') lista = lista.filter(function (i) { return i.rosto === false; });
+    else if (filtroIdeia.cat) lista = lista.filter(function (i) { return i.cat === filtroIdeia.cat; });
+    if (filtroIdeia.busca) { var b = filtroIdeia.busca.toLowerCase(); lista = lista.filter(function (i) { return (i.titulo + ' ' + i.gancho + ' ' + i.fala).toLowerCase().indexOf(b) >= 0; }); }
+    var cats = [['', 'Todas'], ['fav', 'Favoritas'], ['minhas', 'Minhas ideias'], ['semrosto', 'Sem rosto']].concat(Object.keys(window.CATEGORIAS).filter(function (k) { return k !== 'evento'; }).map(function (k) { return [k, window.CATEGORIAS[k].nome]; }));
+    return (filtroIdeia.diaAlvo ? '<div class="card" style="border-color:var(--ouro)">Escolhendo ideia para <b>' + dataBonita(filtroIdeia.diaAlvo) + '</b> <button class="btn peq" id="iCancelaAlvo" style="float:right">Cancelar</button></div>' : '') +
+      '<h2>Banco de ideias</h2><div class="sub">' + todasIdeias().length + ' roteiros prontos pra seguir</div>' +
+      '<input class="busca" id="iBusca" placeholder="Buscar (ex.: degradê, barba, curso)" value="' + esc(filtroIdeia.busca) + '">' +
+      '<div class="filtros">' + cats.map(function (c) { return '<button data-cat="' + c[0] + '" class="' + (filtroIdeia.cat === c[0] ? 'ativo' : '') + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+      '<button class="btn ouro" id="iNova" style="margin:0 0 12px">Cadastrar minha ideia</button>' +
+      (lista.length ? lista.map(cardIdeia).join('') : '<div class="vazio">Nenhuma ideia encontrada.</div>');
+  }
+
+  // ---------- quadro (kanban do processo do vídeo) ----------
+  function telaQuadro() {
+    var h = hojeIso(), corte = somaDias(h, -7);
+    var cols = STATUS.map(function (s) {
+      var l = posts().filter(function (p) { return p.status === s[0] && (s[0] !== 'postado' || (p.data && p.data >= corte)); })
+        .sort(function (a, b) { return ((a.data || '9999') + (a.hora || '')).localeCompare((b.data || '9999') + (b.hora || '')); });
+      return '<div class="kcol"><div class="khead st-' + s[0] + '">' + s[1] + ' <b>' + l.length + '</b></div>' +
+        (l.length ? l.map(function (p) {
+          var c = cat(p.ideia.cat), b = equipe().find(function (e) { return e.id === p.barbeiro; }), k = STATUS.findIndex(function (x) { return x[0] === p.status; });
+          return '<div class="kcard" data-post="' + p.id + '" style="border-left-color:' + c.cor + '"><div class="titulo">' + esc(p.ideia.titulo) + '</div>' +
+            '<div class="meta"><span>' + (p.data ? 'posta ' + dataCurta(p.data) : 'sem data') + '</span>' + (b ? '<span>com ' + esc(b.nome) + '</span>' : '') + '</div>' +
+            '<div class="kmove">' + (k > 0 ? '<button data-mv="' + p.id + '" data-d="-1" aria-label="Voltar etapa">‹</button>' : '<span></span>') +
+            (k < STATUS.length - 1 ? '<button data-mv="' + p.id + '" data-d="1">' + STATUS[k + 1][1] + ' ›</button>' : '') + '</div></div>';
+        }).join('') : '<div class="kvazio">Nada aqui</div>') + '</div>';
+    }).join('');
+    return '<h2>Quadro dos vídeos</h2><div class="sub">O caminho de cada vídeo: roteiro, gravação, edição e postagem. Toque no vídeo pra abrir o roteiro, ou use o botão pra passar de etapa.</div>' +
+      '<button class="btn ouro" id="qIdeias" style="margin:0 0 12px">Pegar uma ideia do banco</button>' +
+      '<div class="kboard">' + cols + '</div>';
+  }
+
+  // ---------- stories: quadros fixos da semana ----------
+  var STORIES = [
+    { dow: 1, nome: 'Bom dia, Inova', oque: 'Abertura da semana: porta abrindo, café, bancada pronta, e os horários livres da semana.', ex: 'Bom dia! Semana começando na Inova. Ainda tem horário na terça e na quarta, é só clicar no link.', fig: 'Link de agendamento' },
+    { dow: 2, nome: 'Dica do Barbeiro', oque: 'Um barbeiro dá 1 dica rápida (até 15 s) de cabelo ou barba.', ex: 'Dica de terça: não lava o cabelo com água muito quente, que resseca o fio e o corte perde a forma.', fig: 'Caixa de perguntas: "Manda sua dúvida"' },
+    { dow: 3, nome: 'Qual você escolhe?', oque: 'Duas fotos de cortes ou barbas lado a lado e uma enquete.', ex: 'Degradê baixo ou degradê alto? Vota aí.', fig: 'Enquete' },
+    { dow: 4, nome: 'Antes e Depois', oque: 'A transformação da semana: como chegou e como saiu.', ex: 'Olha como ele chegou… e como saiu. Transformação de quinta!', fig: 'Slider de emoji' },
+    { dow: 5, nome: 'Sextou na Inova', oque: 'Correria de sexta e os horários livres para sábado.', ex: 'Sextou! Sábado ainda tem horário às [horários]. Garanta o seu.', fig: 'Link + contagem regressiva' },
+    { dow: 6, nome: 'Bastidores do sábado', oque: 'Vídeos curtos da correria: equipe, clientes, música, movimento.', ex: 'Sábado é assim aqui na Inova.', fig: 'Música' },
+    { dow: 0, nome: 'Melhores da semana', oque: 'Sequência com os melhores cortes da semana e um recado leve.', ex: 'Os cortes mais bonitos da semana. Segunda tem mais! Bom descanso.', fig: 'Quiz: "Qual foi o melhor?"' }
+  ];
+  var storySeg = '';
+  function segundaDe(s) { var d = deIso(s); return somaDias(s, -((d.getDay() + 6) % 7)); }
+  function storiesFeitos(seg) { if (!D.stories) D.stories = {}; var k = D.clienteAtual + '|' + seg; return D.stories[k] || (D.stories[k] = {}); }
+  function telaStories() {
+    var h = hojeIso(); if (!storySeg) storySeg = segundaDe(h);
+    var feitos = storiesFeitos(storySeg), n = 0;
+    var cards = [0, 1, 2, 3, 4, 5, 6].map(function (k) {
+      var dia = somaDias(storySeg, k), q = STORIES.find(function (x) { return x.dow === deIso(dia).getDay(); }), f = !!feitos[q.dow];
+      if (f) n++;
+      return '<div class="card story' + (dia === h ? ' hoje' : '') + (f ? ' feito' : '') + '"><div class="rot-tit" style="margin-top:0">' + dataBonita(dia) + (dia === h ? ' · hoje' : '') + '</div>' +
+        '<div class="titulo" style="font-size:17px">' + esc(q.nome) + '</div><p style="margin:4px 0 8px">' + esc(q.oque) + '</p>' +
+        '<div class="story-ex">"' + esc(q.ex) + '"</div><div class="sub" style="margin:6px 0 8px">Figurinha: ' + esc(q.fig) + '</div>' +
+        '<div class="story-acoes"><button class="btn peq" data-scopia="' + q.dow + '">Copiar texto</button><label class="story-ok"><input type="checkbox" data-sok="' + q.dow + '"' + (f ? ' checked' : '') + '> Postado</label></div></div>';
+    }).join('');
+    var seta = function (id, rot, path) { return '<button class="seta" id="' + id + '" aria-label="' + rot + '"><svg viewBox="0 0 24 24"><path d="' + path + '"/></svg></button>'; };
+    return '<h2>Stories da semana</h2><div class="sub">Um quadro fixo pra cada dia. Sempre o mesmo, toda semana, pra virar costume de quem segue.</div>' +
+      '<div class="card story-sem">' + seta('sAnt', 'Semana anterior', 'M15 6l-6 6 6 6') + '<div style="text-align:center"><b>' + dataCurta(storySeg) + ' a ' + dataCurta(somaDias(storySeg, 6)) + '</b><div class="sub" style="margin:0">' + n + ' de 7 postados</div></div>' + seta('sProx', 'Próxima semana', 'M9 6l6 6-6 6') + '</div>' +
+      (storySeg !== segundaDe(h) ? '<button class="link" id="sHoje" style="margin:0 0 8px">Voltar pra esta semana</button>' : '') + cards;
+  }
+
+  function telaEventos() {
+    var h = hojeIso(), lista = eventos().slice().sort(function (a, b) { return a.data.localeCompare(b.data); });
+    var fut = lista.filter(function (e) { return e.data >= h; }), pas = lista.filter(function (e) { return e.data < h; }).reverse();
+    function card(e) {
+      var n = posts().filter(function (p) { return p.evento === e.id; }).length;
+      return '<div class="card post" data-evento="' + e.id + '"><div class="barra" style="background:' + cat('evento').cor + '"></div><div class="corpo"><div class="titulo">' + esc(e.nome) + '</div><div class="meta"><span>' + dataBonita(e.data) + (e.hora ? ' · ' + esc(e.hora) : '') + '</span><span class="chip">' + esc(e.tipo) + '</span>' + (n ? '<span>' + n + ' posts</span>' : '') + '</div>' + (e.notas ? '<div class="sub" style="margin:6px 0 0">' + esc(e.notas) + '</div>' : '') + '</div></div>';
+    }
+    return '<h2>Agenda da barbearia</h2><div class="sub">Festival de prêmios, cursos, aulas, workshops… Cada evento já cria os posts de antes, durante e depois.</div>' +
+      '<button class="btn ouro" id="eNovo" style="margin-bottom:12px">Novo evento</button>' +
+      '<h3>Próximos</h3>' + (fut.length ? fut.map(card).join('') : '<div class="card vazio">Nenhum evento marcado.</div>') +
+      (pas.length ? '<h3>Já aconteceram</h3>' + pas.map(card).join('') : '');
+  }
+
+  function telaMais() {
+    var c = cli();
+    return '<h2>Ajustes</h2>' +
+      '<h3>Cliente</h3><div class="card"><label style="margin-top:0">Trabalhando para</label><select id="mCli">' + D.clientes.map(function (x) { return '<option value="' + x.id + '"' + (x.id === c.id ? ' selected' : '') + '>' + esc(x.nome) + '</option>'; }).join('') + '</select>' +
+      '<label>Nome deste cliente</label><input id="mCliNome" value="' + esc(c.nome) + '">' +
+      '<label>Posts por dia</label><select id="mPpd">' + [1, 2, 3].map(function (n) { return '<option' + (n === (c.postsPorDia || 2) ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select>' +
+      '<button class="btn" id="mNovoCli">Adicionar outro cliente</button></div>' +
+      '<h3>Equipe (' + equipe().length + ')</h3>' + equipe().map(function (e) { return '<div class="card dia-lista" data-membro="' + e.id + '"><span><b>' + esc(e.nome) + '</b>' + (e.especialidade ? ' · ' + esc(e.especialidade) : '') + '</span><span class="sub" style="margin:0">' + (e.rosto ? '' : 'sem rosto · ') + (e.whats ? 'WhatsApp ok' : 'sem WhatsApp') + '</span></div>'; }).join('') +
+      '<button class="btn ouro" id="mNovoMembro">Cadastrar barbeiro</button>' +
+      '<h3>Ideias escondidas</h3><div class="card">' + (D.escondidas.length ? D.escondidas.length + ' ideia(s) escondida(s). <button class="btn peq" id="mVoltar">Mostrar de novo</button>' : 'Nenhuma.') + '</div>' +
+      '<h3>Salvo na nuvem</h3><div class="card"><div class="sub" style="margin:0 0 6px">Tudo que você faz é salvo sozinho na nuvem. Se trocar de celular, é só usar o seu código abaixo.</div>' +
+      '<div class="rot-tit" style="margin-top:4px">Seu código</div><div class="codigo">' + esc(nuvem.codigo || '...') + '</div>' +
+      '<div class="sub" id="nuvemStatus" style="margin:4px 0 8px">' + esc(textoNuvem()) + '</div>' +
+      '<div class="sub" style="margin:0 0 6px">Guarde esse código num lugar seguro (manda pra você mesmo no WhatsApp). Quem tiver o código vê seus dados.</div>' +
+      '<div class="linha-btns"><button class="btn" id="nCopiar">Copiar código</button><button class="btn" id="nAgora">Salvar agora</button></div>' +
+      '<label>Usar em outro celular</label><input id="nCod" placeholder="Cole aqui o código do outro celular" autocapitalize="off" autocomplete="off">' +
+      '<button class="btn" id="nPuxar">Puxar dados da nuvem</button></div>' +
+      '<h3>Cópia em arquivo</h3><div class="card"><div class="sub" style="margin:0 0 6px">Se quiser, também dá pra baixar uma cópia em arquivo.</div>' +
+      '<button class="btn" id="mExp">Baixar cópia</button><button class="btn" id="mImp">Restaurar cópia</button><input type="file" id="mArq" accept=".json,application/json" hidden></div>' +
+      '<button class="btn perigo" id="mZerar" style="margin-top:18px">Apagar todos os posts deste cliente</button>' +
+      '<div class="sub" style="text-align:center;margin-top:18px">Dica: no celular, toque em "Compartilhar" → "Adicionar à Tela de Início" pra usar como app.</div>';
+  }
+
+
+  // ---------- modo gravação (cenas + teleprompter) ----------
+  var grav = { rodando: false, vel: 3, fonte: 30, raf: 0, lock: null, acc: 0 };
+  try { var gs = JSON.parse(localStorage.getItem(CHAVE + '.grav')); if (gs) { grav.vel = gs.vel || 3; grav.fonte = gs.fonte || 30; } } catch (e) {}
+  function textoPrompter(i) {
+    var partes = [];
+    if (i.gancho) partes.push(i.gancho);
+    if (i.fala && !/^sem fala/i.test(i.fala.trim())) partes.push(i.fala);
+    else if (i.cenas && i.cenas.length) partes.push(i.cenas.join('\n\n'));
+    if (i.anotacao) partes.push(i.anotacao);
+    return partes.join('\n\n') || 'Sem texto pra ler. Edite o roteiro e escreva a fala.';
+  }
+  function modoGravacao(i, p) {
+    var ok = p ? (p.cenasOk = p.cenasOk || []) : [];
+    var aba = (i.cenas && i.cenas.length) ? 'cenas' : 'prompter';
+    var el = document.createElement('div'); el.className = 'grav'; document.body.appendChild(el);
+    document.body.style.overflow = 'hidden';
+    try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { grav.lock = l; }, function () {}); } catch (e) {}
+    function guardaPref() { localStorage.setItem(CHAVE + '.grav', JSON.stringify({ vel: grav.vel, fonte: grav.fonte })); }
+    function parar() { grav.rodando = false; cancelAnimationFrame(grav.raf); var b = $('#gPlay', el); if (b) b.textContent = 'Rolar'; }
+    function rolar() {
+      grav.rodando = true; grav.acc = 0; var b = $('#gPlay', el); if (b) b.textContent = 'Pausar';
+      var ultimo = performance.now();
+      function passo(agora) {
+        if (!grav.rodando) return;
+        var caixa = $('#gTexto', el); if (!caixa) return;
+        grav.acc += (agora - ultimo) / 1000 * grav.vel * 16; ultimo = agora;
+        var px = Math.floor(grav.acc);
+        if (px) { caixa.scrollTop += px; grav.acc -= px; }
+        if (caixa.scrollTop + caixa.clientHeight >= caixa.scrollHeight - 2) { parar(); return; }
+        grav.raf = requestAnimationFrame(passo);
+      }
+      grav.raf = requestAnimationFrame(passo);
+    }
+    function fechar() {
+      parar(); if (grav.lock) { try { grav.lock.release(); } catch (e) {} grav.lock = null; }
+      el.remove(); document.body.style.overflow = '';
+      if (p) { salvar(); render(); folhaPost(p.id); }
+    }
+    function desenha() {
+      parar();
+      var cenas = i.cenas || [], feitas = cenas.filter(function (c, n) { return ok.indexOf(n) >= 0; }).length;
+      var topo = '<div class="grav-topo"><div class="grav-tit">' + esc(i.titulo) + '</div><button class="fechar" id="gFechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+        '<div class="grav-abas"><button data-aba="cenas" class="' + (aba === 'cenas' ? 'ativo' : '') + '">Cenas ' + feitas + '/' + cenas.length + '</button><button data-aba="prompter" class="' + (aba === 'prompter' ? 'ativo' : '') + '">Teleprompter</button></div>';
+      if (aba === 'cenas') {
+        el.innerHTML = topo + '<div class="grav-corpo">' +
+          (i.gancho ? '<div class="grav-gancho"><span>Começo (3 primeiros segundos)</span>' + esc(i.gancho) + '</div>' : '') +
+          (cenas.length ? '<div class="grav-dica">Toque na cena quando ela estiver gravada.</div>' : '<div class="grav-dica">Esse roteiro não tem cenas. Use o teleprompter.</div>') +
+          cenas.map(function (c, n) { var f = ok.indexOf(n) >= 0; return '<button class="grav-cena' + (f ? ' feita' : '') + '" data-cena="' + n + '"><i>' + (f ? '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>' : (n + 1)) + '</i><span>' + esc(c) + '</span></button>'; }).join('') +
+          (p && cenas.length && feitas === cenas.length && ['planejado', 'enviado'].indexOf(p.status) >= 0 ? '<button class="btn ouro" id="gGravado">Tudo gravado! Marcar como Gravado</button>' : '') +
+          (i.dica ? '<div class="grav-gancho" style="margin-top:14px"><span>Dica de gravação</span>' + esc(i.dica) + '</div>' : '') +
+          '</div>';
+      } else {
+        el.innerHTML = topo + '<div class="grav-prompter" id="gTexto" style="font-size:' + grav.fonte + 'px"><div class="grav-espaco"></div>' + esc(textoPrompter(i)).replace(/\n/g, '<br>') + '<div class="grav-espaco"></div></div>' +
+          '<div class="grav-ctrl"><button id="gMenosF" aria-label="Diminuir letra">A-</button><button id="gMaisF" aria-label="Aumentar letra">A+</button>' +
+          '<button id="gPlay" class="play">Rolar</button>' +
+          '<button id="gMenosV" aria-label="Mais devagar">-</button><span id="gVel">Vel. ' + grav.vel + '</span><button id="gMaisV" aria-label="Mais rápido">+</button></div>';
+      }
+      $('#gFechar', el).onclick = fechar;
+      $$('[data-aba]', el).forEach(function (b) { b.onclick = function () { aba = b.dataset.aba; desenha(); }; });
+      $$('[data-cena]', el).forEach(function (b) {
+        b.onclick = function () {
+          var n = +b.dataset.cena, k = ok.indexOf(n);
+          if (k >= 0) ok.splice(k, 1); else { ok.push(n); if (navigator.vibrate) navigator.vibrate(15); }
+          if (p) salvar(); desenha();
+        };
+      });
+      var gg = $('#gGravado', el); if (gg) gg.onclick = function () { p.status = 'gravado'; salvar(); aviso('Boa! Agora é editar o vídeo.'); fechar(); };
+      var tx = $('#gTexto', el); if (tx) tx.onclick = function () { grav.rodando ? parar() : rolar(); };
+      var pl = $('#gPlay', el); if (pl) pl.onclick = function () { grav.rodando ? parar() : rolar(); };
+      function fonte(dl) { grav.fonte = Math.max(20, Math.min(56, grav.fonte + dl)); tx.style.fontSize = grav.fonte + 'px'; guardaPref(); }
+      function vel(dl) { grav.vel = Math.max(1, Math.min(10, grav.vel + dl)); $('#gVel', el).textContent = 'Vel. ' + grav.vel; guardaPref(); }
+      if (tx) {
+        $('#gMenosF', el).onclick = function () { fonte(-4); }; $('#gMaisF', el).onclick = function () { fonte(4); };
+        $('#gMenosV', el).onclick = function () { vel(-1); }; $('#gMaisV', el).onclick = function () { vel(1); };
+      }
+    }
+    desenha();
+  }
+
+  // ---------- anotar ideia rápida ----------
+  function folhaRapida() {
+    var catSel = '', dia = diaSel || hojeIso();
+    var cs = Object.keys(window.CATEGORIAS).filter(function (k) { return k !== 'evento'; });
+    abrirFolha(
+      '<h2>Anotar ideia</h2><div class="sub">Escreve do jeito que vier. Depois você completa o roteiro com calma.</div>' +
+      '<textarea id="rTexto" style="min-height:110px" placeholder="Ex.: cliente que pede o corte igual ao do pai, gravar a reação"></textarea>' +
+      '<label>Tipo (opcional)</label><div class="chips-sel">' + cs.map(function (k) { return '<button data-rcat="' + k + '">' + esc(window.CATEGORIAS[k].nome) + '</button>'; }).join('') + '</div>' +
+      '<button class="btn ouro" id="rSalvar">Salvar no banco de ideias</button>' +
+      '<button class="btn" id="rDia">Salvar e colocar em ' + (dia === hojeIso() ? 'hoje' : dataCurta(dia)) + '</button>',
+      function (r) {
+        var t = $('#rTexto', r); setTimeout(function () { t.focus(); }, 50);
+        $$('[data-rcat]', r).forEach(function (b) { b.onclick = function () { catSel = catSel === b.dataset.rcat ? '' : b.dataset.rcat; $$('[data-rcat]', r).forEach(function (x) { x.classList.toggle('ativo', x.dataset.rcat === catSel); }); }; });
+        function criar() {
+          var texto = t.value.trim(); if (!texto) { aviso('Escreve a ideia primeiro'); t.focus(); return null; }
+          var linha = texto.split('\n')[0].trim(), titulo = linha.length > 70 ? linha.slice(0, 67).trim() + '...' : linha;
+          var i = { id: 'p' + uid(), propria: true, rascunho: true, cliente: D.clienteAtual, cat: catSel || 'trend', titulo: titulo, duracao: '15 a 30s', rosto: true, gancho: '', cenas: [], fala: '', legenda: '', dica: '', anotacao: texto !== titulo ? texto : '' };
+          D.ideiasProprias.push(i); return i;
+        }
+        $('#rSalvar', r).onclick = function () { var i = criar(); if (!i) return; salvar(); fecharFolha(); render(); aviso('Ideia salva no banco'); };
+        $('#rDia', r).onclick = function () {
+          var i = criar(); if (!i) return;
+          criarPost(dia, i, HORAS[postsDoDia(dia).length % 3]); salvar(); fecharFolha();
+          diaSel = dia; if (telaAtual !== 'painel') ir('painel'); else render(); aviso('Ideia salva e colocada em ' + dataCurta(dia));
+        };
+      });
+  }
+  $('#btnRapida').onclick = folhaRapida;
+
+  // ---------- render e eventos ----------
+  function render() {
+    $('#nomeCliente').textContent = cli().nome;
+    var f = { painel: telaPainel, quadro: telaQuadro, ideias: telaIdeias, stories: telaStories, eventos: telaEventos, mais: telaMais }[telaAtual] || telaPainel;
+    $('#tela').innerHTML = f();
+    $$('.nav button').forEach(function (b) { b.classList.toggle('ativo', b.dataset.tela === telaAtual); });
+    ligar($('#tela'));
+  }
+  function ir(t) { telaAtual = t; render(); window.scrollTo(0, 0); }
+  $$('.nav button').forEach(function (b) { b.onclick = function () { if (b.dataset.tela !== 'ideias') filtroIdeia.diaAlvo = ''; ir(b.dataset.tela); }; });
+  $('#btnSurpresa').onclick = function () { var l = todasIdeias(); folhaIdeia(l[Math.floor(Math.random() * l.length)].id); };
+
+  function on(sel, fn) { var el = $(sel); if (el) el.onclick = fn; }
+  function ligar(r) {
+    $$('[data-post]', r).forEach(function (el) { el.onclick = function () { folhaPost(el.dataset.post); }; });
+    $$('[data-dia]', r).forEach(function (el) { el.onclick = function () { diaSel = el.dataset.dia; render(); }; });
+    $$('[data-evento]', r).forEach(function (el) { el.onclick = function () { folhaEvento(D.eventos.find(function (e) { return e.id === el.dataset.evento; })); }; });
+    $$('[data-membro]', r).forEach(function (el) { el.onclick = function () { folhaMembro(D.equipe.find(function (e) { return e.id === el.dataset.membro; })); }; });
+    $$('[data-ideia]', r).forEach(function (el) {
+      el.onclick = function () {
+        if (filtroIdeia.diaAlvo) { var dia = filtroIdeia.diaAlvo; var p = criarPost(dia, acharIdeia(el.dataset.ideia), HORAS[postsDoDia(dia).length % 3]); filtroIdeia.diaAlvo = ''; salvar(); aviso('Adicionado em ' + dataCurta(dia)); diaSel = dia; ir('painel'); folhaPost(p.id); }
+        else folhaIdeia(el.dataset.ideia);
+      };
+    });
+    $$('[data-mv]', r).forEach(function (el) {
+      el.onclick = function (e) {
+        e.stopPropagation();
+        var p = D.posts.find(function (x) { return x.id === el.dataset.mv; }); if (!p) return;
+        var ordem = STATUS.map(function (x) { return x[0]; }), k = ordem.indexOf(p.status) + (+el.dataset.d);
+        p.status = ordem[Math.max(0, Math.min(ordem.length - 1, k))];
+        if (p.status === 'postado' && !p.data) p.data = hojeIso();
+        salvar(); render(); aviso('Agora em: ' + statusNome(p.status));
+      };
+    });
+    on('#qIdeias', function () { ir('ideias'); });
+    $$('[data-sok]', r).forEach(function (el) { el.onchange = function () { var f = storiesFeitos(storySeg); if (el.checked) f[el.dataset.sok] = 1; else delete f[el.dataset.sok]; salvar(); render(); }; });
+    $$('[data-scopia]', r).forEach(function (el) { el.onclick = function () { var q = STORIES.find(function (x) { return String(x.dow) === el.dataset.scopia; }); copiar(q.ex); }; });
+    on('#sAnt', function () { storySeg = somaDias(storySeg, -7); render(); });
+    on('#sProx', function () { storySeg = somaDias(storySeg, 7); render(); });
+    on('#sHoje', function () { storySeg = ''; render(); });
+    $$('[data-cat]', r).forEach(function (el) { el.onclick = function () { filtroIdeia.cat = el.dataset.cat; render(); }; });
+    var busca = $('#iBusca'); if (busca) busca.oninput = function () { filtroIdeia.busca = busca.value; var pos = busca.selectionStart; render(); var b2 = $('#iBusca'); b2.focus(); b2.setSelectionRange(pos, pos); };
+    on('#iCancelaAlvo', function () { filtroIdeia.diaAlvo = ''; render(); });
+    on('#iNova', function () { var i = { id: 'p' + uid(), propria: true, cliente: D.clienteAtual, cat: 'didatico', titulo: '', duracao: '15 a 30s', rosto: true, gancho: '', cenas: [], fala: '', legenda: '', dica: '' }; folhaEditar(i, function () { D.ideiasProprias.push(i); salvar(); render(); folhaIdeia(i.id); }); });
+    on('#hFeito', function () {
+      var p = D.posts.find(function (x) { return x.id === $('#hFeito').dataset.foco; }); if (!p) return;
+      var ordem = STATUS.map(function (x) { return x[0]; }); p.status = ordem[Math.min(ordem.indexOf(p.status) + 1, ordem.length - 1)];
+      salvar(); render(); aviso(p.status === 'postado' ? 'Mandou bem! Post concluído.' : 'Boa! Próxima etapa: ' + statusNome(p.status));
+    });
+    on('#pDia', function () { var n = preencherDias(diaSel || hojeIso(), 1); render(); aviso(n ? n + ' post(s) sugerido(s)' : 'O dia já está completo'); });
+    on('#pEsc', function () { filtroIdeia.diaAlvo = diaSel || hojeIso(); ir('ideias'); aviso('Escolha uma ideia pra ' + dataCurta(filtroIdeia.diaAlvo)); });
+    ligarLeg(r);
+    on('#hBarb', folhaBarbeiros);
+    on('#nCopiar', function () { if (nuvem.codigo) copiar(nuvem.codigo); });
+    on('#nAgora', function () { if (!nuvem.codigo) { ativarNuvem(); return; } nuvemPendente = true; enviarNuvem().then(function () { aviso(nuvem.erro ? 'Sem internet agora' : 'Salvo na nuvem'); }); });
+    on('#nPuxar', function () {
+      var cod = ($('#nCod').value || '').trim().toLowerCase(); if (cod.length < 16) { aviso('Código incompleto'); return; }
+      rpc('estudio_carregar', { p_codigo: cod }).then(function (res) {
+        var row = res && res[0]; if (!row || !row.dados || !row.dados.clientes) { aviso('Não achei esse código'); return; }
+        if (!confirm('Trocar os dados deste celular pelos da nuvem? O que está aqui agora será substituído.')) return;
+        D = row.dados; nuvem.codigo = cod; nuvem.ultimo = row.atualizado; nuvem.erro = ''; nuvemPendente = false; guardaNuvem();
+        localStorage.setItem(CHAVE, JSON.stringify(D)); render(); aviso('Dados puxados da nuvem');
+      }, function () { aviso('Sem internet agora. Tenta de novo.'); });
+    });
+    on('#hSemana', function () { var n = preencherDias(hojeIso(), 7); render(); aviso(n ? n + ' posts criados na semana' : 'A semana já está completa'); });
+    on('#hGravar', function () { var p = D.posts.find(function (x) { return x.id === $('#hGravar').dataset.foco; }); if (p) modoGravacao(p.ideia, p); });
+    function mudaSemana(n) { diaSel = somaDias(diaSel || hojeIso(), n * 7); render(); }
+    function mudaMes(n) { mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + n, 1); render(); }
+    on('#wAnt', function () { mudaSemana(-1); });
+    on('#wProx', function () { mudaSemana(1); });
+    on('#cHoje', function () { diaSel = hojeIso(); mesVisto = new Date(); render(); });
+    on('#cModo', function () { verMes = !verMes; if (verMes) mesVisto = deIso(diaSel || hojeIso()); render(); });
+    var arr = $('#calArrasta');
+    if (arr) {
+      var x0 = null, y0 = 0;
+      arr.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      arr.addEventListener('touchend', function (e) {
+        if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        var n = dx < 0 ? 1 : -1; if (arr.dataset.modo === 'mes') mudaMes(n); else mudaSemana(n);
+      });
+    }
+    on('#cAnt', function () { mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() - 1, 1); render(); });
+    on('#cProx', function () { mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + 1, 1); render(); });
+    on('#cMes', function () {
+      var a = mesVisto.getFullYear(), m = mesVisto.getMonth(), ini = iso(new Date(a, m, 1)), fim = new Date(a, m + 1, 0).getDate();
+      if (ini < hojeIso()) ini = hojeIso();
+      var dias = deIso(iso(new Date(a, m, fim))) >= deIso(ini) ? Math.round((new Date(a, m, fim) - deIso(ini)) / 864e5) + 1 : 0;
+      if (!dias) { aviso('Esse mês já passou'); return; }
+      var n = preencherDias(ini, dias); render(); aviso(n ? n + ' posts criados' : 'O mês já está completo');
+    });
+    on('#eNovo', function () { folhaEvento(); });
+    on('#mNovoMembro', function () { folhaMembro(); });
+    var sc = $('#mCli'); if (sc) sc.onchange = function () { D.clienteAtual = sc.value; salvar(); render(); aviso('Agora: ' + cli().nome); };
+    var cn = $('#mCliNome'); if (cn) cn.onchange = function () { if (cn.value.trim()) { cli().nome = cn.value.trim(); salvar(); render(); } };
+    var pp = $('#mPpd'); if (pp) pp.onchange = function () { cli().postsPorDia = +pp.value; salvar(); aviso('Meta: ' + pp.value + ' por dia'); };
+    on('#mNovoCli', function () { var n = prompt('Nome do novo cliente:'); if (n && n.trim()) { var c = { id: uid(), nome: n.trim(), postsPorDia: 1 }; D.clientes.push(c); D.clienteAtual = c.id; salvar(); render(); aviso('Cliente criado'); } });
+    on('#mVoltar', function () { D.escondidas = []; salvar(); render(); });
+    on('#mExp', function () {
+      var blob = new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'estudio-conteudo-' + hojeIso() + '.json'; a.click();
+    });
+    on('#mImp', function () { $('#mArq').click(); });
+    var arq = $('#mArq'); if (arq) arq.onchange = function () {
+      var f = arq.files[0]; if (!f) return; var rd = new FileReader();
+      rd.onload = function () { try { var d = JSON.parse(rd.result); if (!d.clientes) throw 0; if (confirm('Substituir os dados deste celular pela cópia?')) { D = d; salvar(); render(); aviso('Cópia restaurada'); } } catch (e) { alert('Arquivo inválido'); } };
+      rd.readAsText(f);
+    };
+    on('#mZerar', function () { if (confirm('Apagar TODOS os posts de ' + cli().nome + '?')) { D.posts = D.posts.filter(function (p) { return p.cliente !== D.clienteAtual; }); salvar(); render(); } });
+  }
+
+  render();
+  if (nuvem.codigo && !nuvem.ultimo) { nuvemPendente = true; enviarNuvem(); }
+  ativarNuvem();
+})();
