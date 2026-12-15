@@ -23,3 +23,7 @@
 .story-item span{flex:1;font-size:14.5px}
 .story-bts{display:flex;flex-direction:column;gap:6px}
 .story-bts .btn.peq{white-space:nowrap}
+.zap-box{border-color:#bfe5cf;background:#f3fbf6;margin-top:10px}
+.zap-box .btn{margin-top:10px}
+.dia-lista{gap:8px;flex-wrap:wrap}
+.zap-b{flex:none}

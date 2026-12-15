@@ -154,7 +154,7 @@
   }
   function corpoRoteiro(p) {
     var i = p.ideia, t = '';
-    t += 'Gravação: ' + dataBonita(p.dataGravacao || p.data) + (p.horaGravacao ? ' às ' + p.horaGravacao : '') + '\n';
+    if (p.dataGravacao || p.data) t += 'Gravação: ' + dataBonita(p.dataGravacao || p.data) + (p.horaGravacao ? ' às ' + p.horaGravacao : '') + '\n';
     t += 'Duração: ' + (i.duracao || '15 a 30s') + '\n';
     if (i.rosto === false) t += 'Só mãos e detalhes, sem aparecer o rosto\n';
     t += '\n*Começo (primeiros 3 segundos)*\n' + i.gancho + '\n';
@@ -194,6 +194,19 @@
           };
         });
       });
+  }
+  function pendentesDe(id) { return posts().filter(function (p) { return p.barbeiro === id && (p.status === 'planejado' || p.status === 'enviado'); }).sort(function (a, b) { return (a.data || '9999').localeCompare(b.data || '9999'); }); }
+  function zapBarbeiro(id) {
+    var b = equipe().find(function (e) { return e.id === id; }); if (!b) return;
+    var ps = pendentesDe(id), t;
+    if (!ps.length) t = 'Fala, ' + b.nome + '! ';
+    else {
+      t = '*ROTEIROS PRA GRAVAR*\nBarbeiro: ' + b.nome + '\n' + ps.length + ' vídeo(s)\n';
+      ps.forEach(function (p, n) { t += '\n----------\n*' + (n + 1) + ') ' + p.ideia.titulo + '*\n' + corpoRoteiro(p); });
+      t += '\nQualquer dúvida me chama!';
+      ps.forEach(function (p) { if (p.status === 'planejado') p.status = 'enviado'; }); salvar();
+    }
+    abrirUrlWhats(b.whats, t); render();
   }
   function sequencia() {
     var feitos = {}; posts().forEach(function (p) { if (p.status === 'postado') feitos[p.data] = 1; });
@@ -298,6 +311,8 @@
     abrirFolha(
       '<span class="chip" style="color:' + c.cor + '">' + esc(c.nome) + '</span>' +
       '<h2>' + esc(i.titulo) + '</h2><div class="sub">' + esc(i.duracao || '') + (i.rosto === false ? ' · dá pra gravar sem rosto' : '') + '</div>' +
+      '<div class="card zap-box"><label style="margin-top:0">Barbeiro que vai gravar</label><select id="iBarb"><option value="">Escolher depois no WhatsApp</option>' + equipe().map(function (e) { return '<option value="' + e.id + '">' + esc(e.nome) + '</option>'; }).join('') + '</select>' +
+      '<button class="btn whats" id="iZap">Mandar roteiro no WhatsApp</button><div class="sub" style="margin:6px 0 0">O vídeo vai pro Quadro como "Roteiro enviado".</div></div>' +
       blocoRoteiro(i) +
       '<div class="linha-btns"><div style="flex:1"><label>Postar no dia</label><input type="date" id="iData" value="' + hojeIso() + '"></div><div style="flex:1"><label>Hora</label><input type="time" id="iHora" value="18:00"></div></div>' +
       '<button class="btn ouro" id="iAgendar">Colocar no calendário</button>' +
@@ -308,6 +323,11 @@
       function (r) {
         $('#iAgendar', r).onclick = function () {
           var p = criarPost($('#iData', r).value || hojeIso(), i, $('#iHora', r).value); salvar(); render(); aviso('Colocado no calendário'); folhaPost(p.id);
+        };
+        $('#iZap', r).onclick = function () {
+          var p = criarPost('', i, '', { barbeiro: $('#iBarb', r).value, status: 'enviado' }); salvar();
+          var b = equipe().find(function (e) { return e.id === p.barbeiro; });
+          abrirUrlWhats(b && b.whats, textoRoteiro(p)); render(); aviso('Roteiro enviado. Tá no Quadro.'); folhaPost(p.id);
         };
         $('#iQuadro', r).onclick = function () {
           var p = criarPost('', i, ''); salvar(); render(); aviso('Foi pro quadro, em Planejado'); folhaPost(p.id);
@@ -576,7 +596,7 @@
       '<label>Nome deste cliente</label><input id="mCliNome" value="' + esc(c.nome) + '">' +
       '<label>Posts por dia</label><select id="mPpd">' + [1, 2, 3].map(function (n) { return '<option' + (n === (c.postsPorDia || 2) ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select>' +
       '<button class="btn" id="mNovoCli">Adicionar outro cliente</button></div>' +
-      '<h3>Equipe (' + equipe().length + ')</h3>' + equipe().map(function (e) { return '<div class="card dia-lista" data-membro="' + e.id + '"><span><b>' + esc(e.nome) + '</b>' + (e.especialidade ? ' · ' + esc(e.especialidade) : '') + '</span><span class="sub" style="margin:0">' + (e.rosto ? '' : 'sem rosto · ') + (e.whats ? 'WhatsApp ok' : 'sem WhatsApp') + '</span></div>'; }).join('') +
+      '<h3>Equipe (' + equipe().length + ')</h3>' + equipe().map(function (e) { return '<div class="card dia-lista" data-membro="' + e.id + '"><span><b>' + esc(e.nome) + '</b>' + (e.especialidade ? ' · ' + esc(e.especialidade) : '') + '</span><span class="sub" style="margin:0">' + (e.rosto ? '' : 'sem rosto · ') + (e.whats ? 'WhatsApp ok' : 'sem WhatsApp') + '</span>' + (function () { var n = pendentesDe(e.id).length; return '<button class="btn whats peq zap-b" data-zapb="' + e.id + '">' + (n ? 'Mandar ' + n + ' roteiro' + (n > 1 ? 's' : '') : 'WhatsApp') + '</button>'; })() + '</div>'; }).join('') +
       '<button class="btn ouro" id="mNovoMembro">Cadastrar barbeiro</button>' +
       '<h3>Ideias escondidas</h3><div class="card">' + (D.escondidas.length ? D.escondidas.length + ' ideia(s) escondida(s). <button class="btn peq" id="mVoltar">Mostrar de novo</button>' : 'Nenhuma.') + '</div>' +
       '<h3>Salvo na nuvem</h3><div class="card"><div class="sub" style="margin:0 0 6px">Tudo que você faz é salvo sozinho na nuvem. Se trocar de celular, é só usar o seu código abaixo.</div>' +
@@ -759,6 +779,7 @@
         var p = criarPost('', ideia, ''); salvar(); aviso('Foi pro Quadro como reels'); folhaPost(p.id);
       };
     });
+    $$('[data-zapb]', r).forEach(function (el) { el.onclick = function (ev) { ev.stopPropagation(); zapBarbeiro(el.dataset.zapb); }; });
     on('#sAnt', function () { storySeg = somaDias(storySeg, -7); render(); });
     on('#sProx', function () { storySeg = somaDias(storySeg, 7); render(); });
     on('#sHoje', function () { storySeg = ''; render(); });
