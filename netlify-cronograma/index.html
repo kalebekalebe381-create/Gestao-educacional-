@@ -156,6 +156,8 @@ code{background:var(--surface2);padding:1px 5px;border-radius:4px;font-size:13px
 .vbr{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;max-width:640px;margin-bottom:8px}
 @media(max-width:560px){.vbr{grid-template-columns:1fr 1fr}.vbr .btn{grid-column:1/-1}}
 #nav button.extra{display:none}#nav.mais button.extra{display:block}
+.vi .tp{font-size:11.5px;font-weight:800;color:var(--t)}.vi h4{margin:2px 0 6px;font-size:15.5px}.vi .fala{border-left:3px solid var(--t);padding-left:8px;font-size:14px;margin:6px 0}.vi .ok{color:var(--ok);font-weight:700;font-size:13.5px}
+.vs{border-top:5px solid var(--gold)}.vs.hoje{outline:2px solid var(--gold)}.vs.feito{border-top-color:var(--ok);opacity:.8}.vs .d{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase}.vs h4{margin:2px 0 6px;font-size:16px}.vs .ex{background:var(--surface2);border-radius:8px;padding:8px;font-size:13.5px;margin:6px 0}
 .ia[hidden]{display:none!important}
 a.btn{text-decoration:none;display:inline-block;color:inherit}
 #nuvem{background:#2c2c2c;border:1px solid #444;color:#c9c3b6;border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap}
@@ -259,12 +261,22 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
 
 <!-- VÍDEOS -->
 <section class="view active" id="v-videos">
-  <div class="vsubs" id="vSubs"><button class="btn on" data-s="quadro">Quadro</button><button class="btn" data-s="dia">Dia de gravação</button><button class="btn" data-s="barb">Barbeiros</button></div>
+  <div class="vsubs" id="vSubs"><button class="btn on" data-s="quadro">Quadro</button><button class="btn" data-s="ideias">Ideias</button><button class="btn" data-s="stories">Stories</button><button class="btn" data-s="dia">Dia de gravação</button><button class="btn" data-s="barb">Barbeiros</button></div>
   <div class="vpane" id="vp-quadro">
     <div id="vStart"></div>
     <div class="vhoje" id="vHoje"></div>
     <div class="row" style="margin-bottom:10px"><button class="btn primary" id="vNovoBtn">+ Novo vídeo</button><select id="vFB" style="width:auto" aria-label="Filtrar por barbeiro"></select><select id="vFT" style="width:auto" aria-label="Filtrar por tipo"></select></div>
     <div class="kboard" id="vBoard"></div>
+  </div>
+  <div class="vpane" id="vp-ideias" hidden>
+    <p class="muted" style="margin-top:0">Escolha as ideias que quer fazer e coloque no quadro. Elas entram em 💡 Ideia, sem data: você escolhe o barbeiro e os dias quando for gravar.</p>
+    <div class="row" style="margin-bottom:10px"><select id="viTipo" style="width:auto" aria-label="Tipo"></select><input type="text" id="viBusca" placeholder="buscar: natal, barba, prêmio…" style="width:auto;flex:1;min-width:180px"></div>
+    <div class="grid g2" id="viGrid"></div>
+  </div>
+  <div class="vpane" id="vp-stories" hidden>
+    <p class="muted" style="margin-top:0">Quadros fixos de stories: cada dia da semana tem o seu. Marque quando postar.</p>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="vsPrev" aria-label="Semana anterior">‹</button><strong id="vsTit"></strong><button class="btn" id="vsNext" aria-label="Próxima semana">›</button><button class="btn" id="vsHoje">Esta semana</button></div>
+    <div class="grid g3" id="vsGrid"></div>
   </div>
   <div class="vpane" id="vp-dia" hidden>
     <div class="row"><button class="btn" id="vDPrev" aria-label="Dia anterior">‹</button><input type="date" id="vDData" style="width:auto"><button class="btn" id="vDNext" aria-label="Próximo dia">›</button><button class="btn" id="vDProx">Próxima gravação</button></div>
@@ -488,7 +500,7 @@ function fresh(){
 }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 let S=Store.load()||fresh();
-if(!S.planos) S.planos={}; if(!S.rotina) S.rotina={}; if(!S.analises) S.analises={}; if(!S.datas) S.datas=[]; if(!S.listas) S.listas=JSON.parse(JSON.stringify(DEFAULT_LISTAS)); if(!S.barbeiros) S.barbeiros=[];
+if(!S.planos) S.planos={}; if(!S.rotina) S.rotina={}; if(!S.analises) S.analises={}; if(!S.datas) S.datas=[]; if(!S.listas) S.listas=JSON.parse(JSON.stringify(DEFAULT_LISTAS)); if(!S.barbeiros) S.barbeiros=[]; if(!S.stories) S.stories={};
 const TEVE_LOCAL=!!Store.load(); let ANO=S.ano||2026; seedDatas(ANO);
 const now=new Date(); let curM=(now.getFullYear()===ANO?now.getMonth():0);
 let curWeekStart=mondayOf(now.getFullYear()===ANO?now:new Date(ANO,0,1));
@@ -897,12 +909,12 @@ async function iaRoteiro(){
 
 /* ---- nuvem (salva e sincroniza entre celular e computador) ---- */
 function setNuvem(t){ const n=$('#nuvem'); if(n) n.textContent=t; }
-function metaOf(){ return {listas:S.listas,datas:S.datas,planos:S.planos,rotina:S.rotina,analises:S.analises,barbeiros:S.barbeiros}; }
+function metaOf(){ return {listas:S.listas,datas:S.datas,planos:S.planos,rotina:S.rotina,analises:S.analises,barbeiros:S.barbeiros,stories:S.stories}; }
 function editandoAgora(){ const a=document.activeElement; return $('#modal').classList.contains('open')||$('#kmod').classList.contains('open')||$('#askBox').classList.contains('open')||(a&&a.matches&&a.matches('main input,main textarea,main select')); }
 function aplicarRemoto(ps,ms){
   if(SYNC.timer||SYNC.busy) return;
   if(ps){ S.posts=ps.docs.map(d=>({...JSON.parse(JSON.stringify(d.data())),id:d.id})); SYNC.last=new Map(S.posts.map(p=>[p.id,JSON.stringify(p)])); }
-  if(ms&&ms.exists){ const c=JSON.parse(JSON.stringify(ms.data())); ['listas','datas','planos','rotina','analises','barbeiros'].forEach(k=>{ if(c[k]) S[k]=c[k]; }); seedDatas(ANO); SYNC.metaLast=JSON.stringify(metaOf()); }
+  if(ms&&ms.exists){ const c=JSON.parse(JSON.stringify(ms.data())); ['listas','datas','planos','rotina','analises','barbeiros','stories'].forEach(k=>{ if(c[k]) S[k]=c[k]; }); seedDatas(ANO); SYNC.metaLast=JSON.stringify(metaOf()); }
   Store.save(S); setNuvem('☁ salvo na nuvem'); if(!editandoAgora()) renderAll();
 }
 function agendarSync(ms){ clearTimeout(SYNC.timer); SYNC.timer=setTimeout(flushSync,ms==null?900:ms); setNuvem('salvando…'); }
@@ -1019,14 +1031,14 @@ function vNovo(o){ return {id:uid(),video:true,data:o.posta||'',hora:'',canal:'I
 function renderVideos(){
   $$('#vSubs button').forEach(b=>b.classList.toggle('on',b.dataset.s===vSub));
   $$('.vpane').forEach(p=>p.hidden=p.id!=='vp-'+vSub);
-  if(vSub==='quadro') vQuadro(); else if(vSub==='dia') vDiaRender(); else vBarbRender();
+  if(vSub==='quadro') vQuadro(); else if(vSub==='ideias') viRender(); else if(vSub==='stories') vsRender(); else if(vSub==='dia') vDiaRender(); else vBarbRender();
 }
 $('#vSubs').onclick=e=>{ const b=e.target.closest('button'); if(b){ vSub=b.dataset.s; renderVideos(); } };
 
 function vQuadro(){
   const H=vHoje(), all=vVideos();
-  $('#vStart').innerHTML=all.length?'':`<div class="vstart"><h3>Comece aqui</h3><p class="muted">1) Cadastre os barbeiros (botão Barbeiros acima). 2) Aperte o botão e eu monto <strong>1 vídeo por dia</strong> de amanhã até 30 dias, já com barbeiro, dia de gravar e roteiro. Os vídeos também aparecem no calendário.</p><button class="btn primary" id="vMontar">⚡ Montar 1 vídeo por dia</button></div>`;
-  if(!all.length) $('#vMontar').onclick=vMontar;
+  $('#vStart').innerHTML=all.length?'':`<div class="vstart"><h3>O quadro está vazio</h3><p class="muted">Vá em <strong>Ideias</strong>, escolha o que quer gravar e coloque no quadro. Depois é só ir passando cada vídeo pelas etapas: 💡 Ideia → 🎥 Gravar → ✂️ Editar → 📅 Pronto → ✅ Postado.</p><button class="btn primary" id="vIrIdeias">Ver as ideias</button></div>`;
+  if(!all.length) $('#vIrIdeias').onclick=()=>{ vSub='ideias'; renderVideos(); };
   const grava=all.filter(v=>v.grava===H&&vEtapa(v)==='gravar'), posta=all.filter(v=>v.data===H);
   $('#vHoje').innerHTML=`<div><b>Gravar hoje</b>${grava.length?`${grava.length} vídeo(s) com ${esc([...new Set(grava.map(v=>vBarb(v.barbeiro)))].join(', '))} · <a href="#" id="vVerDia">ver o dia</a>`:'<span class="muted">nada marcado</span>'}</div><div><b>Postar hoje</b>${posta.length?posta.map(v=>esc(v.titulo)).join(' · '):'<span class="muted">nada marcado</span>'}</div>`;
   const a=$('#vVerDia'); if(a) a.onclick=e=>{ e.preventDefault(); vDia=H; vSub='dia'; renderVideos(); };
@@ -1100,6 +1112,37 @@ function vBarbRender(){
 $('#vBarbList').oninput=e=>{ const r=e.target.closest('[data-b]'); if(!r) return; const b=S.barbeiros.find(x=>x.id===r.dataset.b); b[e.target.dataset.k]=e.target.value; save(); };
 $('#vBarbList').onclick=async e=>{ const rm=e.target.closest('[data-rm]'); if(!rm) return; if(await ask('Remover este barbeiro? Os vídeos dele ficam sem barbeiro.','Remover')){ S.barbeiros=S.barbeiros.filter(b=>b.id!==rm.dataset.rm); save(); vBarbRender(); } };
 $('#vAddBarb').onclick=()=>{ S.barbeiros.push({id:uid(),nome:'',zap:''}); vBarbRender(); };
+
+/* ideias para escolher */
+let viT='', viQ='';
+function viRender(){
+  const M=vModelos(); $('#viTipo').innerHTML='<option value="">Todos os tipos</option>'+Object.entries(VTIPOS).map(([k,n])=>`<option value="${k}">${n}</option>`).join(''); $('#viTipo').value=viT;
+  const noQuadro=new Set(vVideos().map(v=>v.titulo));
+  const l=M.map((m,i)=>({m,i})).filter(({m})=>(!viT||m.tipo===viT)&&(!viQ||[m.titulo,m.fala,m.gancho,m.roteiro].join(' ').toLowerCase().includes(viQ)));
+  $('#viGrid').innerHTML=l.map(({m,i})=>`<div class="card vi kt-${m.tipo}"><div class="tp">${esc(VTIPOS[m.tipo])}</div><h4>${esc(m.titulo)}</h4><div class="fala">💬 ${esc(m.fala)}</div><div class="muted" style="font-size:13.5px">🎬 ${esc(m.gancho)}</div><div class="row" style="margin-top:8px">${noQuadro.has(m.titulo)?'<span class="ok">✓ já está no quadro</span>':''}<button class="btn ${noQuadro.has(m.titulo)?'':'primary'} sm" data-add="${i}">+ Colocar no quadro</button></div></div>`).join('')||'<span class="muted">Nenhuma ideia nesse filtro.</span>';
+}
+$('#viTipo').onchange=e=>{ viT=e.target.value; viRender(); }; $('#viBusca').oninput=e=>{ viQ=e.target.value.toLowerCase(); viRender(); };
+$('#viGrid').onclick=e=>{ const b=e.target.closest('[data-add]'); if(!b) return; const m=vModelos()[+b.dataset.add]; S.posts.push(vNovo({...m,etapa:'ideia',posta:'',grava:'',barbeiro:''})); save(); viRender(); toast('Foi para 💡 Ideia no quadro'); };
+
+/* stories: quadros fixos da semana */
+const STORY_QUADROS=[
+ {dow:1,nome:'Bom dia, Inova',oque:'Abertura da semana: porta abrindo, café, bancada pronta, e os horários livres da semana.',ex:'"Bom dia! Semana começando na Inova. Ainda tem horário na terça e na quarta, é só clicar no link."',fig:'Link de agendamento'},
+ {dow:2,nome:'Dica do Barbeiro',oque:'Um barbeiro dá 1 dica rápida (até 15 s) de cabelo ou barba.',ex:'"Dica de terça: não lava o cabelo com água muito quente, que resseca o fio e o corte perde a forma."',fig:'Caixa de perguntas: "Manda sua dúvida"'},
+ {dow:3,nome:'Qual você escolhe?',oque:'Duas fotos de cortes ou barbas lado a lado e uma enquete.',ex:'"Degradê baixo ou degradê alto? Vota aí 👇"',fig:'Enquete'},
+ {dow:4,nome:'Antes e Depois',oque:'A transformação da semana: como chegou e como saiu.',ex:'"Olha como ele chegou… e como saiu. Transformação de quinta! 🔥"',fig:'Slider de emoji'},
+ {dow:5,nome:'Sextou na Inova',oque:'Correria de sexta e os horários livres para sábado.',ex:'"Sextou! Sábado ainda tem horário às [horários]. Garanta o seu."',fig:'Link + contagem regressiva'},
+ {dow:6,nome:'Bastidores do sábado',oque:'Vídeos curtos da correria: equipe, clientes, música, movimento.',ex:'"Sábado é assim aqui na Inova 💈" (com música)',fig:'Música'},
+ {dow:0,nome:'Melhores da semana',oque:'Sequência com os melhores cortes da semana e um recado leve.',ex:'"Os cortes mais bonitos da semana. Segunda tem mais! Bom descanso."',fig:'Quiz: "Qual foi o melhor?"'}
+];
+let vsIni=null;
+function vsRender(){
+  if(!S.stories) S.stories={}; if(!vsIni) vsIni=iso(mondayOf(new Date()));
+  const fim=vAdd(vsIni,6); $('#vsTit').textContent=`${vbr(vsIni)} a ${vbr(fim)}`; const H=vHoje(); const R=S.stories[vsIni]||{};
+  $('#vsGrid').innerHTML=[1,2,3,4,5,6,0].map((dw,i)=>{ const q=STORY_QUADROS.find(x=>x.dow===dw), d=vAdd(vsIni,i), f=!!R[dw];
+    return `<div class="card vs ${d===H?'hoje':''} ${f?'feito':''}"><div class="d">${DOWL[dw]} · ${d.slice(8)}/${d.slice(5,7)}${d===H?' · hoje':''}</div><h4>${esc(q.nome)}</h4><div>${esc(q.oque)}</div><div class="ex">💬 ${esc(q.ex)}</div><div class="muted" style="font-size:13px">Figurinha: ${esc(q.fig)}</div><label class="check ${f?'done':''}" style="margin-top:8px"><input type="checkbox" data-st="${dw}" ${f?'checked':''}> Postado</label></div>`; }).join('');
+}
+$('#vsGrid').onchange=e=>{ const c=e.target.closest('[data-st]'); if(!c) return; if(!S.stories) S.stories={}; const R=S.stories[vsIni]=S.stories[vsIni]||{}; R[c.dataset.st]=c.checked; save(); vsRender(); };
+$('#vsPrev').onclick=()=>{ vsIni=vAdd(vsIni,-7); vsRender(); }; $('#vsNext').onclick=()=>{ vsIni=vAdd(vsIni,7); vsRender(); }; $('#vsHoje').onclick=()=>{ vsIni=iso(mondayOf(new Date())); vsRender(); };
 
 renderVideos();
 </script>
