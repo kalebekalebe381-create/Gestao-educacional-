@@ -96,7 +96,7 @@
   // ---------- sugestão automática ----------
   function usos(id) { return posts().filter(function (p) { return p.ideia.origem === id; }).length; }
   function sugerir(catPreferida, evitar) {
-    var pool = todasIdeias().filter(function (i) { return !i.rascunho && (evitar || []).indexOf(i.id) < 0; });
+    var pool = todasIdeias().filter(function (i) { return !i.rascunho && !i.pauta && (evitar || []).indexOf(i.id) < 0; });
     var naCat = pool.filter(function (i) { return i.cat === catPreferida; });
     if (naCat.length) pool = naCat;
     var min = Infinity;
@@ -226,7 +226,7 @@
   }
   function blocoRoteiro(i) {
     var h = '<div class="roteiro">';
-    if (i.anotacao) h += '<div class="rot-tit">Sua anotação</div><p>' + esc(i.anotacao).replace(/\n/g, '<br>') + '</p>';
+    if (i.anotacao) h += '<div class="rot-tit">' + (i.pauta ? 'Como fazer' : 'Sua anotação') + '</div><p>' + esc(i.anotacao).replace(/\n/g, '<br>') + '</p>';
     if (i.gancho) h += '<div class="rot-tit">Começo (3 primeiros segundos)</div><p>' + esc(i.gancho) + '</p>';
     if (i.cenas && i.cenas.length) h += '<div class="rot-tit">Cenas</div><ol>' + i.cenas.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ol>';
     if (i.fala) h += '<div class="rot-tit">Fala</div><p>' + esc(i.fala) + '</p>';
