@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronograma Temático Inova</title>
+<meta name="claude:search" content="Quadro de vídeos curtos por barbeiro (gravar, editar, postar) com envio do roteiro pelo WhatsApp, e cronograma temático de conteúdo para Instagram de uma barbearia: calendário mensal de posts, banco de roteiros prontos para reels com gancho, cenas e chamada final, geração automática do mês e datas comemorativas. Tem agenda para celular, planejamento por pilar, rotina semanal, dashboard de engajamento e análise mensal. Parecido com um calendário editorial ou planner de social media.">
+<meta name="description" content="Sistema de gestão estratégica do marketing da Inova Barbearia: planejamento, cronograma, rotina, dashboards e análise crítica.">
+<style>
+:root{
+  --bg:#f5f3ee; --surface:#ffffff; --surface2:#faf8f3; --ink:#1c1b18; --muted:#6b675e; --line:#e3dfd5;
+  --gold:#02dbca; --gold-ink:#00534f; --gold-soft:#d9f8f5; --dark:#1e1e1e; --ok:#2e7d32; --ok-soft:#e3f3e5;
+  --warn:#b26a00; --warn-soft:#fff1d6; --bad:#b3261e; --bad-soft:#fde7e5; --info:#1b5fa8; --info-soft:#e4eefb;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05); --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141311; --surface:#1e1c19; --surface2:#262320; --ink:#f1ede4; --muted:#a39d91; --line:#36322c;
+  --gold-soft:#0f3a37; --ok-soft:#1d3320; --warn-soft:#3a2b10; --bad-soft:#3b1d1a; --info-soft:#17283d; --gold-ink:#02dbca;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+}}
+:root[data-theme="dark"]{
+  --bg:#141311; --surface:#1e1c19; --surface2:#262320; --ink:#f1ede4; --muted:#a39d91; --line:#36322c;
+  --gold-soft:#0f3a37; --ok-soft:#1d3320; --warn-soft:#3a2b10; --bad-soft:#3b1d1a; --info-soft:#17283d; --gold-ink:#02dbca;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--gold-ink)}
+header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.hwrap{max-width:1280px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:220px}
+.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#02dbca,#04817b);display:grid;place-items:center;font-weight:800;color:#1f1f1f;letter-spacing:-.5px}
+.brand h1{font-size:16px;margin:0;line-height:1.2}
+.brand small{display:block;color:#c9c3b6;font-weight:400;font-size:12px}
+.hctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hctl select{width:auto}.cal-head select,.row>select,.row .field select{width:auto}
+.hctl select,.hctl button,.hctl label.btn{background:#2c2c2c;border:1px solid #444;color:#fff;border-radius:8px;padding:7px 10px;cursor:pointer}
+.hctl button:hover,.hctl label.btn:hover{border-color:var(--gold)}
+nav{background:var(--surface);border-bottom:1px solid var(--line)}
+.nwrap{max-width:1280px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.nwrap button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px;cursor:pointer;color:var(--muted);font-weight:600;white-space:nowrap}
+.nwrap button.active{color:var(--ink);border-color:var(--gold)}
+main{max-width:1280px;margin:0 auto;padding:20px 16px 60px}
+section.view{display:none}section.view.active{display:block}
+h2{font-size:22px;margin:0 0 4px}h3{font-size:16px;margin:18px 0 8px}
+.lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:26px;font-weight:800;margin-top:4px;line-height:1.1}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+input[type=text],input[type=date],input[type=number],input[type=url],select,textarea{width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+.btn{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#050505}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:4px 8px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);background:var(--surface2);position:sticky;top:0}
+tr:hover td{background:var(--surface2)}
+.tscroll{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.st-Planejado{background:var(--info-soft);color:var(--info)}.st-Em_produção{background:var(--warn-soft);color:var(--warn)}
+.st-Aprovado{background:var(--gold-soft);color:var(--gold-ink)}.st-Publicado{background:var(--ok-soft);color:var(--ok)}.st-Cancelado{background:var(--bad-soft);color:var(--bad)}
+/* calendar */
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dow{font-size:11px;text-transform:uppercase;color:var(--muted);text-align:center;padding:4px 0;font-weight:700}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:96px;padding:5px;position:relative;cursor:pointer;min-width:0}
+.day:hover{border-color:var(--gold)}
+.day.other{opacity:.35}.day.wknd{background:var(--surface2)}.day.today{outline:2px solid var(--gold)}
+.day .n{font-weight:800;font-size:13px}
+.day .hol{font-size:10.5px;color:var(--gold-ink);background:var(--gold-soft);border-radius:4px;padding:1px 4px;margin:3px 0;line-height:1.25}
+.chip{font-size:11px;border-radius:5px;padding:2px 5px;margin-top:3px;background:var(--info-soft);color:var(--info);border-left:3px solid var(--info);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.Publicado{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.chip.Em_produção{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.chip.Aprovado{background:var(--gold-soft);color:var(--gold-ink);border-color:var(--gold)}
+.chip.Cancelado{background:var(--bad-soft);color:var(--bad);border-color:var(--bad);text-decoration:line-through}
+.day .add{position:absolute;right:5px;top:4px;color:var(--muted);font-size:14px;opacity:0}
+.day:hover .add{opacity:1}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:30px 12px;overflow:auto}
+.modal.open{display:flex}
+.mbox{background:var(--surface);border-radius:14px;max-width:820px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mbox h3{margin-top:0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fgrid .wide{grid-column:1/-1}
+/* charts */
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;gap:8px;align-items:center;font-size:13px}
+.bar .t{height:16px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.bar .f{height:100%;background:#04817b;border-radius:4px}
+.bar .f.b{background:var(--info)}.bar .f.g{background:var(--ok)}
+.cols{display:flex;align-items:flex-end;gap:6px;height:160px;border-bottom:1px solid var(--line);padding:0 4px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;height:100%}
+.col .stack{width:100%;display:flex;gap:2px;align-items:flex-end;height:100%}
+.col .p{flex:1;background:var(--info);border-radius:3px 3px 0 0;opacity:.6}
+.col .q{flex:1;background:var(--ok);border-radius:3px 3px 0 0}
+.col .lab{font-size:10.5px;color:var(--muted)}
+.legend{font-size:12px;color:var(--muted);display:flex;gap:14px;margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.insight{border-left:4px solid var(--gold);background:var(--gold-soft);padding:10px 12px;border-radius:0 8px 8px 0;margin:6px 0;font-size:14px}
+.insight.ok{border-color:var(--ok);background:var(--ok-soft)}.insight.bad{border-color:var(--bad);background:var(--bad-soft)}.insight.info{border-color:var(--info);background:var(--info-soft)}
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step b{flex:0 0 32px;height:32px;border-radius:50%;background:var(--gold);color:#050505;display:grid;place-items:center;font-weight:800}
+.check{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--gold)}
+.check.done{background:var(--ok-soft);border-color:var(--ok)}
+.pill{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px}
+.muted{color:var(--muted)}.right{text-align:right}.center{text-align:center}
+ .idea{display:flex;flex-direction:column;gap:6px}.idea .p{font-size:11px;font-weight:700;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.4px}.idea h4{margin:0;font-size:15px}.idea .how{font-size:13.5px;color:var(--muted);flex:1}.idea .meta{display:flex;gap:6px;flex-wrap:wrap}.idea .orig{font-size:11px;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast.show{opacity:1}
+.tag{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12px;margin:2px}
+code{background:var(--surface2);padding:1px 5px;border-radius:4px;font-size:13px}
+@media (max-width:720px){.day{min-height:64px}.chip{display:none}.day .cnt{display:block;font-size:11px;color:var(--info);font-weight:700}.bar{grid-template-columns:110px 1fr 60px}}
+.day .cnt{display:none}
+.ag-day{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.ag-day.today{background:var(--gold-soft);border-radius:8px}
+.ag-d{text-align:center}.ag-d b{display:block;font-size:22px;line-height:1.1}.ag-d span{font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700}
+.ag-day.wknd .ag-d span{color:var(--gold-ink)}
+.ag-day .hol{display:inline-block;font-size:12px;color:var(--gold-ink);background:var(--gold-soft);border-radius:4px;padding:2px 6px;margin:0 4px 6px 0}
+.ag-post{background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.ag-post.Publicado{border-left-color:var(--ok)}.ag-post.Em_produção{border-left-color:var(--warn)}.ag-post.Aprovado{border-left-color:var(--gold)}.ag-post.Cancelado{border-left-color:var(--bad);opacity:.6}
+.ag-post .g{font-size:13px;color:var(--muted);margin-top:2px}
+.ag-empty{color:var(--muted);font-size:13px;padding-top:6px}
+.rot .g{font-weight:700;font-size:14.5px;border-left:3px solid var(--gold);padding-left:8px}
+.rot details{font-size:13.5px}.rot summary{cursor:pointer;color:var(--gold-ink);font-weight:600;padding:4px 0}
+.rot .cenas{margin:4px 0;padding-left:20px}.pre{white-space:pre-wrap}
+.sec{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:8px}
+.roteiro-box{border:1px dashed var(--gold);border-radius:10px;padding:12px;background:var(--surface2)}
+.roteiro-box h4{margin:0 0 8px;font-size:14px}
+.vsubs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.vsubs button{min-height:44px}.vsubs button.on{background:var(--gold);border-color:var(--gold);color:#050505}
+.vhoje{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;gap:18px;flex-wrap:wrap}.vhoje div{flex:1 1 240px}.vhoje b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase}
+.vstart{background:var(--surface);border:2px dashed var(--gold);border-radius:12px;padding:16px;margin-bottom:12px}.vstart h3{margin:0 0 4px}
+.kboard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}
+.kcol{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px}.kcol h4{margin:2px 4px 8px;font-size:14.5px;display:flex;justify-content:space-between}.kcol h4 span{color:var(--muted)}
+.kcards{display:grid;gap:8px}.kc{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--t);border-radius:10px;padding:9px;cursor:pointer}.kc:hover{border-color:var(--gold);border-left-color:var(--t)}
+.ktp{font-size:11.5px;font-weight:800;color:var(--t)}.kh{font-weight:700;font-size:14.5px;margin:2px 0 5px;line-height:1.25}.km{font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.km .late{color:var(--bad);font-weight:700}.knx{float:right;margin:-2px -2px 0 6px}
+.kt-corte{--t:#00a89b}.kt-fala{--t:#2f6fd6}.kt-festival{--t:#c99700}.kt-natal{--t:#d62f4b}.kt-humor{--t:#8a4fd6}
+@media(max-width:900px){.kboard{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.kcol{flex:0 0 86%;scroll-snap-align:start}}
+.vpessoa{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}.vpessoa h3{margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.vpessoa li{margin:4px 0}.vpessoa li a{color:inherit}
+.btn.vzap{background:#25d366;border-color:#25d366;color:#06200f}
+.vbr{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;max-width:640px;margin-bottom:8px}
+@media(max-width:560px){.vbr{grid-template-columns:1fr 1fr}.vbr .btn{grid-column:1/-1}}
+#nav button.extra{display:none}#nav.mais button.extra{display:block}
+.ia[hidden]{display:none!important}
+a.btn{text-decoration:none;display:inline-block;color:inherit}
+#nuvem{background:#2c2c2c;border:1px solid #444;color:#c9c3b6;border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap}
+#askBox{z-index:70;align-items:center}
+@media (max-width:720px){header{position:static}.hwrap{padding:10px 12px}.brand small{display:none}.hctl button,.hctl label.btn,.hctl select{padding:6px 8px;font-size:13px}main{padding:14px 10px 60px}.mbox{padding:14px}.modal{padding:10px 6px}input,select,textarea{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="brand"><div class="logo">IN</div><h1>Cronograma Temático de Marketing<small>Inova Barbearia · Instituto Inova · gestão estratégica das campanhas</small></h1></div>
+  <div class="hctl">
+    <select id="anoSel" title="Ano"></select>
+    <button id="btnExport" title="Baixar backup em JSON">⬇ Backup JSON</button>
+    <label class="btn" title="Restaurar backup">⬆ Importar<input type="file" id="fileImport" accept="application/json" hidden></label>
+    <button id="btnCsv" title="Exportar posts em CSV (abre no Excel)">CSV</button>
+    <button id="btnTheme" title="Tema claro/escuro">Tema</button>
+    <span id="nuvem">salvo neste aparelho</span>
+  </div>
+</div></header>
+<nav><div class="nwrap" id="nav">
+  <button data-v="videos" class="active">🎥 Vídeos</button>
+  <button data-v="cronograma">Calendário</button>
+  <button data-v="roteiros">Roteiros</button>
+  <button id="maisBtn">Mais ▾</button>
+  <button data-v="tutorial" class="extra">Tutorial</button>
+  <button data-v="plano" class="extra">Planejamento</button>
+  <button data-v="ideias" class="extra">Ideias</button>
+  <button data-v="rotina" class="extra">Rotina</button>
+  <button data-v="dash" class="extra">Dashboard</button>
+  <button data-v="analise" class="extra">Análise crítica</button>
+  <button data-v="config" class="extra">Configurações</button>
+</div></nav>
+<main>
+
+<!-- TUTORIAL -->
+<section class="view" id="v-tutorial">
+  <h2>Como funciona o Cronograma Temático</h2>
+  <p class="lead">É o Planejamento Estratégico do Marketing da Inova: lista de conteúdos, datas comemorativas e rotina de produção num só lugar, com dashboard e análise crítica para construir a memória corporativa das campanhas.</p>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">Os 8 passos</h3><div class="steps">
+      <div class="step"><b>1</b><div><strong>Estudar as ideias e datas</strong><br><span class="muted">Banco de Ideias (71 ideias por pilar + semana-padrão) e datas comemorativas em Configurações.</span></div></div>
+      <div class="step"><b>2</b><div><strong>Planejar a lista de conteúdos</strong><br><span class="muted">Na aba Planejamento: objetivo do ano, personas, metas por pilar e mix de formatos.</span></div></div>
+      <div class="step"><b>3</b><div><strong>Definir as publicações por semana</strong><br><span class="muted">No Cronograma, use ⚡ Gerar mês para preencher os dias vazios com roteiros prontos, ou clique num dia e cadastre o post com o roteiro (gancho, cenas, chamada final) e a legenda.</span></div></div>
+      <div class="step"><b>4</b><div><strong>Elaborar com o designer</strong><br><span class="muted">O post fica com status "Em produção" → "Aprovado". Copy e hashtags já ficam gravados.</span></div></div>
+      <div class="step"><b>5</b><div><strong>Gerenciar a rotina</strong><br><span class="muted">Checklist semanal das 8 etapas na aba Rotina, com o que foi planejado × publicado na semana.</span></div></div>
+      <div class="step"><b>6</b><div><strong>Publicar</strong><br><span class="muted">Mude o status para "Publicado" e cole o link da publicação.</span></div></div>
+      <div class="step"><b>7</b><div><strong>Avaliar os resultados</strong><br><span class="muted">Registre curtidas, comentários, compartilhamentos, salvamentos, alcance e impressões em cada post.</span></div></div>
+      <div class="step"><b>8</b><div><strong>Consolidar no painel</strong><br><span class="muted">Dashboard e Análise Crítica mostram o que funcionou e geram as ações do mês seguinte.</span></div></div>
+    </div></div>
+    <div>
+      <div class="card"><h3 style="margin-top:0">Fórmulas usadas</h3>
+        <p><strong>Engajamento total</strong> = curtidas + comentários + compartilhamentos + salvamentos</p>
+        <p><strong>Taxa de engajamento</strong> = engajamento total ÷ alcance</p>
+        <p><strong>% de execução</strong> = posts publicados ÷ posts planejados (exclui cancelados)</p>
+        <p><strong>Meta anual por pilar</strong> = posts/semana × 52</p>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Onde os dados ficam</h3>
+        <p>Aberto pelo Claude, tudo fica salvo <strong>na nuvem</strong> e aparece igual no celular e no computador (o selo no topo mostra ☁ salvo na nuvem). Faça o <strong>Backup JSON</strong> de vez em quando; para trazer posts de outra versão, use <strong>Importar</strong>.</p>
+        <p>Para colocar no servidor do Instituto Inova com acesso da equipe, a camada <code>Store</code> no código troca o localStorage por uma API (ex.: <code>GET/PUT /api/cronograma</code>). O restante do sistema não muda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANEJAMENTO -->
+<section class="view" id="v-plano">
+  <h2>Planejamento Estratégico <span class="pill" id="planoAno"></span></h2>
+  <p class="lead">Direcionamento do ano, metas por pilar e campanhas-chave. As metas alimentam o Dashboard.</p>
+  <div class="card"><h3 style="margin-top:0">1. Direcionamento</h3>
+    <div class="fgrid">
+      <div class="field wide"><label>Objetivo principal do ano</label><textarea data-plan="objetivo" placeholder="Ex.: posicionar a Inova como referência em barbearia e formação profissional em Barreiras"></textarea></div>
+      <div class="field"><label>Persona 1</label><textarea data-plan="persona1" placeholder="Ex.: homens 25–45, valorizam atendimento e experiência"></textarea></div>
+      <div class="field"><label>Persona 2</label><textarea data-plan="persona2" placeholder="Ex.: barbeiros/cabeleireiros em busca de formação (Instituto Inova)"></textarea></div>
+      <div class="field"><label>Promessa / posicionamento</label><textarea data-plan="posicionamento"></textarea></div>
+      <div class="field"><label>Tom de voz</label><textarea data-plan="tom"></textarea></div>
+      <div class="field"><label>Canais prioritários</label><input type="text" data-plan="canais" placeholder="Instagram, WhatsApp"></div>
+      <div class="field"><label>Orçamento mensal de tráfego (R$)</label><input type="number" data-plan="orcamento" min="0"></div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">2. Metas por pilar (posts por semana)</h3><div class="tscroll" style="max-height:480px"><table id="tblMetas"></table></div></div>
+    <div class="card"><h3 style="margin-top:0">3. Mix de formatos (meta %)</h3><table id="tblMix"></table>
+      <h3>4. Campanhas do ano</h3><table id="tblCamp"></table><button class="btn sm" id="addCamp">+ campanha</button></div>
+  </div>
+</section>
+
+
+<!-- IDEIAS -->
+<section class="view" id="v-ideias">
+  <h2>Banco de Ideias Inova</h2>
+  <p class="lead">71 ideias reestruturadas a partir dos calendários de ideias (FLOW 2020/21 e tK Academy 2021/22 — 1.215 itens lidos), organizadas pelos pilares da Inova. Clique em "Usar" para criar o post já preenchido.</p>
+  <div class="card"><div class="row">
+    <div class="field"><label>Pilar</label><select id="iPilar"></select></div>
+    <div class="field"><label>Formato</label><select id="iFormato"></select></div>
+    <div class="field"><label>Busca</label><input type="text" id="iBusca" placeholder="tbt, depoimento, dica…"></div>
+    <div class="field"><label>Data do post ao usar</label><input type="date" id="iData"></div>
+  </div></div>
+  <div class="grid g3" id="ideiasGrid"></div>
+  <div class="card"><h3 style="margin-top:0">Semana-padrão Inova</h3><p class="muted">Padrão de dias extraído da frequência dos calendários-fonte (ex.: TBT na quinta, divulgação quinta/sexta, momento pessoal no fim de semana).</p><table id="tblSemana"></table></div>
+</section>
+
+<!-- VÍDEOS -->
+<section class="view active" id="v-videos">
+  <div class="vsubs" id="vSubs"><button class="btn on" data-s="quadro">Quadro</button><button class="btn" data-s="dia">Dia de gravação</button><button class="btn" data-s="barb">Barbeiros</button></div>
+  <div class="vpane" id="vp-quadro">
+    <div id="vStart"></div>
+    <div class="vhoje" id="vHoje"></div>
+    <div class="row" style="margin-bottom:10px"><button class="btn primary" id="vNovoBtn">+ Novo vídeo</button><select id="vFB" style="width:auto" aria-label="Filtrar por barbeiro"></select><select id="vFT" style="width:auto" aria-label="Filtrar por tipo"></select></div>
+    <div class="kboard" id="vBoard"></div>
+  </div>
+  <div class="vpane" id="vp-dia" hidden>
+    <div class="row"><button class="btn" id="vDPrev" aria-label="Dia anterior">‹</button><input type="date" id="vDData" style="width:auto"><button class="btn" id="vDNext" aria-label="Próximo dia">›</button><button class="btn" id="vDProx">Próxima gravação</button></div>
+    <div id="vDiaList" style="margin-top:10px"></div>
+  </div>
+  <div class="vpane" id="vp-barb" hidden>
+    <p class="muted" style="margin-top:0">Nome e WhatsApp (com DDD) de quem grava. O botão verde já abre a conversa com ele.</p>
+    <div id="vBarbList"></div>
+    <button class="btn" id="vAddBarb">+ Barbeiro</button>
+  </div>
+</section>
+
+<!-- ROTEIROS -->
+<section class="view" id="v-roteiros">
+  <h2>Banco de Roteiros da Barbearia</h2>
+  <p class="lead">Roteiros prontos para gravar no celular: gancho dos 3 primeiros segundos, cenas e falas, chamada final, dicas de gravação e legenda. Use direto no cronograma, copie ou mande no WhatsApp para quem vai gravar.</p>
+  <div class="card"><div class="row">
+    <div class="field"><label>Pilar</label><select id="rPilar"></select></div>
+    <div class="field"><label>Formato</label><select id="rFormato"></select></div>
+    <div class="field"><label>Busca</label><input type="text" id="rBusca" placeholder="degradê, barba, curso…"></div>
+    <div class="field"><label>Data do post ao usar</label><input type="date" id="rData"></div>
+  </div>
+  <div class="row ia" hidden style="margin-top:10px"><div class="field" style="flex:1;min-width:220px"><label>Ou peça um roteiro novo para a IA</label><input type="text" id="rTema" placeholder="ex.: como manter o degradê por mais tempo"></div><div class="field"><label>&nbsp;</label><button class="btn primary" id="rIA">✨ Criar com IA</button></div></div></div>
+  <div class="grid g2" id="roteirosGrid"></div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section class="view" id="v-cronograma">
+  <div class="cal-head">
+    <div><h2 id="calTitle">Cronograma</h2><span class="muted">Clique num dia para cadastrar; clique num post para editar.</span></div>
+    <div class="row">
+      <button class="btn" id="prevM">‹</button><select id="mesSel"></select><button class="btn" id="nextM">›</button>
+      <button class="btn" id="hoje">Hoje</button>
+      <select id="viewMode"><option value="cal">Calendário</option><option value="agenda">Agenda</option><option value="list">Lista</option></select>
+      <select id="gerFreq" title="Posts por semana ao gerar o mês"><option value="3">3 posts/sem</option><option value="5" selected>5 posts/sem</option><option value="7">7 posts/sem</option></select><button class="btn" id="gerarMes" title="Preenche os dias vazios do mês com roteiros prontos e as datas comemorativas">⚡ Gerar mês</button>
+      <button class="btn primary" id="novoPost">+ Novo post</button>
+    </div>
+  </div>
+  <div id="calWrap" class="card" style="padding:10px"></div>
+  <div id="agWrap" class="card" style="display:none;padding:6px 10px"></div>
+  <div id="listWrap" style="display:none">
+    <div class="card"><div class="row">
+      <div class="field"><label>Pilar</label><select id="fPilar"></select></div>
+      <div class="field"><label>Formato</label><select id="fFormato"></select></div>
+      <div class="field"><label>Status</label><select id="fStatus"></select></div>
+      <div class="field"><label>Busca</label><input type="text" id="fBusca" placeholder="título, copy, hashtag…"></div>
+      <div class="field"><label>&nbsp;</label><label class="check" style="padding:6px 10px"><input type="checkbox" id="fAno"> ano inteiro</label></div>
+    </div></div>
+    <div class="tscroll"><table id="tblPosts"></table></div>
+  </div>
+</section>
+
+<!-- ROTINA -->
+<section class="view" id="v-rotina">
+  <h2>Gerenciamento da Rotina</h2>
+  <p class="lead">Checklist semanal das 8 etapas. O que foi planejado e publicado na semana vem do Cronograma.</p>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div class="row"><button class="btn" id="prevW">‹</button><strong id="wkTitle"></strong><button class="btn" id="nextW">›</button><button class="btn" id="wkHoje">Semana atual</button></div>
+      <div class="row" id="wkStats"></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div><div class="grid" id="wkChecks" style="gap:8px"></div></div>
+      <div><div class="field"><label>Observações da semana</label><textarea id="wkObs" style="min-height:120px"></textarea></div>
+        <h3>Posts da semana</h3><div id="wkPosts"></div></div>
+    </div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Visão anual</h3><div class="tscroll" style="max-height:420px"><table id="tblSemanas"></table></div></div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="view" id="v-dash">
+  <h2>Dashboard <span class="pill" id="dashAno"></span></h2>
+  <p class="lead">Tudo calculado a partir dos posts cadastrados. Filtre por período para analisar campanhas.</p>
+  <div class="card"><div class="row"><div class="field"><label>Período</label><select id="dashPer"><option value="ano">Ano inteiro</option></select></div>
+    <div class="field"><label>Canal</label><select id="dashCanal"></select></div></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">Posts por mês — planejados × publicados</h3><div class="cols" id="chMes"></div><div class="legend"><span><i style="background:var(--info);opacity:.6"></i>Planejados</span><span><i style="background:var(--ok)"></i>Publicados</span></div></div>
+    <div class="card"><h3 style="margin-top:0">Engajamento por mês</h3><div class="cols" id="chEngMes"></div></div>
+    <div class="card"><h3 style="margin-top:0">Engajamento por pilar</h3><div class="bars" id="chPilar"></div></div>
+    <div class="card"><h3 style="margin-top:0">Desempenho por formato</h3><div class="bars" id="chFormato"></div></div>
+    <div class="card"><h3 style="margin-top:0">Taxa de engajamento por dia da semana</h3><div class="bars" id="chDow"></div></div>
+    <div class="card"><h3 style="margin-top:0">Status dos posts</h3><div class="bars" id="chStatus"></div><h3>Execução das metas por pilar</h3><div class="bars" id="chMeta"></div></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Top 10 posts por engajamento</h3><div class="tscroll" style="max-height:420px"><table id="tblTop"></table></div></div>
+</section>
+
+<!-- ANÁLISE -->
+<section class="view" id="v-analise">
+  <h2>Análise crítica <span class="pill" id="anAno"></span></h2>
+  <p class="lead">Leitura automática dos números + registro do aprendizado. Esta é a memória estratégica do marketing.</p>
+  <div class="card"><div class="row"><div class="field"><label>Mês</label><select id="anMes"></select></div><div class="row" id="anKpis"></div></div>
+    <h3>Leitura automática</h3><div id="anInsights"></div>
+    <h3>Registro do mês</h3>
+    <div class="fgrid">
+      <div class="field"><label>O que funcionou</label><textarea data-an="funcionou"></textarea></div>
+      <div class="field"><label>O que não funcionou</label><textarea data-an="naoFuncionou"></textarea></div>
+      <div class="field"><label>Ações para o próximo mês</label><textarea data-an="acoes"></textarea></div>
+      <div class="field"><label>Responsável</label><input type="text" data-an="responsavel"></div>
+      <div class="field"><label>Prazo</label><input type="date" data-an="prazo"></div>
+    </div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Histórico das análises</h3><div class="tscroll"><table id="tblAn"></table></div></div>
+</section>
+
+<!-- CONFIG -->
+<section class="view" id="v-config">
+  <h2>Configurações</h2>
+  <p class="lead">Listas usadas nos formulários e datas comemorativas do ano. Um item por linha.</p>
+  <div class="grid g3" id="listas"></div>
+  <div class="card"><h3 style="margin-top:0">Datas comemorativas <span class="pill" id="cfgAno"></span></h3>
+    <div class="row" style="margin-bottom:10px"><input type="date" id="dcData" style="width:auto"><input type="text" id="dcNome" placeholder="Nome da data" style="flex:1;min-width:200px"><select id="dcTipo" style="width:auto"><option>Setor</option><option>Comercial</option><option>Feriado</option><option>Campanha do mês</option><option>Saúde</option><option>Civil</option></select><select id="dcRel" style="width:auto"><option>Alta</option><option>Média</option><option>Baixa</option></select><button class="btn primary" id="dcAdd">Adicionar</button><button class="btn" id="dcSeed">Recarregar datas do ano</button></div>
+    <div class="tscroll" style="max-height:420px"><table id="tblDatas"></table></div></div>
+  <div class="card"><h3 style="margin-top:0">Zona de risco</h3><button class="btn danger" id="btnReset">Apagar todos os dados deste navegador</button></div>
+</section>
+</main>
+
+<!-- MODAL POST -->
+<div class="modal" id="modal"><div class="mbox">
+  <h3 id="mTitle">Novo post</h3>
+  <div class="fgrid">
+    <div class="field"><label>Data</label><input type="date" id="pData" required></div>
+    <div class="field"><label>Canal</label><select id="pCanal"></select></div>
+    <div class="field"><label>Formato</label><select id="pFormato"></select></div>
+    <div class="field"><label>Pilar</label><select id="pPilar"></select></div>
+    <div class="field"><label>Objetivo</label><select id="pObjetivo"></select></div>
+    <div class="field"><label>Responsável</label><select id="pResp"></select></div>
+    <div class="field"><label>Status</label><select id="pStatus"></select></div>
+    <div class="field"><label>Horário</label><input type="text" id="pHora" placeholder="ex.: 18:00"></div>
+    <div class="field wide"><label>Tema / título do post</label><input type="text" id="pTitulo" placeholder="Ex.: Bastidores da equipe no Dia do Barbeiro"></div>
+    <div class="field wide"><label>Puxar de um roteiro pronto</label><select id="pModelo"></select></div>
+    <div class="wide roteiro-box"><div class="row" style="justify-content:space-between"><h4>Roteiro</h4><button type="button" class="btn sm primary ia" id="pIA" hidden>✨ Escrever roteiro com IA</button></div><div class="fgrid">
+      <div class="field wide"><label>🎬 Gancho (0–3 s): a frase ou imagem que prende</label><input type="text" id="pGancho"></div>
+      <div class="field wide"><label>📋 Cenas e falas (um passo por linha)</label><textarea id="pRoteiro" style="min-height:130px"></textarea></div>
+      <div class="field wide"><label>👉 Chamada final (CTA)</label><input type="text" id="pCta"></div>
+      <div class="field"><label>Duração</label><input type="text" id="pDur" placeholder="ex.: 30 s"></div>
+      <div class="field"><label>Áudio / trilha</label><input type="text" id="pAudio"></div>
+      <div class="field wide"><label>Gravação: onde, quem aparece, o que separar</label><input type="text" id="pGrav"></div>
+      <div class="field wide"><div class="row"><button type="button" class="btn sm" id="pCopiar">Copiar roteiro</button><a class="btn sm" id="pZap" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
+    </div></div>
+    <div class="field wide"><label>Legenda</label><textarea id="pCopy"></textarea></div>
+    <div class="field wide"><label>Hashtags</label><input type="text" id="pHash" placeholder="#inovabarbearia #barreiras"></div>
+    <div class="field wide"><label>Link publicado</label><input type="url" id="pLink" placeholder="https://instagram.com/p/…"></div>
+  </div>
+  <h3>Métricas (após a publicação)</h3>
+  <div class="fgrid">
+    <div class="field"><label>Curtidas</label><input type="number" id="pCurt" min="0"></div>
+    <div class="field"><label>Comentários</label><input type="number" id="pCom" min="0"></div>
+    <div class="field"><label>Compartilhamentos</label><input type="number" id="pComp" min="0"></div>
+    <div class="field"><label>Salvamentos</label><input type="number" id="pSalv" min="0"></div>
+    <div class="field"><label>Alcance</label><input type="number" id="pAlc" min="0"></div>
+    <div class="field"><label>Impressões</label><input type="number" id="pImp" min="0"></div>
+    <div class="field wide"><label>Observação / análise do post</label><textarea id="pObs"></textarea></div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:14px">
+    <div><button class="btn danger" id="pDel">Excluir</button><button class="btn" id="pDup">Duplicar</button></div>
+    <div><button class="btn" id="pCancel">Cancelar</button><button class="btn primary" id="pSave">Salvar</button></div>
+  </div>
+</div></div>
+<div class="modal" id="kmod"><div class="mbox" style="max-width:640px">
+  <h3 id="kT">Vídeo</h3>
+  <div class="fgrid">
+    <div class="field wide"><label for="kTit">Título do vídeo</label><input type="text" id="kTit"></div>
+    <div class="field"><label for="kTipo">Tipo</label><select id="kTipo"></select></div>
+    <div class="field"><label for="kBarb">Barbeiro</label><select id="kBarb"></select></div>
+    <div class="field"><label for="kGrava">Dia de gravar</label><input type="date" id="kGrava"></div>
+    <div class="field"><label for="kPosta">Dia de postar</label><input type="date" id="kPosta"></div>
+    <div class="field wide"><label for="kSt">Etapa</label><select id="kSt"></select></div>
+    <div class="field wide"><label for="kModelo">Puxar uma ideia pronta</label><select id="kModelo"></select></div>
+    <div class="field wide"><label for="kFala">💬 Exemplo do que falar (o norte pro barbeiro)</label><textarea id="kFala" style="min-height:90px"></textarea></div>
+    <div class="field wide"><label for="kGancho">Começo (o que prende nos 3 primeiros segundos)</label><input type="text" id="kGancho"></div>
+    <div class="field wide"><label for="kRot">Roteiro (um passo por linha)</label><textarea id="kRot" style="min-height:120px"></textarea></div>
+    <div class="field wide"><label for="kCta">Final (chamada)</label><input type="text" id="kCta"></div>
+    <div class="field wide"><label for="kObs">Observação</label><input type="text" id="kObs"></div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:14px">
+    <div class="row"><a class="btn vzap" id="kZap" href="#" target="_blank" rel="noopener">Mandar no WhatsApp</a><button class="btn" id="kCopy">Copiar roteiro</button></div>
+    <div class="row"><button class="btn danger" id="kDel">Excluir</button><button class="btn" id="kCan">Fechar</button><button class="btn primary" id="kSave">Salvar</button></div>
+  </div>
+</div></div>
+<div class="modal" id="askBox"><div class="mbox" style="max-width:440px"><p id="askMsg" style="margin-top:0"></p><div class="row" style="justify-content:flex-end"><button class="btn" id="askNo">Cancelar</button><button class="btn primary" id="askOk">Confirmar</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   CAMADA DE DADOS — troque aqui para usar um servidor.
+   Ex.: load(){ return fetch('/api/cronograma').then(r=>r.json()) }
+        save(s){ fetch('/api/cronograma',{method:'PUT',body:JSON.stringify(s)}) }
+   ===================================================================== */
+const KEY='inova_cronograma_v1';
+const Store={
+  load(){ try{ const s=localStorage.getItem(KEY); return s?JSON.parse(s):null; }catch(e){ return null; } },
+  save(s){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){ toast('Não foi possível salvar neste navegador'); } }
+};
+const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const DOWL=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const ETAPAS=["Estudar ideias e datas","Definir pauta da semana","Briefing ao designer","Produzir (foto/vídeo/arte)","Aprovar","Publicar","Registrar métricas","Análise crítica"];
+const DEFAULT_LISTAS={
+  pilares:["Storytelling","Diferencial","Prova Social","Dia a Dia da Empresa","Curiosidade","Divulgue-se","Dicas","Infraestrutura","Motivação","Colaboradores","Depoimentos de Clientes","Datas Comemorativas","Identidade Organizacional","História da Empresa","Séries - Linha do Tempo","Séries - Você Sabia?","Cortes de Cabelo","Corte de Barba","Tratamentos","Educação / Cursos"],
+  formatos:["Feed (Foto)","Feed (Carrossel)","Reels","Story","Live","Vídeo longo","Compartilhado"],
+  status:["Planejado","Em produção","Aprovado","Publicado","Cancelado"],
+  canais:["Instagram","Facebook","TikTok","YouTube","WhatsApp","LinkedIn"],
+  responsaveis:["Junior","Designer","Social media","Equipe técnica"],
+  objetivos:["Alcance","Engajamento","Conversão (venda)","Relacionamento","Autoridade"]
+};
+const DATAS_2026=[["01-01","Confraternização Universal (feriado) / Janeiro Branco","Feriado","Média"],["01-19","Dia do Cabeleireiro e do Barbeiro (Lei 12.592/2012)","Setor","Alta"],["02-01","Fevereiro Roxo e Laranja","Campanha do mês","Baixa"],["02-04","Dia Mundial do Câncer","Saúde","Baixa"],["02-16","Segunda-feira de Carnaval","Feriado","Média"],["02-17","Carnaval","Feriado","Alta"],["02-18","Quarta-feira de Cinzas","Feriado","Baixa"],["03-01","Março Amarelo / Lilás","Campanha do mês","Baixa"],["03-08","Dia Internacional da Mulher","Comercial","Alta"],["03-15","Dia Mundial do Consumidor","Comercial","Média"],["03-20","Dia Internacional da Felicidade / Início do Outono","Civil","Média"],["03-22","Dia Mundial da Água","Civil","Baixa"],["04-01","Abril Azul","Campanha do mês","Baixa"],["04-03","Sexta-feira Santa (feriado)","Feriado","Média"],["04-05","Páscoa","Comercial","Média"],["04-07","Dia Mundial da Saúde","Saúde","Média"],["04-14","Dia Mundial do Café","Civil","Média"],["04-18","Dia Nacional do Amigo","Civil","Média"],["04-19","Dia dos Povos Indígenas","Civil","Baixa"],["04-21","Tiradentes (feriado)","Feriado","Média"],["04-23","Dia de São Jorge","Civil","Baixa"],["04-28","Dia Mundial da Educação","Setor","Alta"],["05-01","Dia do Trabalho (feriado) / Maio Amarelo","Feriado","Média"],["05-10","Dia das Mães","Comercial","Alta"],["05-15","Dia Internacional da Família","Civil","Média"],["06-01","Junho Vermelho","Campanha do mês","Baixa"],["06-04","Corpus Christi","Feriado","Baixa"],["06-05","Dia Mundial do Meio Ambiente","Civil","Baixa"],["06-12","Dia dos Namorados","Comercial","Alta"],["06-14","Dia Mundial do Doador de Sangue","Saúde","Baixa"],["06-24","São João","Civil","Média"],["07-01","Julho Amarelo","Campanha do mês","Baixa"],["07-07","Dia Mundial do Chocolate","Civil","Baixa"],["07-20","Dia do Amigo","Civil","Média"],["08-01","Agosto Dourado","Campanha do mês","Baixa"],["08-05","Dia Nacional da Saúde","Saúde","Baixa"],["08-09","Dia dos Pais","Comercial","Alta"],["08-11","Dia do Estudante","Setor","Média"],["08-12","Dia Internacional da Juventude","Civil","Baixa"],["08-29","Dia Nacional de Combate ao Fumo","Saúde","Baixa"],["09-01","Setembro Amarelo","Campanha do mês","Média"],["09-05","Dia Mundial da Barba (1º sábado de setembro)","Setor","Alta"],["09-07","Independência do Brasil (feriado)","Feriado","Média"],["09-10","Dia Mundial de Prevenção ao Suicídio","Saúde","Média"],["09-15","Dia do Cliente","Comercial","Alta"],["09-22","Início da Primavera","Civil","Média"],["10-01","Dia do Idoso / Outubro Rosa","Campanha do mês","Média"],["10-12","N. Sra. Aparecida (feriado) / Dia das Crianças","Feriado","Média"],["10-15","Dia do Professor","Setor","Alta"],["10-18","Dia do Médico","Civil","Baixa"],["10-29","Dia Nacional do Livro","Civil","Baixa"],["10-31","Halloween","Comercial","Baixa"],["11-01","Novembro Azul (saúde do homem)","Campanha do mês","Alta"],["11-02","Finados (feriado)","Feriado","Baixa"],["11-14","Dia Mundial do Diabetes","Saúde","Baixa"],["11-15","Proclamação da República (feriado)","Feriado","Baixa"],["11-19","Dia Internacional do Homem","Setor","Alta"],["11-20","Dia da Consciência Negra (feriado)","Feriado","Média"],["11-27","Black Friday","Comercial","Alta"],["12-01","Dezembro Vermelho / Laranja","Campanha do mês","Baixa"],["12-24","Véspera de Natal","Comercial","Média"],["12-25","Natal","Feriado","Alta"],["12-31","Réveillon","Comercial","Média"]];
+
+function fresh(){
+  const metas={}; DEFAULT_LISTAS.pilares.forEach((p,i)=>metas[p]=i<8?0.5:0.25);
+  const mix={}; [0.2,0.15,0.4,0.15,0.05,0.03,0.02].forEach((v,i)=>mix[DEFAULT_LISTAS.formatos[i]]=v);
+  return {
+    versao:1, ano:2026, listas:JSON.parse(JSON.stringify(DEFAULT_LISTAS)),
+    datas:datasDoAno(2026),
+    planos:{2026:{objetivo:'',persona1:'',persona2:'',posicionamento:'',tom:'',canais:'Instagram, WhatsApp',orcamento:'',metas,mix,
+      campanhas:[{nome:'Dia do Barbeiro',inicio:'2026-01-12',fim:'2026-01-19',objetivo:'Autoridade',oferta:'',meta:'',resultado:''},{nome:'Dia das Mães',inicio:'2026-04-27',fim:'2026-05-10',objetivo:'Conversão (venda)',oferta:'',meta:'',resultado:''},{nome:'Dia dos Namorados',inicio:'2026-06-01',fim:'2026-06-12',objetivo:'Conversão (venda)',oferta:'',meta:'',resultado:''},{nome:'Dia dos Pais',inicio:'2026-07-27',fim:'2026-08-09',objetivo:'Conversão (venda)',oferta:'',meta:'',resultado:''},{nome:'Dia Mundial da Barba + Dia do Cliente',inicio:'2026-09-01',fim:'2026-09-15',objetivo:'Relacionamento',oferta:'',meta:'',resultado:''},{nome:'Novembro Azul + Black Friday',inicio:'2026-11-01',fim:'2026-11-30',objetivo:'Conversão (venda)',oferta:'',meta:'',resultado:''},{nome:'Natal / Fim de ano',inicio:'2026-12-01',fim:'2026-12-31',objetivo:'Relacionamento',oferta:'',meta:'',resultado:''}]}},
+    posts:[{id:uid(),data:'2026-01-19',hora:'18:00',canal:'Instagram',formato:'Reels',pilar:'Datas Comemorativas',objetivo:'Engajamento',responsavel:'Junior',status:'Publicado',titulo:'EXEMPLO — Dia do Barbeiro: bastidores da equipe Inova',copy:'Hoje é o nosso dia! Conheça quem faz a Inova acontecer todos os dias. (exemplo — pode apagar)',hashtags:'#inovabarbearia #diadobarbeiro #barreiras',link:'',curtidas:120,comentarios:14,compartilhamentos:9,salvamentos:6,alcance:2400,impressoes:3100,obs:'Post de exemplo para mostrar o formato. Pode apagar.'}],
+    rotina:{}, analises:{}
+  };
+}
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+let S=Store.load()||fresh();
+if(!S.planos) S.planos={}; if(!S.rotina) S.rotina={}; if(!S.analises) S.analises={}; if(!S.datas) S.datas=[]; if(!S.listas) S.listas=JSON.parse(JSON.stringify(DEFAULT_LISTAS)); if(!S.barbeiros) S.barbeiros=[];
+const TEVE_LOCAL=!!Store.load(); let ANO=S.ano||2026; seedDatas(ANO);
+const now=new Date(); let curM=(now.getFullYear()===ANO?now.getMonth():0);
+let curWeekStart=mondayOf(now.getFullYear()===ANO?now:new Date(ANO,0,1));
+function save(){ S.ano=ANO; Store.save(S); if(SYNC&&SYNC.db&&SYNC.loaded) agendarSync(); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1800); }
+const $=s=>document.querySelector(s); const $$=s=>[...document.querySelectorAll(s)];
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function parse(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function br(s){ if(!s) return ''; const [y,m,d]=s.split('-'); return `${d}/${m}/${y}`; }
+function mondayOf(d){ const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); const w=(x.getDay()+6)%7; x.setDate(x.getDate()-w); return x; }
+function weekNum(d){ const jan1=new Date(d.getFullYear(),0,1); const fm=mondayOf(jan1); return Math.floor((mondayOf(d)-fm)/864e5/7)+1; }
+function weekKey(d){ const m=mondayOf(d); return iso(m); }
+function eng(p){ return (+p.curtidas||0)+(+p.comentarios||0)+(+p.compartilhamentos||0)+(+p.salvamentos||0); }
+function rate(p){ return p.alcance>0?eng(p)/p.alcance:null; }
+function pct(x,d=0){ return x==null||isNaN(x)?'—':(x*100).toFixed(d)+'%'; }
+function num(x){ return (x||0).toLocaleString('pt-BR'); }
+function plan(){ if(!S.planos[ANO]){ const f=fresh(); S.planos[ANO]=f.planos[2026]; S.planos[ANO].campanhas=S.planos[ANO].campanhas.map(c=>({...c,inicio:c.inicio.replace('2026',ANO),fim:c.fim.replace('2026',ANO)})); } return S.planos[ANO]; }
+function postsAno(){ return S.posts.filter(p=>p.data&&p.data.startsWith(ANO+'-')); }
+function ativos(list){ return list.filter(p=>p.status!=='Cancelado'); }
+function datasOf(d){ return S.datas.filter(x=>x.data===d); }
+function fill(sel,items,blank){ sel.innerHTML=(blank?`<option value="">${blank}</option>`:'')+items.map(i=>`<option value="${esc(i)}">${esc(i)}</option>`).join(''); }
+
+/* ---------- navegação ---------- */
+$('#nav').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.id==='maisBtn'){ $('#nav').classList.toggle('mais'); b.textContent=$('#nav').classList.contains('mais')?'Menos ▴':'Mais ▾'; return; } show(b.dataset.v); });
+function show(v){ $$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v)); $$('section.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v)); render(v); }
+function render(v){ ({videos:renderVideos,tutorial:()=>{},ideias:renderIdeias,roteiros:renderRoteiros,plano:renderPlano,cronograma:renderCronograma,rotina:renderRotina,dash:renderDash,analise:renderAnalise,config:renderConfig})[v](); }
+function renderAll(){ const v=$('#nav button.active').dataset.v; render(v); }
+
+/* ---------- header ---------- */
+(function(){ const sel=$('#anoSel'); for(let y=2025;y<=2030;y++) sel.add(new Option(y,y)); sel.value=ANO;
+  sel.onchange=()=>{ ANO=+sel.value; seedDatas(ANO); curM=0; curWeekStart=mondayOf(new Date(ANO,0,1)); save(); $$('.pill').forEach(p=>p.textContent=ANO); renderAll(); };
+  $$('.pill').forEach(p=>p.textContent=ANO);
+  $('#btnTheme').onclick=()=>{ const r=document.documentElement; const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); r.dataset.theme=cur==='dark'?'light':'dark'; try{localStorage.setItem(KEY+'_theme',r.dataset.theme)}catch(e){} };
+  try{ const t=localStorage.getItem(KEY+'_theme'); if(t) document.documentElement.dataset.theme=t; }catch(e){}
+  $('#btnExport').onclick=()=>{ const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`cronograma_inova_${iso(new Date())}.json`; baixarBlob(a.download,b); };
+  $('#fileImport').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.posts) throw 0; S=d; ANO=S.ano||ANO; sel.value=ANO; save(); renderAll(); toast('Backup importado'); }catch(err){ toast('Arquivo inválido'); } }; r.readAsText(f); e.target.value=''; };
+  $('#btnCsv').onclick=()=>{ const cols=['data','hora','canal','formato','pilar','objetivo','responsavel','status','titulo','copy','hashtags','gancho','roteiro','cta','duracao','audio','gravacao','link','curtidas','comentarios','compartilhamentos','salvamentos','alcance','impressoes','obs'];
+    const rows=[cols.join(';')].concat(postsAno().sort((a,b)=>a.data.localeCompare(b.data)).map(p=>cols.map(c=>{ let v=p[c]??''; if(c==='data') v=br(v); return '"'+String(v).replace(/"/g,'""')+'"'; }).join(';')));
+    const b=new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`posts_inova_${ANO}.csv`; baixarBlob(a.download,b); };
+  $('#btnReset').onclick=async()=>{ if(await ask('Apagar TODOS os dados (neste aparelho e na nuvem)? Faça um backup antes.','Apagar tudo')){ S=fresh(); ANO=2026; sel.value=ANO; save(); renderAll(); } };
+})();
+
+/* ---------- planejamento ---------- */
+function renderPlano(){
+  const P=plan();
+  $$('[data-plan]').forEach(el=>{ el.value=P[el.dataset.plan]??''; el.oninput=()=>{ P[el.dataset.plan]=el.value; save(); }; });
+  const posts=ativos(postsAno());
+  let h='<tr><th>Pilar</th><th>Posts/sem</th><th>Meta/ano</th><th>Planejados</th><th>Publicados</th><th>% meta</th></tr>';
+  S.listas.pilares.forEach(p=>{ const m=P.metas[p]??0; const pl=posts.filter(x=>x.pilar===p).length, pu=posts.filter(x=>x.pilar===p&&x.status==='Publicado').length; const meta=Math.round(m*52);
+    h+=`<tr><td>${esc(p)}</td><td><input type="number" step="0.25" min="0" value="${m}" data-meta="${esc(p)}" style="width:70px"></td><td>${meta}</td><td>${pl}</td><td>${pu}</td><td>${meta?pct(pu/meta):'—'}</td></tr>`; });
+  const T=$('#tblMetas'); T.innerHTML=h; T.querySelectorAll('[data-meta]').forEach(i=>i.onchange=()=>{ P.metas[i.dataset.meta]=+i.value; save(); renderPlano(); });
+  const tot=posts.length;
+  h='<tr><th>Formato</th><th>Meta %</th><th>Planejados</th><th>Real %</th></tr>';
+  S.listas.formatos.forEach(f=>{ const n=posts.filter(x=>x.formato===f).length; h+=`<tr><td>${esc(f)}</td><td><input type="number" min="0" max="100" value="${Math.round((P.mix[f]||0)*100)}" data-mix="${esc(f)}" style="width:70px"></td><td>${n}</td><td>${tot?pct(n/tot):'—'}</td></tr>`; });
+  const M=$('#tblMix'); M.innerHTML=h; M.querySelectorAll('[data-mix]').forEach(i=>i.onchange=()=>{ P.mix[i.dataset.mix]=+i.value/100; save(); renderPlano(); });
+  h='<tr><th>Campanha</th><th>Início</th><th>Fim</th><th>Objetivo</th><th>Oferta / mensagem</th><th>Meta</th><th>Resultado</th><th></th></tr>';
+  P.campanhas.forEach((c,i)=>{ const inRange=posts.filter(p=>p.data>=c.inicio&&p.data<=c.fim); const e=inRange.reduce((a,p)=>a+eng(p),0);
+    h+=`<tr><td><input type="text" value="${esc(c.nome)}" data-c="${i}" data-k="nome"></td><td><input type="date" value="${c.inicio}" data-c="${i}" data-k="inicio"></td><td><input type="date" value="${c.fim}" data-c="${i}" data-k="fim"></td><td><input type="text" value="${esc(c.objetivo)}" data-c="${i}" data-k="objetivo"></td><td><input type="text" value="${esc(c.oferta)}" data-c="${i}" data-k="oferta"></td><td><input type="text" value="${esc(c.meta)}" data-c="${i}" data-k="meta"></td><td><input type="text" value="${esc(c.resultado)}" data-c="${i}" data-k="resultado" placeholder="${inRange.length} posts · ${num(e)} eng."></td><td><button class="btn sm danger" data-del="${i}">×</button></td></tr>`; });
+  const C=$('#tblCamp'); C.innerHTML=h;
+  C.querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>{ P.campanhas[+i.dataset.c][i.dataset.k]=i.value; save(); });
+  C.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ P.campanhas.splice(+b.dataset.del,1); save(); renderPlano(); });
+  $('#addCamp').onclick=()=>{ P.campanhas.push({nome:'Nova campanha',inicio:`${ANO}-01-01`,fim:`${ANO}-01-31`,objetivo:'',oferta:'',meta:'',resultado:''}); save(); renderPlano(); };
+}
+
+
+/* ---------- ideias ---------- */
+const IDEIAS=[{"pilar": "Storytelling", "orig": "MOMENTO TBT / DIA DO TBT", "ideia": "#TBT Inova", "como": "Foto ou vídeo antigo da barbearia, do Instituto ou do Junior; conte o que mudou de lá pra cá. Os calendários-fonte usam toda quinta.", "formato": "Feed (Foto)", "dia": "Quinta", "freq": "Semanal"}, {"pilar": "Storytelling", "orig": "INSPIRADOR / INSPIRE", "ideia": "Como superamos um obstáculo", "como": "Conte um desafio real da Inova (reforma, pandemia, primeiro curso) e o que aprenderam.", "formato": "Reels", "dia": "Sexta", "freq": "Mensal"}, {"pilar": "Storytelling", "orig": "INSPIRE", "ideia": "História de fracasso e aprendizado", "como": "Uma decisão que deu errado e a lição que virou regra na Inova.", "formato": "Vídeo longo", "dia": "Sexta", "freq": "Mensal"}, {"pilar": "Storytelling", "orig": "CURIOSIDADE", "ideia": "Como a Inova começou", "como": "Curiosidade sobre o início do negócio: a primeira cadeira, o primeiro cliente, o primeiro aluno.", "formato": "Feed (Carrossel)", "dia": "Quinta", "freq": "Bimestral"}, {"pilar": "Storytelling", "orig": "INSPIRE", "ideia": "História de vitória", "como": "Uma conquista de cliente, aluno ou barbeiro da equipe contada em 3 atos.", "formato": "Reels", "dia": "Sexta", "freq": "Mensal"}, {"pilar": "Storytelling", "orig": "COMPARTILHE SEU ANO / COMPARTILHE SABEDORIA", "ideia": "Retrospectiva do ano", "como": "Na última semana do ano, um post por dia relembrando algo bom que aconteceu; feche com o que aprenderam.", "formato": "Feed (Carrossel)", "dia": "Dezembro", "freq": "Anual"}, {"pilar": "Diferencial", "orig": "PROMOVA-SE", "ideia": "O que só a Inova tem", "como": "Compartilhe o que a Inova tem de diferente dos concorrentes: Método GTA, barbearia-escola, Privilege Club.", "formato": "Feed (Carrossel)", "dia": "Quarta", "freq": "Quinzenal"}, {"pilar": "Diferencial", "orig": "MOSTRE SEU POTENCIAL", "ideia": "Novidade boa do negócio", "como": "Um serviço, produto ou equipamento novo — mostre em uso, não só a foto.", "formato": "Reels", "dia": "Quinta", "freq": "Quinzenal"}, {"pilar": "Diferencial", "orig": "CONTE AS NOVIDADES / FOTOS E VÍDEOS", "ideia": "Prévia de algo novo", "como": "Teaser de algo em que estão trabalhando (curso, serviço, reforma) sem revelar tudo.", "formato": "Story", "dia": "Qualquer", "freq": "Mensal"}, {"pilar": "Diferencial", "orig": "MOSTRE", "ideia": "Ferramenta ou rotina favorita", "como": "Mostre uma ferramenta de trabalho (navalha, máquina, produto) e por que a Inova escolheu ela.", "formato": "Reels", "dia": "Terça", "freq": "Quinzenal"}, {"pilar": "Prova Social", "orig": "PROMOVA-SE", "ideia": "Depoimento ou caso de cliente", "como": "Depoimento de cliente (vídeo curto) ou estudo de caso: problema → serviço → resultado.", "formato": "Reels", "dia": "Sexta", "freq": "Semanal"}, {"pilar": "Prova Social", "orig": "PARTILHE O AMOR", "ideia": "Repost de cliente", "como": "Reposte a foto/story de um cliente ou aluno marcando a Inova e agradeça.", "formato": "Story", "dia": "Qualquer", "freq": "Semanal"}, {"pilar": "Prova Social", "orig": "PROMOVA-SE", "ideia": "Serviço mais popular", "como": "Fale do serviço mais procurado do mês e mostre quem faz.", "formato": "Feed (Foto)", "dia": "Quarta", "freq": "Mensal"}, {"pilar": "Prova Social", "orig": "DIA DO TBT", "ideia": "Antes e depois da empresa", "como": "Foto antiga × foto atual da barbearia mostrando o crescimento.", "formato": "Feed (Carrossel)", "dia": "Quinta", "freq": "Trimestral"}, {"pilar": "Dia a Dia da Empresa", "orig": "MOSTRE SUA ROTINA / DIA A DIA / SEJA VOCÊ", "ideia": "Bastidores da barbearia", "como": "Stories do dia: abertura, preparação das cadeiras, cliente chegando, equipe em ação.", "formato": "Story", "dia": "Diário", "freq": "Diário"}, {"pilar": "Dia a Dia da Empresa", "orig": "FOTOS E VÍDEOS", "ideia": "Por trás dos bastidores", "como": "Vídeo do dia a dia de trabalho que o cliente não vê (esterilização, organização, treino).", "formato": "Reels", "dia": "Terça", "freq": "Semanal"}, {"pilar": "Dia a Dia da Empresa", "orig": "USE O STORIES / MOSTRE SUA EMPRESA", "ideia": "Três stories mostrando a empresa", "como": "Sequência de 3 stories: recepção → cadeira → produto/bar.", "formato": "Story", "dia": "Qualquer", "freq": "Semanal"}, {"pilar": "Dia a Dia da Empresa", "orig": "REGISTRE SUA MARCA", "ideia": "Foto do espaço", "como": "Foto bem feita da barbearia ou do Instituto com a marca visível.", "formato": "Feed (Foto)", "dia": "Quarta", "freq": "Quinzenal"}, {"pilar": "Dia a Dia da Empresa", "orig": "MOMENTO SELFIE / SELFIE AMIGÁVEL", "ideia": "Selfie com a equipe", "como": "Selfie do Junior com a equipe ou com um cliente (com autorização).", "formato": "Story", "dia": "Sábado", "freq": "Semanal"}, {"pilar": "Dia a Dia da Empresa", "orig": "LADO HUMANO / APROXIME-SE DO SEU PÚBLICO", "ideia": "Imagem da rotina do dia", "como": "Algo da rotina vivida hoje, sem produção — gera proximidade.", "formato": "Story", "dia": "Diário", "freq": "Diário"}, {"pilar": "Curiosidade", "orig": "VOCÊ SABIA?", "ideia": "Você sabia? (barba, cabelo e setor)", "como": "Curiosidade do ramo: origem do poste do barbeiro, por que a barba cresce mais rápido, história da navalha.", "formato": "Feed (Carrossel)", "dia": "Terça", "freq": "Semanal"}, {"pilar": "Curiosidade", "orig": "SEJA PESSOAL / DIA A DIA", "ideia": "Fatos curiosos sobre a equipe", "como": "Fato curioso ou engraçado sobre um barbeiro ou sobre o Junior.", "formato": "Story", "dia": "Domingo", "freq": "Quinzenal"}, {"pilar": "Curiosidade", "orig": "LISTA", "ideia": "Lista dos 5 melhores", "como": "\"5 cortes mais pedidos\", \"5 erros com a barba\", \"5 produtos essenciais\".", "formato": "Feed (Carrossel)", "dia": "Terça", "freq": "Mensal"}, {"pilar": "Curiosidade", "orig": "MANTENHA-SE ATUALIZADO / SEJA ATUAL / TÓPICOS QUENTES", "ideia": "Assunto do momento", "como": "Comente uma notícia ou tendência do setor (campeonatos, moda masculina, tecnologia).", "formato": "Story", "dia": "Quinta", "freq": "Semanal"}, {"pilar": "Divulgue-se", "orig": "DIVULGUE SEU NEGÓCIO (96 ocorrências)", "ideia": "Divulgue a Inova", "como": "Novidade, promoção, serviço ou produto da marca. Nos calendários-fonte é o post mais frequente: quarta, quinta e sexta.", "formato": "Feed (Foto)", "dia": "Qui/Sex", "freq": "2x por semana"}, {"pilar": "Divulgue-se", "orig": "FOTOS E VÍDEOS", "ideia": "Vídeo anunciando novidade", "como": "Vídeo curto anunciando novo serviço, curso ou promoção, com CTA de agendamento.", "formato": "Reels", "dia": "Quinta", "freq": "Quinzenal"}, {"pilar": "Divulgue-se", "orig": "PROMOÇÃO / VENDA RELÂMPAGO", "ideia": "Oferta exclusiva para seguidores", "como": "Promoção só para quem segue (código, horário, quantidade limitada).", "formato": "Story", "dia": "Sexta", "freq": "Mensal"}, {"pilar": "Divulgue-se", "orig": "PROMOVA-SE", "ideia": "Concurso ou sorteio", "como": "Sorteio de serviço, produto ou vaga em curso; regras claras no post.", "formato": "Feed (Foto)", "dia": "Segunda", "freq": "Trimestral"}, {"pilar": "Divulgue-se", "orig": "DIVULGUE SUA MARCA", "ideia": "Foto de produto", "como": "Foto de produto à venda na barbearia com uso e benefício.", "formato": "Feed (Foto)", "dia": "Quarta", "freq": "Semanal"}, {"pilar": "Divulgue-se", "orig": "AVISE SEUS CLIENTES", "ideia": "Funcionamento em feriados", "como": "Horários especiais de feriado/fim de ano.", "formato": "Story", "dia": "Véspera de feriado", "freq": "Conforme calendário"}, {"pilar": "Divulgue-se", "orig": "CONVERSE COM SEU CLIENTE", "ideia": "Stories explicando um serviço", "como": "Explique um serviço (detox, barboterapia, visagismo) em 3 stories com CTA.", "formato": "Story", "dia": "Quinta", "freq": "Semanal"}, {"pilar": "Dicas", "orig": "DICA DO DIA / DICA DE OURO", "ideia": "Dica do dia", "como": "Dica prática de cuidado com cabelo ou barba em casa.", "formato": "Reels", "dia": "Sábado", "freq": "Semanal"}, {"pilar": "Dicas", "orig": "SEJA O EXPERT", "ideia": "Solução para um problema comum", "como": "Resposta para uma dor comum: caspa, barba falhada, cabelo oleoso, entrada.", "formato": "Reels", "dia": "Quarta", "freq": "Semanal"}, {"pilar": "Dicas", "orig": "VÍDEO", "ideia": "Vídeo explicando algo do ramo", "como": "Vídeo de 30–60 s ensinando um conceito do ramo (ex.: tipos de fade).", "formato": "Reels", "dia": "Quinta", "freq": "Semanal"}, {"pilar": "Dicas", "orig": "ENSINE ALGO", "ideia": "Ensine sobre um produto", "como": "Explique como usar um produto que a Inova vende (pomada, óleo de barba).", "formato": "Story", "dia": "Quarta", "freq": "Quinzenal"}, {"pilar": "Dicas", "orig": "FAQ / SEJA EXPERT", "ideia": "Perguntas frequentes", "como": "Responda as perguntas mais recebidas no WhatsApp e no Instagram.", "formato": "Feed (Carrossel)", "dia": "Terça", "freq": "Mensal"}, {"pilar": "Dicas", "orig": "EDUCACIONAL / DICA DE LEITURA", "ideia": "Indicação de livro, curso ou filme", "como": "Indique um livro, curso ou filme útil para o público (barbeiros e clientes).", "formato": "Feed (Foto)", "dia": "Segunda", "freq": "Quinzenal"}, {"pilar": "Dicas", "orig": "COISAS FAVORITAS", "ideia": "Recurso favorito", "como": "Ferramenta, app ou produto que a equipe adora e que ajuda o seguidor.", "formato": "Story", "dia": "Qualquer", "freq": "Quinzenal"}, {"pilar": "Dicas", "orig": "ALGUÉM DE VALOR / COMPARTILHE O AMOR", "ideia": "Indique uma autoridade", "como": "Mencione um profissional ou perfil de referência que o público deveria seguir.", "formato": "Story", "dia": "Segunda", "freq": "Mensal"}, {"pilar": "Infraestrutura", "orig": "MOSTRE SUA EMPRESA / REGISTRE SUA MARCA", "ideia": "Tour pela estrutura", "como": "Tour em vídeo pela barbearia, bar, Instituto e salas de aula.", "formato": "Reels", "dia": "Quarta", "freq": "Mensal"}, {"pilar": "Infraestrutura", "orig": "MOSTRE", "ideia": "Equipamento que facilita a vida", "como": "Mostre um equipamento ou tecnologia que melhora a experiência do cliente.", "formato": "Story", "dia": "Terça", "freq": "Mensal"}, {"pilar": "Motivação", "orig": "CITAÇÃO / CITE ALGUÉM / CITE ALGO LEGAL", "ideia": "Citação da semana", "como": "Frase que tenha a ver com o negócio ou com o Método GTA; nos calendários-fonte abre a semana.", "formato": "Feed (Foto)", "dia": "Segunda", "freq": "Semanal"}, {"pilar": "Motivação", "orig": "MOTIVE AS PESSOAS / COMPARTILHE ALGO BOM / SEJA AMIGÁVEL", "ideia": "Bom início de semana", "como": "Mensagem motivacional para o início da semana, com a cara da Inova.", "formato": "Story", "dia": "Segunda", "freq": "Semanal"}, {"pilar": "Motivação", "orig": "INSPIRE", "ideia": "Rotina para se manter focado", "como": "Dica de rotina (energia, foco, positividade) do Junior ou de um barbeiro.", "formato": "Reels", "dia": "Sexta", "freq": "Quinzenal"}, {"pilar": "Motivação", "orig": "SEJA PESSOAL", "ideia": "Mantra ou frase favorita", "como": "O mantra pessoal do Junior ou de alguém da equipe.", "formato": "Story", "dia": "Domingo", "freq": "Mensal"}, {"pilar": "Colaboradores", "orig": "MOMENTO SELFIE", "ideia": "Conheça a equipe", "como": "Apresente um barbeiro por vez: nome, especialidade, tempo de Inova.", "formato": "Feed (Carrossel)", "dia": "Quarta", "freq": "Quinzenal"}, {"pilar": "Colaboradores", "orig": "MOSTRE SUA ROTINA", "ideia": "Barbeiro falando", "como": "Um barbeiro explica uma técnica ou responde uma pergunta.", "formato": "Reels", "dia": "Quinta", "freq": "Semanal"}, {"pilar": "Colaboradores", "orig": "MOMENTO PESSOAL / HORA DE RELAXAR", "ideia": "Momento pessoal da equipe", "como": "Foto de descontração da equipe (confraternização, folga, hobby). Nos calendários-fonte domina sábado e domingo.", "formato": "Story", "dia": "Sáb/Dom", "freq": "Semanal"}, {"pilar": "Colaboradores", "orig": "SEJA PESSOAL", "ideia": "Hobby de alguém da equipe", "como": "Foto ou vídeo de um colaborador curtindo um hobby.", "formato": "Story", "dia": "Domingo", "freq": "Mensal"}, {"pilar": "Depoimentos de Clientes", "orig": "PROMOVA-SE", "ideia": "Depoimento em vídeo", "como": "Cliente ou aluno conta a experiência em 20–40 s.", "formato": "Reels", "dia": "Sexta", "freq": "Semanal"}, {"pilar": "Depoimentos de Clientes", "orig": "POSTE UMA FOTO", "ideia": "Foto de experiência boa", "como": "Foto do cliente satisfeito com o resultado (autorizada).", "formato": "Feed (Foto)", "dia": "Sexta", "freq": "Semanal"}, {"pilar": "Identidade Organizacional", "orig": "SEJA O EXPERT", "ideia": "Objetivos do ano", "como": "Lista com os objetivos da Inova para o ano (janeiro) — e balanço em dezembro.", "formato": "Feed (Carrossel)", "dia": "Janeiro", "freq": "Anual"}, {"pilar": "Identidade Organizacional", "orig": "AGRADEÇA SEUS SEGUIDORES / SEJA GRATO", "ideia": "Agradecimento aos seguidores", "como": "Story agradecendo quem segue; marcos de seguidores.", "formato": "Story", "dia": "Terça", "freq": "Quinzenal"}, {"pilar": "Identidade Organizacional", "orig": "INTIMIDADE", "ideia": "Desafio ou dificuldade do negócio", "como": "Compartilhe com transparência um desafio atual e como estão lidando.", "formato": "Vídeo longo", "dia": "Sexta", "freq": "Trimestral"}, {"pilar": "História da Empresa", "orig": "MOMENTO TBT", "ideia": "Marco histórico da Inova", "como": "Um marco por mês: fundação, mudança de sede, 1º curso, 10 anos, 11 anos.", "formato": "Feed (Carrossel)", "dia": "Quinta", "freq": "Mensal"}, {"pilar": "Séries - Linha do Tempo", "orig": "DIA DO TBT", "ideia": "Linha do tempo Inova", "como": "Série numerada: episódio por mês contando a evolução ano a ano.", "formato": "Feed (Carrossel)", "dia": "Quinta", "freq": "Mensal"}, {"pilar": "Séries - Você Sabia?", "orig": "VOCÊ SABIA?", "ideia": "Você sabia? — série dos cursos", "como": "Série com curiosidades dos cursos do Instituto (tricologia, visagismo, gestão).", "formato": "Feed (Carrossel)", "dia": "Terça", "freq": "Semanal"}, {"pilar": "Dia a Dia da Empresa", "orig": "PERGUNTE / HORA DE INTERAGIR", "ideia": "Pergunte ao seguidor", "como": "Pergunta relacionada ao nicho (\"barba ou cavanhaque?\", \"corte favorito?\") nos stories.", "formato": "Story", "dia": "Terça", "freq": "Semanal"}, {"pilar": "Dia a Dia da Empresa", "orig": "FAÇA AMIZADES", "ideia": "Responda os comentários", "como": "Reserve um horário para responder comentários e DMs; nos calendários-fonte é a tarefa de segunda e terça.", "formato": "Rotina", "dia": "Seg/Ter", "freq": "Semanal"}, {"pilar": "Dia a Dia da Empresa", "orig": "SEJA O EXPERT", "ideia": "Caixa de perguntas", "como": "Caixinha de perguntas nos stories; responda as melhores em vídeo.", "formato": "Story", "dia": "Quarta", "freq": "Quinzenal"}, {"pilar": "Dia a Dia da Empresa", "orig": "USE A CRIATIVIDADE / AGORA UM MEME / POST ENGRAÇADO / SEJA DIVERTIDO", "ideia": "Meme ou vídeo engraçado", "como": "Meme ou vídeo descontraído do universo da barbearia; nos calendários-fonte é comum no domingo e na sexta.", "formato": "Reels", "dia": "Sex/Dom", "freq": "Semanal"}, {"pilar": "Datas Comemorativas", "orig": "COMEMORE / ANO NOVO", "ideia": "Ano novo", "como": "Comemore o início do ano com os seguidores; mostre como foi o Ano Novo na Inova.", "formato": "Feed (Foto)", "dia": "1º de janeiro", "freq": "Anual"}, {"pilar": "Datas Comemorativas", "orig": "SEJA CRIATIVO", "ideia": "Dia Internacional da Mulher", "como": "Publicação sobre o 8 de março (clientes, alunas, Inova Mulher).", "formato": "Feed (Foto)", "dia": "8 de março", "freq": "Anual"}, {"pilar": "Datas Comemorativas", "orig": "SEJA DIVERTIDO", "ideia": "Dia da Mentira", "como": "Brincadeira de 1º de abril ligada à barbearia.", "formato": "Story", "dia": "1º de abril", "freq": "Anual"}, {"pilar": "Datas Comemorativas", "orig": "DIA ESPECIAL", "ideia": "Dia dos Namorados", "como": "Post + oferta para casais / presente.", "formato": "Feed (Foto)", "dia": "12 de junho", "freq": "Anual"}, {"pilar": "Datas Comemorativas", "orig": "DIA DO AMIGO", "ideia": "Dia do Amigo", "como": "Foto ou vídeo com amigos/clientes de longa data; ação 'traga um amigo'.", "formato": "Feed (Foto)", "dia": "20 de julho", "freq": "Anual"}, {"pilar": "Datas Comemorativas", "orig": "DIA DO CLIENTE", "ideia": "Dia do Cliente", "como": "Agradecimento + mimo para clientes do dia.", "formato": "Reels", "dia": "15 de setembro", "freq": "Anual"}, {"pilar": "Datas Comemorativas", "orig": "BLACK FRIDAY", "ideia": "Black Friday", "como": "Oferta de serviços/cursos com prazo.", "formato": "Feed (Carrossel)", "dia": "Última sexta de novembro", "freq": "Anual"}, {"pilar": "Datas Comemorativas", "orig": "DIVULGUE SUA MARCA / DICA DO DIA", "ideia": "Presentes de Natal", "como": "Promoção de Natal e sugestão de produtos para presentear.", "formato": "Feed (Carrossel)", "dia": "Dezembro", "freq": "Anual"}, {"pilar": "Datas Comemorativas", "orig": "FELIZ NATAL / UM BOM ANO NOVO", "ideia": "Mensagem de Natal e Ano Novo", "como": "Mensagem da equipe para clientes e alunos.", "formato": "Reels", "dia": "24–25/12 e 31/12", "freq": "Anual"}, {"pilar": "Datas Comemorativas", "orig": "Datas civis e do setor", "ideia": "Datas do calendário", "como": "Todas as demais datas dos calendários-fonte (Carnaval, Páscoa, Tiradentes, Dia das Mães/Pais, Setembro Amarelo, Novembro Azul etc.) estão na aba Datas Comemorativas com relevância para a Inova.", "formato": "Conforme data", "dia": "Conforme calendário", "freq": "Conforme calendário"}];
+const SEMANA_PADRAO=[["Segunda", "Citação / motivação de início de semana + responder comentários", "Feed (Foto) + rotina"], ["Terça", "Você sabia? ou pergunta ao seguidor + bastidores", "Feed (Carrossel) + Story"], ["Quarta", "Divulgue a Inova (serviço/produto) + dica do expert", "Feed (Foto) + Reels"], ["Quinta", "#TBT / história + divulgação ou vídeo explicativo", "Feed + Reels"], ["Sexta", "Divulgue a Inova + depoimento/prova social + humor", "Feed + Reels"], ["Sábado", "Dica do dia + momento pessoal da equipe", "Reels + Story"], ["Domingo", "Momento pessoal / meme / citação leve", "Story"]];
+['#iPilar','#iFormato','#iBusca'].forEach(s=>document.addEventListener('input',e=>{ if(e.target.matches(s)) renderIdeias(); }));
+function renderIdeias(){
+  const pSel=$('#iPilar'), fSel=$('#iFormato');
+  if(!pSel.options.length){ fill(pSel,[...new Set(IDEIAS.map(i=>i.pilar))],'Todos os pilares'); fill(fSel,[...new Set(IDEIAS.map(i=>i.formato))],'Todos os formatos'); $('#iData').value=iso(new Date()); }
+  const q=$('#iBusca').value.toLowerCase(), p=pSel.value, f=fSel.value;
+  const list=IDEIAS.filter(i=>(!p||i.pilar===p)&&(!f||i.formato===f)&&(!q||[i.ideia,i.como,i.orig,i.pilar].join(' ').toLowerCase().includes(q)));
+  $('#ideiasGrid').innerHTML=list.map((i,k)=>`<div class="card idea"><span class="p">${esc(i.pilar)}</span><h4>${esc(i.ideia)}</h4><div class="how">${esc(i.como)}</div><div class="meta"><span class="tag">${esc(i.formato)}</span><span class="tag">${esc(i.dia)}</span><span class="tag">${esc(i.freq)}</span></div><div class="orig">Origem: ${esc(i.orig)}</div><div><button class="btn primary sm" data-use="${IDEIAS.indexOf(i)}">Usar esta ideia</button></div></div>`).join('')||'<span class="muted">Nenhuma ideia neste filtro.</span>';
+  $('#ideiasGrid').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{ const i=IDEIAS[+b.dataset.use]; const fmt=S.listas.formatos.includes(i.formato)?i.formato:S.listas.formatos[0]; const pil=S.listas.pilares.includes(i.pilar)?i.pilar:S.listas.pilares[0];
+    openModal(null,$('#iData').value||iso(new Date())); $('#pTitulo').value=i.ideia; $('#pRoteiro').value=i.como; $('#pFormato').value=fmt; $('#pPilar').value=pil; });
+  $('#tblSemana').innerHTML='<tr><th>Dia</th><th>O que publicar</th><th>Formato</th></tr>'+SEMANA_PADRAO.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+}
+
+/* ---------- cronograma ---------- */
+(function(){ const ms=$('#mesSel'); MESES.forEach((m,i)=>ms.add(new Option(m,i))); ms.onchange=()=>{curM=+ms.value;renderCronograma();};
+  $('#prevM').onclick=()=>{ if(curM>0){curM--;renderCronograma();} }; $('#nextM').onclick=()=>{ if(curM<11){curM++;renderCronograma();} };
+  $('#hoje').onclick=()=>{ const n=new Date(); if(n.getFullYear()!==ANO){ ANO=n.getFullYear(); $('#anoSel').value=ANO; seedDatas(ANO); save(); } curM=n.getMonth(); renderCronograma(); };
+  $('#viewMode').onchange=renderCronograma; $('#gerarMes').onclick=gerarMes; $('#novoPost').onclick=()=>openModal(null,iso(new Date(ANO,curM,1)));
+  ['#fPilar','#fFormato','#fStatus','#fBusca','#fAno'].forEach(s=>$(s).addEventListener('input',renderList));
+})();
+function renderCronograma(){
+  $('#mesSel').value=curM; $('#calTitle').textContent=`${MESES[curM]} ${ANO}`;
+  const mode=$('#viewMode').value; $('#calWrap').style.display=mode==='cal'?'':'none'; $('#listWrap').style.display=mode==='list'?'':'none'; $('#agWrap').style.display=mode==='agenda'?'':'none';
+  if(mode==='agenda'){ renderAgenda(); return; }
+  if(mode==='list'){ fill($('#fPilar'),S.listas.pilares,'Todos os pilares'); fill($('#fFormato'),S.listas.formatos,'Todos os formatos'); fill($('#fStatus'),S.listas.status,'Todos os status'); renderList(); return; }
+  const first=new Date(ANO,curM,1); const start=new Date(first); start.setDate(1-first.getDay());
+  const today=iso(new Date()); const posts=S.posts;
+  let h=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<42;i++){ const d=new Date(start); d.setDate(start.getDate()+i); const k=iso(d); const other=d.getMonth()!==curM; const wk=d.getDay()===0||d.getDay()===6;
+    const ps=posts.filter(p=>p.data===k).sort((a,b)=>(a.hora||'').localeCompare(b.hora||'')); const hol=datasOf(k);
+    h+=`<div class="day ${other?'other':''} ${wk?'wknd':''} ${k===today?'today':''}" data-d="${k}"><span class="n">${d.getDate()}</span><span class="add">＋</span>`
+      +hol.map(x=>`<div class="hol" title="${esc(x.tipo)} · relevância ${esc(x.relevancia)}">${esc(x.nome)}</div>`).join('')
+      +ps.map(p=>`<div class="chip ${p.status.replace(' ','_')}" data-id="${p.id}" title="${esc(p.formato)} · ${esc(p.pilar)} · ${esc(p.status)}">${esc(p.formato.split(' ')[0])}: ${esc(p.titulo||'(sem título)')}</div>`).join('')
+      +(ps.length?`<span class="cnt">${ps.length} post(s)</span>`:'')+`</div>`;
+    if(i>=34 && new Date(start.getTime()+ (i+1)*864e5).getMonth()!==curM && i%7===6) break;
+  }
+  const W=$('#calWrap'); W.innerHTML=`<div class="cal">${h}</div>`;
+  W.onclick=e=>{ const c=e.target.closest('.chip'); if(c){ openModal(c.dataset.id); return; } const d=e.target.closest('.day'); if(d) openModal(null,d.dataset.d); };
+}
+function renderList(){
+  const all=$('#fAno').checked; const pf=$('#fPilar').value, ff=$('#fFormato').value, sf=$('#fStatus').value, q=$('#fBusca').value.toLowerCase();
+  const mk=`${ANO}-${String(curM+1).padStart(2,'0')}`;
+  const list=postsAno().filter(p=>(all||p.data.startsWith(mk))&&(!pf||p.pilar===pf)&&(!ff||p.formato===ff)&&(!sf||p.status===sf)&&(!q||[p.titulo,p.copy,p.hashtags,p.obs].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.data.localeCompare(b.data)||(a.hora||'').localeCompare(b.hora||''));
+  let h='<tr><th>Data</th><th>Dia</th><th>Canal</th><th>Formato</th><th>Pilar</th><th>Tema</th><th>Resp.</th><th>Status</th><th class="right">Eng.</th><th class="right">Alcance</th><th class="right">Taxa</th></tr>';
+  list.forEach(p=>{ const d=parse(p.data); h+=`<tr data-id="${p.id}" style="cursor:pointer"><td>${br(p.data)}${p.hora?' '+esc(p.hora):''}</td><td>${DOW[d.getDay()]}</td><td>${esc(p.canal)}</td><td>${esc(p.formato)}</td><td>${esc(p.pilar)}</td><td><strong>${esc(p.titulo)}</strong>${datasOf(p.data).length?`<br><small class="muted">${esc(datasOf(p.data).map(x=>x.nome).join(' · '))}</small>`:''}</td><td>${esc(p.responsavel)}</td><td><span class="badge st-${p.status.replace(' ','_')}">${esc(p.status)}</span></td><td class="right">${num(eng(p))}</td><td class="right">${num(+p.alcance)}</td><td class="right">${pct(rate(p),1)}</td></tr>`; });
+  if(!list.length) h+='<tr><td colspan="11" class="muted center">Nenhum post neste filtro.</td></tr>';
+  const T=$('#tblPosts'); T.innerHTML=h; T.onclick=e=>{ const r=e.target.closest('tr[data-id]'); if(r) openModal(r.dataset.id); };
+}
+/* modal */
+let editing=null;
+function openModal(id,date){
+  editing=id?S.posts.find(p=>p.id===id):null; const p=editing||{data:date||iso(new Date()),canal:S.listas.canais[0],formato:'Reels',pilar:S.listas.pilares[0],objetivo:S.listas.objetivos[0],responsavel:S.listas.responsaveis[0],status:'Planejado'};
+  fill($('#pCanal'),S.listas.canais); fill($('#pFormato'),S.listas.formatos); fill($('#pPilar'),S.listas.pilares); fill($('#pObjetivo'),S.listas.objetivos); fill($('#pResp'),S.listas.responsaveis); fill($('#pStatus'),S.listas.status); fillModelo();
+  const m={pData:'data',pCanal:'canal',pFormato:'formato',pPilar:'pilar',pObjetivo:'objetivo',pResp:'responsavel',pStatus:'status',pHora:'hora',pTitulo:'titulo',pCopy:'copy',pHash:'hashtags',pLink:'link',pGancho:'gancho',pRoteiro:'roteiro',pCta:'cta',pDur:'duracao',pAudio:'audio',pGrav:'gravacao',pCurt:'curtidas',pCom:'comentarios',pComp:'compartilhamentos',pSalv:'salvamentos',pAlc:'alcance',pImp:'impressoes',pObs:'obs'};
+  Object.entries(m).forEach(([k,f])=>$('#'+k).value=p[f]??'');
+  const hol=datasOf(p.data); $('#mTitle').textContent=(editing?'Editar post':'Novo post')+(hol.length?' · '+hol.map(x=>x.nome).join(' · '):'');
+  $('#pDel').style.display=editing?'':'none'; $('#pDup').style.display=editing?'':'none';
+  $('#modal').classList.add('open'); $('#pTitulo').focus();
+  $('#pSave').onclick=()=>{ if(!$('#pData').value){ toast('Informe a data'); return; } const o=editing||{id:uid()}; Object.entries(m).forEach(([k,f])=>{ const v=$('#'+k).value; o[f]=['curtidas','comentarios','compartilhamentos','salvamentos','alcance','impressoes'].includes(f)?(v===''?'':+v):v; }); if(!editing) S.posts.push(o); save(); closeModal(); toast('Post salvo'); };
+  $('#pDel').onclick=async()=>{ if(await ask('Excluir este post?','Excluir')){ S.posts=S.posts.filter(x=>x.id!==editing.id); save(); closeModal(); } };
+  $('#pDup').onclick=()=>{ const c={...editing,id:uid(),status:'Planejado',link:'',curtidas:'',comentarios:'',compartilhamentos:'',salvamentos:'',alcance:'',impressoes:'',obs:''}; S.posts.push(c); save(); closeModal(); openModal(c.id); };
+  $('#pCancel').onclick=closeModal;
+  const atual=()=>{ const o={}; Object.entries(m).forEach(([k,f])=>o[f]=$('#'+k).value); return o; };
+  $('#pCopiar').onclick=()=>copiar(textoRoteiro(atual()));
+  $('#pZap').onclick=e=>{ e.currentTarget.href=linkZap(textoRoteiro(atual())); };
+  $('#pIA').onclick=iaRoteiro;
+}
+function closeModal(){ $('#modal').classList.remove('open'); editing=null; renderAll(); }
+$('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#kmod').classList.contains('open')) vFechar(); else closeModal(); } });
+
+/* ---------- rotina ---------- */
+$('#prevW').onclick=()=>{ curWeekStart.setDate(curWeekStart.getDate()-7); renderRotina(); };
+$('#nextW').onclick=()=>{ curWeekStart.setDate(curWeekStart.getDate()+7); renderRotina(); };
+$('#wkHoje').onclick=()=>{ curWeekStart=mondayOf(new Date()); renderRotina(); };
+function renderRotina(){
+  const k=weekKey(curWeekStart); const end=new Date(curWeekStart); end.setDate(end.getDate()+6);
+  S.rotina[k]=S.rotina[k]||{etapas:Array(8).fill(false),obs:''}; const R=S.rotina[k];
+  $('#wkTitle').textContent=`Semana ${weekNum(curWeekStart)} · ${br(iso(curWeekStart))} a ${br(iso(end))}`;
+  const ps=S.posts.filter(p=>p.data>=iso(curWeekStart)&&p.data<=iso(end)&&p.status!=='Cancelado').sort((a,b)=>a.data.localeCompare(b.data));
+  const pub=ps.filter(p=>p.status==='Publicado').length; const done=R.etapas.filter(Boolean).length;
+  $('#wkStats').innerHTML=`<span class="pill">${done}/8 etapas</span><span class="pill">${ps.length} planejados</span><span class="pill">${pub} publicados</span><span class="pill">${ps.length?pct(pub/ps.length):'—'} execução</span>`;
+  $('#wkChecks').innerHTML=ETAPAS.map((e,i)=>`<label class="check ${R.etapas[i]?'done':''}"><input type="checkbox" data-i="${i}" ${R.etapas[i]?'checked':''}> ${i+1}. ${e}</label>`).join('');
+  $('#wkChecks').querySelectorAll('input').forEach(c=>c.onchange=()=>{ R.etapas[+c.dataset.i]=c.checked; save(); renderRotina(); });
+  const o=$('#wkObs'); o.value=R.obs; o.oninput=()=>{ R.obs=o.value; save(); };
+  $('#wkPosts').innerHTML=ps.length?ps.map(p=>`<div class="chip ${p.status.replace(' ','_')}" data-id="${p.id}" style="white-space:normal;cursor:pointer;margin-bottom:4px">${br(p.data).slice(0,5)} ${DOW[parse(p.data).getDay()]} · ${esc(p.formato)} · ${esc(p.titulo)} <span class="badge st-${p.status.replace(' ','_')}">${esc(p.status)}</span></div>`).join(''):'<span class="muted">Nenhum post planejado nesta semana.</span>';
+  $('#wkPosts').onclick=e=>{ const c=e.target.closest('[data-id]'); if(c) openModal(c.dataset.id); };
+  // tabela anual
+  let h='<tr><th>Sem.</th><th>Período</th>'+ETAPAS.map((e,i)=>`<th title="${esc(e)}">${i+1}</th>`).join('')+'<th>Etapas</th><th>Plan.</th><th>Publ.</th><th>Exec.</th></tr>';
+  let m=mondayOf(new Date(ANO,0,1)); const todayK=weekKey(new Date());
+  for(let w=1;w<=53;w++){ const e=new Date(m); e.setDate(e.getDate()+6); if(m.getFullYear()>ANO) break; const kk=iso(m); const r=S.rotina[kk]||{etapas:[]}; const pp=S.posts.filter(p=>p.data>=kk&&p.data<=iso(e)&&p.status!=='Cancelado'); const pu=pp.filter(p=>p.status==='Publicado').length; const dn=r.etapas.filter(Boolean).length;
+    h+=`<tr data-w="${kk}" style="cursor:pointer;${kk===todayK?'background:var(--gold-soft)':''}"><td>${w}</td><td>${br(kk).slice(0,5)}–${br(iso(e)).slice(0,5)}</td>${ETAPAS.map((x,i)=>`<td class="center">${r.etapas[i]?'✔':''}</td>`).join('')}<td class="center">${dn}/8</td><td class="center">${pp.length}</td><td class="center">${pu}</td><td class="center">${pp.length?pct(pu/pp.length):'—'}</td></tr>`;
+    m.setDate(m.getDate()+7); }
+  const T=$('#tblSemanas'); T.innerHTML=h; T.onclick=e=>{ const r=e.target.closest('tr[data-w]'); if(r){ curWeekStart=parse(r.dataset.w); renderRotina(); window.scrollTo({top:0,behavior:'smooth'}); } };
+}
+
+/* ---------- dashboard ---------- */
+(function(){ const s=$('#dashPer'); MESES.forEach((m,i)=>s.add(new Option(m,i))); s.onchange=renderDash; $('#dashCanal').onchange=renderDash; })();
+function bars(el,rows,fmt,cls){ const mx=Math.max(...rows.map(r=>r.v),0)||1; el.innerHTML=rows.map(r=>`<div class="bar"><span title="${esc(r.k)}">${esc(r.k)}</span><div class="t"><div class="f ${cls||''}" style="width:${(r.v/mx*100).toFixed(1)}%"></div></div><span class="right">${fmt(r.v,r)}</span></div>`).join('')||'<span class="muted">Sem dados.</span>'; }
+function renderDash(){
+  fill($('#dashCanal'),S.listas.canais,'Todos os canais');
+  const per=$('#dashPer').value, canal=$('#dashCanal').value;
+  let base=postsAno().filter(p=>!canal||p.canal===canal); if(per!=='ano') base=base.filter(p=>+p.data.slice(5,7)-1===+per);
+  const posts=ativos(base); const pub=posts.filter(p=>p.status==='Publicado'); const P=plan();
+  const E=pub.reduce((a,p)=>a+eng(p),0), A=pub.reduce((a,p)=>a+(+p.alcance||0),0), I=pub.reduce((a,p)=>a+(+p.impressoes||0),0);
+  const withA=pub.filter(p=>p.alcance>0); const avgRate=withA.length?withA.reduce((a,p)=>a+rate(p),0)/withA.length:null;
+  const metaAno=Object.values(P.metas).reduce((a,v)=>a+v*52,0); const metaPer=per==='ano'?metaAno:metaAno/12;
+  $('#kpis').innerHTML=[
+    ['Posts planejados',posts.length,per==='ano'?`meta ${Math.round(metaPer)}`:`meta mensal ${metaPer.toFixed(1)}`],
+    ['Publicados',pub.length,`${posts.filter(p=>p.status==='Em produção').length} em produção`],
+    ['% execução',posts.length?pct(pub.length/posts.length):'—','publicados ÷ planejados'],
+    ['Engajamento',num(E),`${num(pub.reduce((a,p)=>a+(+p.curtidas||0),0))} curtidas · ${num(pub.reduce((a,p)=>a+(+p.compartilhamentos||0),0))} compart.`],
+    ['Alcance',num(A),`${num(I)} impressões`],
+    ['Taxa média de eng.',pct(avgRate,2),'média por post (eng ÷ alcance)'],
+    ['Eng. médio / post',pub.length?(E/pub.length).toFixed(0):'—',''],
+    ['Salvamentos',num(pub.reduce((a,p)=>a+(+p.salvamentos||0),0)),`${num(pub.reduce((a,p)=>a+(+p.comentarios||0),0))} comentários`]
+  ].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+  // meses
+  const yearPosts=ativos(postsAno().filter(p=>!canal||p.canal===canal));
+  const mp=MESES.map((m,i)=>yearPosts.filter(p=>+p.data.slice(5,7)-1===i)), mx=Math.max(...mp.map(a=>a.length),1);
+  $('#chMes').innerHTML=mp.map((a,i)=>{ const pu=a.filter(p=>p.status==='Publicado').length; return `<div class="col" title="${MESES[i]}: ${a.length} planejados, ${pu} publicados"><div class="stack"><div class="p" style="height:${a.length/mx*100}%"></div><div class="q" style="height:${pu/mx*100}%"></div></div><span class="lab">${MESES[i].slice(0,3)}</span></div>`; }).join('');
+  const me=mp.map(a=>a.reduce((s,p)=>s+eng(p),0)), mxe=Math.max(...me,1);
+  $('#chEngMes').innerHTML=me.map((v,i)=>`<div class="col" title="${MESES[i]}: ${num(v)}"><div class="stack"><div class="q" style="height:${v/mxe*100}%;background:#04817b"></div></div><span class="lab">${MESES[i].slice(0,3)}</span></div>`).join('');
+  const byK=(key,list)=>list.map(k=>{ const ps=pub.filter(p=>p[key]===k); const e=ps.reduce((a,p)=>a+eng(p),0); const al=ps.reduce((a,p)=>a+(+p.alcance||0),0); return {k,n:ps.length,v:e,avg:ps.length?e/ps.length:0,rate:al?e/al:null}; });
+  bars($('#chPilar'),byK('pilar',S.listas.pilares).filter(r=>r.n).sort((a,b)=>b.v-a.v),(v,r)=>`${num(v)} · ${r.n}p`);
+  bars($('#chFormato'),byK('formato',S.listas.formatos).filter(r=>r.n).sort((a,b)=>b.avg-a.avg).map(r=>({...r,v:r.avg})),(v,r)=>`${v.toFixed(0)}/post · ${pct(r.rate,1)}`,'b');
+  const dow=DOWL.map((d,i)=>{ const ps=pub.filter(p=>parse(p.data).getDay()===i&&p.alcance>0); return {k:d,n:ps.length,v:ps.length?ps.reduce((a,p)=>a+rate(p),0)/ps.length:0}; });
+  bars($('#chDow'),dow,(v,r)=>r.n?`${pct(v,1)} · ${r.n}p`:'—','g');
+  bars($('#chStatus'),S.listas.status.map(s=>({k:s,v:base.filter(p=>p.status===s).length})),v=>v);
+  const fator=per==='ano'?52:52/12;
+  bars($('#chMeta'),S.listas.pilares.map(p=>{ const meta=(P.metas[p]||0)*fator; const n=pub.filter(x=>x.pilar===p).length; return {k:p,v:meta?Math.min(n/meta,1.5):0,n,meta}; }).filter(r=>r.meta>0).sort((a,b)=>b.v-a.v),(v,r)=>`${r.n}/${r.meta.toFixed(0)} (${pct(v)})`,'g');
+  const top=[...pub].sort((a,b)=>eng(b)-eng(a)).slice(0,10);
+  let h='<tr><th>#</th><th>Data</th><th>Tema</th><th>Pilar</th><th>Formato</th><th class="right">Curt.</th><th class="right">Com.</th><th class="right">Comp.</th><th class="right">Salv.</th><th class="right">Eng.</th><th class="right">Alcance</th><th class="right">Taxa</th></tr>';
+  top.forEach((p,i)=>h+=`<tr data-id="${p.id}" style="cursor:pointer"><td>${i+1}</td><td>${br(p.data)}</td><td>${esc(p.titulo)}</td><td>${esc(p.pilar)}</td><td>${esc(p.formato)}</td><td class="right">${num(+p.curtidas)}</td><td class="right">${num(+p.comentarios)}</td><td class="right">${num(+p.compartilhamentos)}</td><td class="right">${num(+p.salvamentos)}</td><td class="right"><strong>${num(eng(p))}</strong></td><td class="right">${num(+p.alcance)}</td><td class="right">${pct(rate(p),1)}</td></tr>`);
+  if(!top.length) h+='<tr><td colspan="12" class="muted center">Nenhum post publicado com métricas no período.</td></tr>';
+  const T=$('#tblTop'); T.innerHTML=h; T.onclick=e=>{ const r=e.target.closest('tr[data-id]'); if(r) openModal(r.dataset.id); };
+}
+
+/* ---------- análise crítica ---------- */
+(function(){ const s=$('#anMes'); MESES.forEach((m,i)=>s.add(new Option(m,i))); s.value=curM; s.onchange=renderAnalise; })();
+function insights(posts,pub,allPub){
+  const out=[]; const add=(c,t)=>out.push(`<div class="insight ${c}">${t}</div>`);
+  if(!posts.length){ add('info','Nenhum post cadastrado no mês. Comece pelo Cronograma.'); return out.join(''); }
+  const ex=pub.length/posts.length; add(ex>=0.8?'ok':ex>=0.5?'':'bad',`<strong>Execução:</strong> ${pub.length} de ${posts.length} posts publicados (${pct(ex)}). ${ex<0.8?'Revise a rotina semanal: etapas 3–5 (briefing, produção, aprovação) costumam ser o gargalo.':'Ritmo de execução saudável.'}`);
+  const withM=pub.filter(p=>eng(p)>0); if(!withM.length){ add('info','Nenhum post publicado tem métricas registradas. Preencha curtidas, comentários, compartilhamentos, salvamentos e alcance para liberar a análise.'); return out.join(''); }
+  const grp=(key)=>{ const m={}; withM.forEach(p=>{ (m[p[key]]=m[p[key]]||[]).push(p); }); return Object.entries(m).map(([k,ps])=>({k,n:ps.length,avg:ps.reduce((a,p)=>a+eng(p),0)/ps.length,rate:(()=>{const a=ps.filter(p=>p.alcance>0);return a.length?a.reduce((s,p)=>s+rate(p),0)/a.length:null})()})).sort((a,b)=>b.avg-a.avg); };
+  const gp=grp('pilar'), gf=grp('formato'), gd=grp('data');
+  if(gp.length) add('ok',`<strong>Pilar que mais engajou:</strong> ${esc(gp[0].k)} (média ${gp[0].avg.toFixed(0)} por post${gp[0].rate!=null?`, taxa ${pct(gp[0].rate,1)}`:''}). ${gp.length>1?`Menor desempenho: ${esc(gp[gp.length-1].k)} (média ${gp[gp.length-1].avg.toFixed(0)}).`:''}`);
+  if(gf.length>1) add('',`<strong>Formato:</strong> ${esc(gf[0].k)} rende em média ${gf[0].avg.toFixed(0)} de engajamento por post, contra ${gf[gf.length-1].avg.toFixed(0)} de ${esc(gf[gf.length-1].k)}. Considere mover parte do mix para o formato de melhor retorno.`);
+  const dows={}; withM.forEach(p=>{ const d=parse(p.data).getDay(); (dows[d]=dows[d]||[]).push(p); }); const bd=Object.entries(dows).map(([d,ps])=>({d:+d,avg:ps.reduce((a,p)=>a+eng(p),0)/ps.length,n:ps.length})).sort((a,b)=>b.avg-a.avg);
+  if(bd.length>1) add('',`<strong>Dia da semana:</strong> ${DOWL[bd[0].d]} teve a melhor média (${bd[0].avg.toFixed(0)} em ${bd[0].n} post(s)); ${DOWL[bd[bd.length-1].d]} a menor (${bd[bd.length-1].avg.toFixed(0)}).`);
+  const avgAll=allPub.length?allPub.reduce((a,p)=>a+eng(p),0)/allPub.length:0; const avgM=withM.reduce((a,p)=>a+eng(p),0)/withM.length;
+  if(allPub.length>withM.length) add(avgM>=avgAll?'ok':'bad',`<strong>Comparado ao ano:</strong> média do mês ${avgM.toFixed(0)} × média anual ${avgAll.toFixed(0)} (${avgM>=avgAll?'acima':'abaixo'}).`);
+  const low=withM.filter(p=>p.alcance>0&&rate(p)<(avgAll?0.5*avgAll/Math.max(1,allPub.reduce((a,p)=>a+(+p.alcance||0),0)/allPub.length):0));
+  const saves=withM.reduce((a,p)=>a+(+p.salvamentos||0),0), shares=withM.reduce((a,p)=>a+(+p.compartilhamentos||0),0), likes=withM.reduce((a,p)=>a+(+p.curtidas||0),0);
+  if(likes) add('info',`<strong>Qualidade do engajamento:</strong> para cada 100 curtidas houve ${(shares/likes*100).toFixed(1)} compartilhamentos e ${(saves/likes*100).toFixed(1)} salvamentos. Compartilhamentos e salvamentos pesam mais no alcance orgânico — conteúdos de Dicas e Curiosidade costumam puxar esses dois.`);
+  const semMet=pub.filter(p=>eng(p)===0).length; if(semMet) add('bad',`${semMet} post(s) publicado(s) sem métricas. Registre para não perder a memória do mês.`);
+  return out.join('');
+}
+function renderAnalise(){
+  const m=+$('#anMes').value; const key=`${ANO}-${String(m+1).padStart(2,'0')}`;
+  S.analises[key]=S.analises[key]||{funcionou:'',naoFuncionou:'',acoes:'',responsavel:'',prazo:''}; const A=S.analises[key];
+  const posts=ativos(postsAno().filter(p=>p.data.startsWith(key))); const pub=posts.filter(p=>p.status==='Publicado'); const allPub=ativos(postsAno()).filter(p=>p.status==='Publicado'&&eng(p)>0);
+  const E=pub.reduce((a,p)=>a+eng(p),0), Al=pub.reduce((a,p)=>a+(+p.alcance||0),0);
+  $('#anKpis').innerHTML=`<span class="pill">${posts.length} planejados</span><span class="pill">${pub.length} publicados</span><span class="pill">${num(E)} engajamento</span><span class="pill">${num(Al)} alcance</span><span class="pill">taxa ${Al?pct(E/Al,2):'—'}</span>`;
+  $('#anInsights').innerHTML=insights(posts,pub,allPub);
+  $$('[data-an]').forEach(el=>{ el.value=A[el.dataset.an]||''; el.oninput=()=>{ A[el.dataset.an]=el.value; save(); renderAnTable(); }; });
+  renderAnTable();
+}
+function renderAnTable(){
+  let h='<tr><th>Mês</th><th>Publ.</th><th>Eng.</th><th>Alcance</th><th>Taxa</th><th>Melhor pilar</th><th>Funcionou</th><th>Não funcionou</th><th>Ações</th><th>Resp. / prazo</th></tr>';
+  MESES.forEach((mn,i)=>{ const key=`${ANO}-${String(i+1).padStart(2,'0')}`; const A=S.analises[key]||{}; const pub=ativos(postsAno().filter(p=>p.data.startsWith(key)&&p.status==='Publicado')); const E=pub.reduce((a,p)=>a+eng(p),0), Al=pub.reduce((a,p)=>a+(+p.alcance||0),0);
+    const by={}; pub.forEach(p=>by[p.pilar]=(by[p.pilar]||0)+eng(p)); const best=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+    h+=`<tr><td><strong>${mn}</strong></td><td>${pub.length}</td><td>${num(E)}</td><td>${num(Al)}</td><td>${Al?pct(E/Al,1):'—'}</td><td>${best&&best[1]?esc(best[0]):'—'}</td><td>${esc(A.funcionou||'')}</td><td>${esc(A.naoFuncionou||'')}</td><td>${esc(A.acoes||'')}</td><td>${esc(A.responsavel||'')}${A.prazo?'<br><small>'+br(A.prazo)+'</small>':''}</td></tr>`; });
+  $('#tblAn').innerHTML=h;
+}
+
+/* ---------- config ---------- */
+function renderConfig(){
+  const names={pilares:'Pilares de conteúdo',formatos:'Formatos',status:'Status',canais:'Canais',responsaveis:'Responsáveis',objetivos:'Objetivos'};
+  $('#listas').innerHTML=Object.keys(names).map(k=>`<div class="card"><h3 style="margin-top:0">${names[k]}</h3><textarea data-lista="${k}" style="min-height:${k==='pilares'?300:140}px">${esc(S.listas[k].join('\n'))}</textarea></div>`).join('');
+  $$('[data-lista]').forEach(t=>t.onchange=()=>{ const arr=t.value.split('\n').map(s=>s.trim()).filter(Boolean); if(arr.length){ S.listas[t.dataset.lista]=arr; save(); toast('Lista atualizada'); } });
+  $('#cfgAno').textContent=ANO;
+  const ds=S.datas.filter(d=>d.data.startsWith(ANO+'-')).sort((a,b)=>a.data.localeCompare(b.data));
+  let h='<tr><th>Data</th><th>Dia</th><th>Nome</th><th>Tipo</th><th>Relevância</th><th></th></tr>';
+  ds.forEach(d=>h+=`<tr><td>${br(d.data)}</td><td>${DOW[parse(d.data).getDay()]}</td><td>${esc(d.nome)}</td><td>${esc(d.tipo)}</td><td><span class="badge ${d.relevancia==='Alta'?'st-Aprovado':''}">${esc(d.relevancia)}</span></td><td><button class="btn sm danger" data-rm="${d.data}|${esc(d.nome)}">×</button></td></tr>`);
+  if(!ds.length) h+=`<tr><td colspan="6" class="muted center">Nenhuma data para ${ANO}. Use "Recarregar datas do ano": as datas móveis (Carnaval, Páscoa, Corpus Christi, Dia das Mães e dos Pais, Black Friday) são calculadas para cada ano.</td></tr>`;
+  const T=$('#tblDatas'); T.innerHTML=h; T.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ const [dd,nn]=b.dataset.rm.split('|'); S.datas=S.datas.filter(x=>!(x.data===dd&&x.nome===nn)); save(); renderConfig(); });
+  $('#dcData').value=`${ANO}-01-01`;
+  $('#dcAdd').onclick=()=>{ const d=$('#dcData').value, n=$('#dcNome').value.trim(); if(!d||!n){ toast('Informe data e nome'); return; } S.datas.push({data:d,nome:n,tipo:$('#dcTipo').value,relevancia:$('#dcRel').value}); $('#dcNome').value=''; save(); renderConfig(); };
+  $('#dcSeed').onclick=()=>{ seedDatas(ANO,true); save(); renderConfig(); toast('Datas carregadas'); };
+}
+
+/* =====================================================================
+   NOVO — roteiros, agenda, gerar mês, datas por ano, nuvem e IA
+   ===================================================================== */
+var SYNC={db:null,last:new Map(),metaLast:'',timer:null,busy:false,loaded:false};
+const CAP={};
+const HASH_PADRAO='#inovabarbearia #barbearia #barbeiro #barba #degrade';
+const ROTEIROS=[
+{t:"Transformação em 15 segundos",pilar:"Cortes de Cabelo",formato:"Reels",dur:"15–20 s",obj:"Alcance",gancho:"Ele chegou assim… olha como saiu.",cenas:["Cliente sentado, cabelo do jeito que chegou (2 s, câmera de frente). Texto na tela: ANTES","Close da máquina entrando no degradê","Corte acelerado (time-lapse de 4x)","Acabamento com navalha no contorno, bem de perto","Gira a cadeira e revela o resultado; cliente olha no espelho e sorri. Texto: DEPOIS"],cta:"Quer sair assim? Agende pelo link da bio.",grav:"Celular no tripé na altura do rosto, luz de frente. Pedir autorização do cliente antes.",audio:"Áudio em alta com virada na hora da revelação",legenda:"Do jeito que chegou ao jeito que saiu. ✂️\n\nCada corte aqui começa com uma conversa: formato do rosto, rotina e estilo.\n\nAgende o seu pelo link da bio."},
+{t:"Low, mid ou high fade: qual é o seu?",pilar:"Cortes de Cabelo",formato:"Reels",dur:"25–30 s",obj:"Engajamento",gancho:"Você sabe a diferença entre low, mid e high fade?",cenas:["Barbeiro aponta a lateral da cabeça de um cliente e faz a pergunta","LOW FADE: mostra um cliente com o degradê baixo e explica: começa perto da orelha, mais discreto","MID FADE: segundo cliente; degradê na altura da têmpora, o mais pedido","HIGH FADE: terceiro cliente; degradê alto, visual mais marcante","Barbeiro: qual é o seu? Comenta aí"],cta:"Comenta LOW, MID ou HIGH.",grav:"3 clientes (ou fotos autorizadas de cortes da casa). Gravar de lado, mesma luz.",legenda:"Low, mid ou high? 🤔\n\nO degradê muda tudo no visual. Na dúvida, o barbeiro avalia seu formato de rosto e indica o melhor.\n\nComenta qual é o seu!"},
+{t:"O corte mais pedido do mês",pilar:"Cortes de Cabelo",formato:"Feed (Carrossel)",dur:"5 telas",obj:"Engajamento",gancho:"Esse foi o corte que mais saiu da Inova este mês.",cenas:["Tela 1: foto do corte + título O CORTE DO MÊS","Tela 2: nome do corte e para quem combina","Tela 3: foto de lado e de costas","Tela 4: quanto tempo dura e quando voltar","Tela 5: CTA para agendar"],cta:"Salva para mostrar ao seu barbeiro.",grav:"Fotos com fundo limpo, luz de frente, 3 ângulos.",legenda:"O queridinho do mês na Inova. 💈\n\nSalva para mostrar ao seu barbeiro e agenda pelo link da bio."},
+{t:"Barba alinhada em 3 passos",pilar:"Corte de Barba",formato:"Reels",dur:"20–30 s",obj:"Alcance",gancho:"O segredo de uma barba alinhada está nesses 3 passos.",cenas:["Close da barba antes, sem contorno","Passo 1: penteia e define a linha da bochecha","Passo 2: contorno do pescoço, dois dedos acima do pomo de Adão","Passo 3: toalha quente, navalha e acabamento","Resultado de frente e de lado"],cta:"Marca aquele amigo que precisa ver isso.",grav:"Câmera bem perto, mão firme. Gravar cada passo em um take.",legenda:"Barba bem feita é detalhe. 🧔\n\n1. Definir a linha da bochecha\n2. Contorno do pescoço no ponto certo\n3. Toalha quente e navalha\n\nMarca quem precisa ver isso."},
+{t:"Barba falhada tem jeito?",pilar:"Corte de Barba",formato:"Reels",dur:"30 s",obj:"Autoridade",gancho:"Sua barba é falhada? Assiste até o fim.",cenas:["Barbeiro olhando para a câmera, pergunta do gancho","Explica: o desenho certo disfarça as falhas","Mostra o antes de um cliente com falha","Mostra o desenho feito para valorizar as áreas cheias","Dica de cuidado em casa: hidratar e pentear todo dia"],cta:"Manda no direct: BARBA, que a gente avalia a sua.",grav:"Barbeiro fala direto para a câmera, fundo da barbearia.",legenda:"Barba falhada não é sentença. 💪\n\nCom o desenho certo, a barba ganha volume visual e fica alinhada.\n\nManda BARBA no direct que a gente avalia a sua."},
+{t:"Barboterapia: o ritual completo",pilar:"Tratamentos",formato:"Reels",dur:"20–30 s",obj:"Conversão (venda)",gancho:"Isso aqui não é só fazer a barba.",cenas:["Cliente reclinado, luz baixa","Toalha quente no rosto (close no vapor)","Espuma, navalha, movimentos lentos","Toalha fria e óleo de barba","Cliente abre os olhos relaxado: isso é barboterapia"],cta:"Agende sua barboterapia pelo link da bio.",grav:"Luz mais quente, câmera lenta nas partes do vapor e da navalha.",audio:"Instrumental calmo",legenda:"Barboterapia é pausa no meio da semana. 🧖‍♂️\n\nToalha quente, navalha, toalha fria e óleo. Você sai outra pessoa.\n\nAgende pelo link da bio."},
+{t:"Hidratação capilar masculina: por que fazer",pilar:"Tratamentos",formato:"Feed (Carrossel)",dur:"5 telas",obj:"Autoridade",gancho:"Seu cabelo está ressecado e você nem percebe.",cenas:["Tela 1: título com o gancho","Tela 2: 3 sinais de cabelo ressecado (sem brilho, arrepiado, pontas ásperas)","Tela 3: o que a hidratação faz","Tela 4: de quanto em quanto tempo fazer","Tela 5: CTA para agendar junto com o corte"],cta:"Peça a hidratação junto com seu próximo corte.",grav:"Fotos do processo de lavagem e do resultado com brilho.",legenda:"Cabelo masculino também precisa de cuidado. 💧\n\nVeja os sinais e peça a hidratação junto com seu próximo corte."},
+{t:"3 erros que estragam seu corte em casa",pilar:"Dicas",formato:"Reels",dur:"30 s",obj:"Alcance",gancho:"Você está estragando seu corte e não sabe.",cenas:["Barbeiro aponta para a câmera: 3 erros","Erro 1: lavar com água muito quente (mostra chuveiro)","Erro 2: usar pomada demais (mostra o excesso na mão)","Erro 3: esperar mais de 30 dias para voltar","Barbeiro: qual desses você comete? Comenta"],cta:"Comenta qual erro você comete.",grav:"Barbeiro falando para a câmera, cortes rápidos entre os erros.",legenda:"3 erros que acabam com o corte:\n\n❌ Água muito quente\n❌ Pomada demais\n❌ Passar do tempo de voltar\n\nQual é o seu? Comenta."},
+{t:"Pomada, cera ou gel: qual usar?",pilar:"Dicas",formato:"Reels",dur:"30 s",obj:"Engajamento",gancho:"Pomada, cera ou gel? Cada um serve pra uma coisa.",cenas:["Os 3 produtos na bancada","Pomada: efeito natural, brilho médio; mostra aplicando","Cera: fixação forte e efeito seco; mostra o penteado","Gel: brilho e fixação molhada; mostra o resultado","Barbeiro: na dúvida, pergunta pra gente qual combina com seu cabelo"],cta:"Salva pra não esquecer.",grav:"Bancada organizada com os produtos vendidos na casa.",legenda:"Pomada, cera ou gel? 🤔\n\nCada produto tem um efeito. Salva o vídeo e, na dúvida, pergunte ao seu barbeiro."},
+{t:"Quanto tempo dura um degradê?",pilar:"Dicas",formato:"Reels",dur:"15–20 s",obj:"Relacionamento",gancho:"Quanto tempo dura um degradê de verdade?",cenas:["Texto na tela com a pergunta","Mostra o degradê no dia do corte","Mostra como fica depois de 2 semanas","Barbeiro explica o tempo ideal para voltar","Mostra a agenda: reserve seu retorno"],cta:"Já deixa seu retorno agendado.",grav:"Pode usar fotos de um cliente fiel em datas diferentes (com autorização).",legenda:"O degradê fica perfeito por pouco tempo. ⏳\n\nPara manter o visual, o ideal é voltar a cada 15 a 20 dias. Já deixa seu retorno agendado."},
+{t:"Como pedir o corte certo ao barbeiro",pilar:"Dicas",formato:"Feed (Carrossel)",dur:"6 telas",obj:"Relacionamento",gancho:"Nunca mais saia da cadeira arrependido.",cenas:["Tela 1: gancho","Tela 2: leve uma foto de referência","Tela 3: diga a altura da máquina ou o tamanho que quer manter","Tela 4: conte sua rotina (trabalho, academia, quanto tempo arruma o cabelo)","Tela 5: pergunte o que combina com seu rosto","Tela 6: CTA"],cta:"Manda para aquele amigo que sempre sai arrependido.",grav:"Arte com fotos da casa.",legenda:"Como pedir o corte certo, sem erro. ✂️\n\nManda para o amigo que sempre sai arrependido."},
+{t:"Você sabia? O barbeiro já foi cirurgião",pilar:"Curiosidade",formato:"Reels",dur:"20–30 s",obj:"Alcance",gancho:"Você sabia que o poste de barbeiro tem a ver com sangue?",cenas:["Close do poste de barbeiro girando (ou da logo)","Narração: na Idade Média, barbeiros também faziam pequenas cirurgias e sangrias","O vermelho e o branco lembram o sangue e as faixas","Hoje a barbearia é cuidado, estilo e biossegurança","Mostra a cadeira da Inova"],cta:"Segue pra mais curiosidades do mundo da barba.",grav:"Narração em off sobre imagens da barbearia.",legenda:"O poste de barbeiro tem história. 💈\n\nNa Idade Média, os barbeiros também faziam pequenas cirurgias. Hoje é estilo, cuidado e biossegurança.\n\nSegue pra mais curiosidades."},
+{t:"Visagismo: o rosto escolhe o corte",pilar:"Curiosidade",formato:"Feed (Carrossel)",dur:"6 telas",obj:"Autoridade",gancho:"O formato do seu rosto decide o corte que fica bom.",cenas:["Tela 1: gancho","Tela 2: rosto redondo e o que alonga","Tela 3: rosto quadrado e o que suaviza","Tela 4: rosto oval e por que quase tudo combina","Tela 5: rosto triangular e o que equilibra","Tela 6: peça uma avaliação de visagismo"],cta:"Peça a avaliação de visagismo no seu próximo corte.",grav:"Ilustrações simples ou fotos de clientes com cada formato.",legenda:"Seu rosto escolhe o corte. 👀\n\nIsso se chama visagismo, e a gente usa em cada atendimento.\n\nSalva e descubra o seu."},
+{t:"O que só a Inova tem",pilar:"Diferencial",formato:"Reels",dur:"30 s",obj:"Conversão (venda)",gancho:"Por que tanta gente troca de barbearia e vem pra cá?",cenas:["Fachada ou entrada da barbearia","Atendimento: conversa antes do corte","Biossegurança: material esterilizado aberto na frente do cliente","Método e técnica: close de um acabamento","Equipe e ambiente: o clima da casa","Junior ou barbeiro fala: aqui é [diferencial principal]"],cta:"Vem conhecer: agende pelo link da bio.",grav:"Takes curtos de 2–3 s de cada parte. Preencher o diferencial principal.",legenda:"Corte bom tem em muito lugar. Experiência Inova, só aqui. 💈\n\nVem conhecer: link na bio."},
+{t:"Por que abrimos o material na sua frente",pilar:"Diferencial",formato:"Reels",dur:"20 s",obj:"Autoridade",gancho:"Você já reparou nisso quando senta na nossa cadeira?",cenas:["Close do kit lacrado","Barbeiro abre o material na frente do cliente","Mostra a lâmina nova sendo colocada na navalha","Barbeiro: sua saúde vem antes do corte","Cliente faz joinha"],cta:"Exija isso em qualquer barbearia.",grav:"Bem de perto, mãos limpas, material da casa.",legenda:"Biossegurança não é detalhe. 🧼\n\nMaterial esterilizado, lâmina nova e tudo aberto na sua frente.\n\nExija isso sempre."},
+{t:"A reação do cliente",pilar:"Prova Social",formato:"Reels",dur:"10–15 s",obj:"Engajamento",gancho:"Espera a reação dele no final…",cenas:["Cliente de costas para o espelho, ainda sem ver","Barbeiro termina o acabamento","Gira a cadeira","Reação espontânea do cliente","Aperto de mão / abraço"],cta:"Marca alguém que merece essa reação.",grav:"Deixar a câmera gravando o tempo todo. Pedir autorização depois de gravar.",legenda:"Essa reação paga o dia. 😄\n\nMarca alguém que merece sair assim."},
+{t:"Por que você volta na Inova?",pilar:"Depoimentos de Clientes",formato:"Reels",dur:"30 s",obj:"Conversão (venda)",gancho:"Perguntamos aos clientes por que eles voltam.",cenas:["Texto: perguntamos aos clientes…","Cliente 1 responde em uma frase","Cliente 2 responde","Cliente 3 responde","Fecha com a fachada e o logo"],cta:"Seja o próximo: agende pelo link da bio.",grav:"Pergunta rápida depois do corte, cliente olhando para o barbeiro, não para a câmera. Só usar respostas reais e com autorização.",legenda:"Quem conhece, volta. 💬\n\nObrigado a cada cliente que confia na gente.\n\nAgende pelo link da bio."},
+{t:"Cliente de longa data",pilar:"Prova Social",formato:"Feed (Carrossel)",dur:"4 telas",obj:"Relacionamento",gancho:"Ele corta com a gente há [X] anos.",cenas:["Tela 1: foto do cliente hoje + gancho","Tela 2: foto antiga (se tiver)","Tela 3: frase real dele sobre a Inova","Tela 4: agradecimento"],cta:"Obrigado pela confiança.",grav:"Pedir autorização e uma frase verdadeira do cliente. Preencher [X].",legenda:"Tem cliente que vira família. ❤️\n\nObrigado pela confiança de tantos anos."},
+{t:"#TBT: como a Inova começou",pilar:"Storytelling",formato:"Reels",dur:"30–45 s",obj:"Relacionamento",gancho:"Ninguém acreditava que isso ia dar certo.",cenas:["Foto antiga do início (primeira cadeira, primeiro espaço)","Junior conta em 1 frase como começou","Fotos da evolução ao longo dos anos","Imagem de hoje: equipe, espaço, alunos","Junior: e isso é só o começo"],cta:"Conta pra gente: desde quando você é cliente?",grav:"Junior falando para a câmera intercalado com fotos antigas.",legenda:"#TBT de onde tudo começou. 🙏\n\nCada cadeira, cada cliente e cada aluno fez parte dessa história.\n\nDesde quando você está com a gente?"},
+{t:"Um dia de barbeiro em 30 segundos",pilar:"Storytelling",formato:"Reels",dur:"30 s",obj:"Alcance",gancho:"Um dia na vida de um barbeiro da Inova.",cenas:["7h: abrindo a porta","Café e preparação das bancadas","Primeiro cliente do dia","Correria do meio do dia (time-lapse)","Último cliente e fechando a porta"],cta:"Você aguentaria? Comenta.",grav:"Um take de 2–3 s em cada momento do dia, com o horário escrito na tela.",legenda:"Um dia comum na Inova. ⏰\n\nDa abertura ao último cliente, é paixão do começo ao fim."},
+{t:"Abrindo a barbearia",pilar:"Dia a Dia da Empresa",formato:"Story",dur:"3 stories",obj:"Relacionamento",gancho:"Bom dia! Bora abrir a Inova?",cenas:["Story 1: porta abrindo + Bom dia","Story 2: bancadas sendo organizadas","Story 3: enquete Já agendou seu horário? SIM / VOU AGENDAR + link"],cta:"Adesivo de link para agendamento.",grav:"Vertical, sem produção, natural.",legenda:""},
+{t:"Tipos de cliente na cadeira",pilar:"Dia a Dia da Empresa",formato:"Reels",dur:"20–30 s",obj:"Alcance",gancho:"Tipos de cliente que todo barbeiro já atendeu.",cenas:["O que dorme na cadeira","O que fala sem parar","O que pede só um dedinho e quer raspar tudo","O que mostra a foto do jogador","Qual é você? (barbeiro rindo)"],cta:"Marca o amigo que é o terceiro.",grav:"Equipe encenando com humor; cada tipo em 4–5 s.",audio:"Áudio engraçado em alta",legenda:"Qual desses é você? 😂\n\nMarca o amigo que se encaixa."},
+{t:"Enquete da semana",pilar:"Dia a Dia da Empresa",formato:"Story",dur:"2 stories",obj:"Engajamento",gancho:"Barba ou cara limpa?",cenas:["Story 1: foto com barba x sem barba + enquete","Story 2: resultado no dia seguinte + convite para agendar"],cta:"Responda a enquete.",grav:"Fotos de clientes ou da equipe.",legenda:""},
+{t:"Conheça o barbeiro: 3 perguntas",pilar:"Colaboradores",formato:"Reels",dur:"30 s",obj:"Relacionamento",gancho:"Você já conhece quem cuida do seu visual?",cenas:["Barbeiro se apresenta: nome e há quanto tempo está na Inova","Pergunta 1: qual corte você mais gosta de fazer?","Pergunta 2: qual a dica que você sempre dá?","Pergunta 3: o que mais gosta na Inova?","Fecha com ele trabalhando"],cta:"Agende com ele pelo link da bio.",grav:"Fundo da barbearia, boa luz, microfone de lapela se tiver.",legenda:"Conheça quem faz a Inova acontecer. ✂️\n\nAgende com ele pelo link da bio."},
+{t:"Quem faz o melhor degradê?",pilar:"Colaboradores",formato:"Reels",dur:"20 s",obj:"Engajamento",gancho:"Desafio: quem faz o melhor degradê da equipe?",cenas:["Dois barbeiros lado a lado com dois clientes","Corte acelerado dos dois","Revelação lado a lado","Texto: vote nos comentários, 1 ou 2"],cta:"Vota nos comentários: 1 ou 2.",grav:"Dois celulares ou um take de cada lado.",legenda:"Desafio na Inova! 🔥\n\nQual ficou melhor? Vota: 1 ou 2."},
+{t:"Recado de segunda",pilar:"Motivação",formato:"Reels",dur:"15–20 s",obj:"Relacionamento",gancho:"Se você está começando a semana desanimado, escuta isso.",cenas:["Junior olhando para a câmera, fala o gancho","Uma frase curta sobre disciplina ou cuidado consigo","Imagem da equipe começando o dia","Junior: boa semana, e cuida do visual que a autoestima agradece"],cta:"Manda pra alguém que precisa ouvir isso.",grav:"Um take só, luz da manhã.",legenda:"Segunda é dia de começar. 💪\n\nManda pra alguém que precisa ouvir isso hoje."},
+{t:"Horários livres hoje",pilar:"Divulgue-se",formato:"Story",dur:"2 stories",obj:"Conversão (venda)",gancho:"Ainda dá tempo: horários livres hoje!",cenas:["Story 1: lista dos horários livres sobre foto da cadeira","Story 2: adesivo de link para agendar + contagem regressiva"],cta:"Toque no link e garanta o seu.",grav:"Atualizar os horários no próprio dia.",legenda:""},
+{t:"Combo corte + barba: o que está incluso",pilar:"Divulgue-se",formato:"Reels",dur:"20–30 s",obj:"Conversão (venda)",gancho:"O combo que deixa você pronto pra qualquer ocasião.",cenas:["Cliente sentando","Corte (rápido)","Barba com toalha quente","Finalização com produto","Texto na tela: o que está incluso + [preço]"],cta:"Agende o combo pelo link da bio.",grav:"Preencher o preço real antes de postar.",legenda:"Corte + barba completo. 💈\n\nAgende pelo link da bio."},
+{t:"Quer ser barbeiro? O primeiro passo",pilar:"Educação / Cursos",formato:"Reels",dur:"30–40 s",obj:"Conversão (venda)",gancho:"Se você quer viver de barbearia, começa por aqui.",cenas:["Junior ou instrutor fala o gancho","Mostra uma aula prática com alunos","Instrutor: técnica se aprende com método e prática","Aluno fazendo um degradê","Instrutor: as vagas da próxima turma estão abertas"],cta:"Manda CURSO no direct para saber das turmas.",grav:"Gravar numa aula real, com autorização dos alunos.",legenda:"Barbearia é profissão. ✂️📚\n\nCom método e prática, você aprende do zero.\n\nManda CURSO no direct."},
+{t:"Aula por dentro",pilar:"Educação / Cursos",formato:"Reels",dur:"20–30 s",obj:"Autoridade",gancho:"Isso é o que acontece numa aula do Instituto Inova.",cenas:["Alunos chegando","Instrutor demonstrando a técnica","Alunos praticando","Correção individual do instrutor","Resultado do aluno + sorriso"],cta:"Quer estar aqui? Link na bio.",grav:"Takes curtos, mostrando a prática de verdade.",legenda:"Bastidores de uma aula no Instituto Inova. 📚\n\nQuer estar na próxima turma? Link na bio."},
+{t:"Tour de 20 segundos pela Inova",pilar:"Infraestrutura",formato:"Reels",dur:"20 s",obj:"Alcance",gancho:"Vem conhecer a Inova em 20 segundos.",cenas:["Entrada pela porta (câmera andando)","Recepção","Cadeiras e bancadas","Espaço de espera / bar","Sala de aula do Instituto","Equipe acenando"],cta:"Te esperamos: link na bio.",grav:"Um plano-sequência andando devagar, celular na horizontal da mão (estabilizado).",legenda:"Esse é o nosso espaço. 🏠\n\nTe esperamos!"},
+{t:"Dia do Barbeiro na Inova",quando:"Dia do Cabeleireiro e do Barbeiro",pilar:"Datas Comemorativas",formato:"Reels",dur:"30 s",obj:"Autoridade",gancho:"Hoje é o nosso dia.",cenas:["Cada barbeiro diz o próprio nome e há quanto tempo corta","Mãos trabalhando em close","Equipe reunida","Texto: obrigado a cada cliente que senta na nossa cadeira"],cta:"Deixa um parabéns para o seu barbeiro.",grav:"Gravar com a equipe toda antes de abrir.",legenda:"Feliz Dia do Barbeiro! 💈\n\nObrigado a cada cliente que confia na nossa cadeira."},
+{t:"Dia das Mães: presente que ela não espera",quando:"Dia das Mães",pilar:"Datas Comemorativas",formato:"Reels",dur:"20–30 s",obj:"Conversão (venda)",gancho:"Ela cuidou de você a vida toda. Que tal retribuir?",cenas:["Filho chegando com a mãe na barbearia (ou foto de família)","Sugestões: vale-presente, cuidado para ela no [serviço feminino, se houver]","Texto com a oferta da data","Abraço de mãe e filho"],cta:"Garanta o vale-presente pelo direct.",grav:"Ajustar a oferta real antes de postar.",legenda:"Para quem sempre cuidou de você. ❤️\n\nFale com a gente no direct."},
+{t:"Dia dos Namorados: chegue no estilo",quando:"Dia dos Namorados",pilar:"Datas Comemorativas",formato:"Reels",dur:"20 s",obj:"Conversão (venda)",gancho:"Vai sair com ela hoje desse jeito?",cenas:["Cara desarrumado se olhando no espelho","Corta para ele na cadeira","Resultado arrumado","Ele saindo para o encontro"],cta:"Últimos horários: link na bio.",grav:"Encenação simples com um cliente ou alguém da equipe.",legenda:"Encontro marcado? Visual em dia. 😉\n\nÚltimos horários no link da bio."},
+{t:"Dia dos Pais: corte de pai e filho",quando:"Dia dos Pais",pilar:"Datas Comemorativas",formato:"Reels",dur:"30 s",obj:"Conversão (venda)",gancho:"Tem tradição que passa de pai pra filho.",cenas:["Pai e filho chegando juntos","Os dois na cadeira lado a lado","Detalhes do corte dos dois","Os dois se olhando no espelho, iguais"],cta:"Traga seu pai: agende pelo link da bio.",grav:"Pai e filho clientes reais, com autorização.",legenda:"Pai e filho, mesma cadeira. 👨‍👦\n\nFeliz Dia dos Pais!"},
+{t:"Dia Mundial da Barba",quando:"Dia Mundial da Barba",pilar:"Datas Comemorativas",formato:"Reels",dur:"20–30 s",obj:"Engajamento",gancho:"Hoje é dia de quem tem barba (e de quem quer ter).",cenas:["Sequência rápida de barbas da casa","Barbeiro dá 1 dica de cuidado","Texto: qual é o seu estilo de barba?"],cta:"Comenta o seu estilo.",grav:"Fotos e vídeos curtos de barbas feitas na casa.",legenda:"Feliz Dia Mundial da Barba! 🧔\n\nQual é o seu estilo?"},
+{t:"Dia do Cliente: obrigado",quando:"Dia do Cliente",pilar:"Datas Comemorativas",formato:"Reels",dur:"20–30 s",obj:"Relacionamento",gancho:"Sem você, nada disso existiria.",cenas:["Equipe olhando para a câmera","Fotos de clientes (autorizadas)","Texto com o mimo do dia, se houver","Equipe: obrigado!"],cta:"Passa aqui hoje.",grav:"Definir o mimo do dia antes de postar.",legenda:"Hoje é o seu dia. 🙌\n\nObrigado por fazer parte da história da Inova."},
+{t:"Novembro Azul: se cuida, homem",quando:"Novembro Azul",pilar:"Datas Comemorativas",formato:"Reels",dur:"30 s",obj:"Relacionamento",gancho:"Você cuida da barba toda semana. E da saúde?",cenas:["Cliente na cadeira, barbeiro faz a pergunta","Texto: Novembro Azul é o mês da saúde do homem","Barbeiro: procure um médico e faça seus exames","Equipe com algo azul"],cta:"Manda pra um amigo que vive adiando o médico.",grav:"Sem dar orientação médica; só incentivar a procurar um médico.",legenda:"Novembro Azul. 💙\n\nCuidar do visual é ótimo. Cuidar da saúde é essencial. Procure um médico.\n\nManda pra um amigo."},
+{t:"Dia Internacional do Homem",quando:"Dia Internacional do Homem",pilar:"Datas Comemorativas",formato:"Feed (Carrossel)",dur:"4 telas",obj:"Relacionamento",gancho:"Ser homem também é se cuidar.",cenas:["Tela 1: gancho","Tela 2: autoestima é saúde","Tela 3: 3 cuidados simples (sono, pele, visual)","Tela 4: parabéns + CTA"],cta:"Marca um amigo.",grav:"Arte simples com fotos da casa.",legenda:"Feliz Dia Internacional do Homem. 💈\n\nSe cuidar também é força."},
+{t:"Black Friday na Inova",quando:"Black Friday",pilar:"Datas Comemorativas",formato:"Reels",dur:"15–20 s",obj:"Conversão (venda)",gancho:"Black Friday na barbearia? Sim, e só hoje.",cenas:["Texto grande: BLACK FRIDAY INOVA","Mostra os serviços em oferta","Texto: [oferta] só até [horário]","Agenda enchendo"],cta:"Garanta no link da bio antes que acabe.",grav:"Preencher oferta e horário reais.",legenda:"Black Friday Inova. 🖤\n\nOferta válida só hoje. Link na bio."},
+{t:"Natal: visual pra ceia",quando:"Natal",pilar:"Datas Comemorativas",formato:"Reels",dur:"20–30 s",obj:"Relacionamento",gancho:"Foto de família na ceia? Chega pronto.",cenas:["Equipe com gorro de Natal","Cortes rápidos de clientes da semana","Mensagem da equipe: feliz Natal","Horário de funcionamento de fim de ano na tela"],cta:"Confira os horários de fim de ano.",grav:"Gravar na semana do Natal.",legenda:"Feliz Natal da família Inova! 🎄\n\nObrigado por esse ano juntos."}
+];
+
+/* ---- datas comemorativas por ano (móveis calculadas) ---- */
+function pascoa(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }
+function nthDow(y,m,dow,n){ const d=new Date(y,m,1); return new Date(y,m,1+((dow-d.getDay()+7)%7)+7*(n-1)); }
+function addD(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function datasDoAno(y){
+  const P=pascoa(y);
+  const mov={'02-16':addD(P,-48),'02-17':addD(P,-47),'02-18':addD(P,-46),'04-03':addD(P,-2),'04-05':P,'06-04':addD(P,60),'05-10':nthDow(y,4,0,2),'08-09':nthDow(y,7,0,2),'09-05':nthDow(y,8,6,1),'11-27':addD(nthDow(y,10,4,4),1)};
+  return DATAS_2026.map(d=>({data:mov[d[0]]?iso(mov[d[0]]):`${y}-${d[0]}`,nome:d[1],tipo:d[2],relevancia:d[3]}));
+}
+function seedDatas(y,force){ if(!force&&S.datas.some(x=>x.data.startsWith(y+'-'))) return; datasDoAno(y).forEach(d=>{ if(!S.datas.some(x=>x.data===d.data&&x.nome===d.nome)) S.datas.push(d); }); }
+
+/* ---- roteiros ---- */
+function fillModelo(){ const s=$('#pModelo'); s.innerHTML='<option value="">— escolher um roteiro pronto —</option>'+ROTEIROS.map((r,i)=>`<option value="${i}">${esc(r.pilar)} · ${esc(r.t)}</option>`).join(''); s.onchange=()=>{ if(s.value!=='') aplicarRoteiro(ROTEIROS[+s.value]); }; }
+function aplicarRoteiro(r){ $('#pTitulo').value=r.t; $('#pGancho').value=r.gancho; $('#pRoteiro').value=r.cenas.join('\n'); $('#pCta').value=r.cta; $('#pDur').value=r.dur||''; $('#pAudio').value=r.audio||''; $('#pGrav').value=r.grav||''; $('#pCopy').value=r.legenda||''; $('#pHash').value=r.hash||HASH_PADRAO;
+  if(S.listas.formatos.includes(r.formato)) $('#pFormato').value=r.formato; if(S.listas.pilares.includes(r.pilar)) $('#pPilar').value=r.pilar; if(r.obj&&S.listas.objetivos.includes(r.obj)) $('#pObjetivo').value=r.obj; }
+function postDeRoteiro(r,data){ return {id:uid(),data,hora:'',canal:S.listas.canais[0],formato:S.listas.formatos.includes(r.formato)?r.formato:S.listas.formatos[0],pilar:S.listas.pilares.includes(r.pilar)?r.pilar:S.listas.pilares[0],objetivo:r.obj&&S.listas.objetivos.includes(r.obj)?r.obj:S.listas.objetivos[0],responsavel:S.listas.responsaveis[0],status:'Planejado',titulo:r.t,gancho:r.gancho,roteiro:r.cenas.join('\n'),cta:r.cta,duracao:r.dur||'',audio:r.audio||'',gravacao:r.grav||'',copy:r.legenda||'',hashtags:r.hash||HASH_PADRAO,link:'',curtidas:'',comentarios:'',compartilhamentos:'',salvamentos:'',alcance:'',impressoes:'',obs:''}; }
+function rotComoPost(r){ return {titulo:r.t,formato:r.formato,duracao:r.dur,gancho:r.gancho,roteiro:r.cenas.join('\n'),cta:r.cta,gravacao:r.grav,audio:r.audio,copy:r.legenda,hashtags:r.hash||HASH_PADRAO}; }
+function textoRoteiro(p){ const L=[`*${p.titulo||'Roteiro'}*`]; const meta=[p.formato,p.duracao,p.data?br(p.data):''].filter(Boolean).join(' · '); if(meta) L.push(meta);
+  if(p.gancho) L.push('','🎬 *GANCHO (0–3 s)*',p.gancho); if(p.roteiro) L.push('','📋 *CENAS E FALAS*',p.roteiro); if(p.cta) L.push('','👉 *CHAMADA FINAL*',p.cta);
+  if(p.gravacao) L.push('','📍 *GRAVAÇÃO*',p.gravacao); if(p.audio) L.push('🎵 Áudio: '+p.audio); if(p.copy) L.push('','✍️ *LEGENDA*',p.copy); if(p.hashtags) L.push('',p.hashtags); return L.join('\n'); }
+function copiar(t){ const ok=()=>toast('Roteiro copiado'); const alt=()=>{ const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); ok(); }catch(e){ toast('Não consegui copiar'); } a.remove(); };
+  try{ navigator.clipboard.writeText(t).then(ok,alt); }catch(e){ alt(); } }
+function linkZap(t){ return 'https://wa.me/?text='+encodeURIComponent(t); }
+document.addEventListener('input',e=>{ if(e.target.matches('#rPilar,#rFormato,#rBusca')) renderRoteiros(); });
+function renderRoteiros(){
+  const pSel=$('#rPilar'), fSel=$('#rFormato');
+  if(!pSel.options.length){ fill(pSel,[...new Set(ROTEIROS.map(r=>r.pilar))],'Todos os pilares'); fill(fSel,[...new Set(ROTEIROS.map(r=>r.formato))],'Todos os formatos'); $('#rData').value=iso(new Date()); }
+  const q=$('#rBusca').value.toLowerCase(), p=pSel.value, f=fSel.value;
+  const list=ROTEIROS.map((r,i)=>({r,i})).filter(({r})=>(!p||r.pilar===p)&&(!f||r.formato===f)&&(!q||[r.t,r.gancho,r.cenas.join(' '),r.legenda,r.pilar].join(' ').toLowerCase().includes(q)));
+  $('#roteirosGrid').innerHTML=list.map(({r,i})=>`<div class="card idea rot"><span class="p">${esc(r.pilar)}${r.quando?' · data comemorativa':''}</span><h4>${esc(r.t)}</h4><div class="g">“${esc(r.gancho)}”</div>
+    <div class="meta"><span class="tag">${esc(r.formato)}</span><span class="tag">${esc(r.dur||'')}</span><span class="tag">${esc(r.obj||'')}</span></div>
+    <details><summary>Ver roteiro completo</summary><div class="sec">Cenas e falas</div><ol class="cenas">${r.cenas.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><div class="sec">Chamada final</div><div>${esc(r.cta)}</div>${r.grav?`<div class="sec">Gravação</div><div>${esc(r.grav)}</div>`:''}${r.audio?`<div class="sec">Áudio</div><div>${esc(r.audio)}</div>`:''}${r.legenda?`<div class="sec">Legenda</div><div class="pre">${esc(r.legenda)}</div>`:''}</details>
+    <div class="row"><button class="btn primary sm" data-use="${i}">Usar no cronograma</button><button class="btn sm" data-cp="${i}">Copiar</button><a class="btn sm" data-zap="${i}" href="#" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join('')||'<span class="muted">Nenhum roteiro neste filtro.</span>';
+  const G=$('#roteirosGrid');
+  G.onclick=e=>{ const u=e.target.closest('[data-use]'), c=e.target.closest('[data-cp]'), z=e.target.closest('[data-zap]');
+    if(u){ openModal(null,$('#rData').value||iso(new Date())); aplicarRoteiro(ROTEIROS[+u.dataset.use]); }
+    if(c) copiar(textoRoteiro(rotComoPost(ROTEIROS[+c.dataset.cp])));
+    if(z) z.href=linkZap(textoRoteiro(rotComoPost(ROTEIROS[+z.dataset.zap]))); };
+  $('#rIA').onclick=()=>{ const t=$('#rTema').value.trim(); if(!t){ toast('Escreva o tema primeiro'); $('#rTema').focus(); return; } openModal(null,$('#rData').value||iso(new Date())); $('#pTitulo').value=t; iaRoteiro(); };
+}
+
+/* ---- agenda (visão de celular) ---- */
+function renderAgenda(){
+  const last=new Date(ANO,curM+1,0).getDate(), today=iso(new Date()); let h='';
+  for(let d=1;d<=last;d++){ const dt=new Date(ANO,curM,d), k=iso(dt), dw=dt.getDay(); const ps=S.posts.filter(p=>p.data===k).sort((a,b)=>(a.hora||'').localeCompare(b.hora||'')); const hol=datasOf(k);
+    h+=`<div class="ag-day ${dw===0||dw===6?'wknd':''} ${k===today?'today':''}" data-d="${k}"><div class="ag-d"><b>${d}</b><span>${DOW[dw]}</span></div><div>`
+      +hol.map(x=>`<span class="hol">${esc(x.nome)}</span>`).join('')
+      +ps.map(p=>`<div class="ag-post ${esc(p.status.replace(' ','_'))}" data-id="${esc(p.id)}"><div class="row" style="justify-content:space-between;gap:6px"><strong>${esc(p.titulo||'(sem título)')}</strong><span class="badge st-${esc(p.status.replace(' ','_'))}">${esc(p.status)}</span></div><div class="g">${esc(p.formato)}${p.hora?' · '+esc(p.hora):''} · ${esc(p.pilar)}</div>${p.gancho?`<div class="g">🎬 ${esc(p.gancho)}</div>`:''}</div>`).join('')
+      +(ps.length?'':'<div class="ag-empty">+ adicionar post</div>')+'</div></div>'; }
+  const W=$('#agWrap'); W.innerHTML=h;
+  W.onclick=e=>{ const c=e.target.closest('.ag-post'); if(c){ openModal(c.dataset.id); return; } const d=e.target.closest('.ag-day'); if(d) openModal(null,d.dataset.d); };
+  const t=W.querySelector('.ag-day.today'); if(t) setTimeout(()=>t.scrollIntoView({block:'center'}),50);
+}
+
+/* ---- gerar o mês ---- */
+async function gerarMes(){
+  const PLANO_DIA={1:['Motivação','Dicas'],2:['Curiosidade','Dicas','Corte de Barba'],3:['Dicas','Diferencial','Tratamentos'],4:['Storytelling','Educação / Cursos','Divulgue-se'],5:['Prova Social','Depoimentos de Clientes','Divulgue-se'],6:['Cortes de Cabelo','Corte de Barba','Infraestrutura'],0:['Colaboradores','Dia a Dia da Empresa']};
+  const dias={3:[2,4,6],5:[2,3,4,5,6],7:[0,1,2,3,4,5,6]}[+$('#gerFreq').value];
+  const mk=`${ANO}-${String(curM+1).padStart(2,'0')}`, last=new Date(ANO,curM+1,0).getDate();
+  const usados=new Set(S.posts.filter(p=>p.data.startsWith(mk)).map(p=>p.titulo)); const base=ROTEIROS.filter(r=>!r.quando); const novos=[]; let giro=curM*7;
+  for(let d=1;d<=last;d++){ const dt=new Date(ANO,curM,d), k=iso(dt), dw=dt.getDay(); if(S.posts.some(p=>p.data===k)) continue;
+    const alta=datasOf(k).filter(x=>x.relevancia==='Alta');
+    if(alta.length){ const r=ROTEIROS.find(r=>r.quando&&alta[0].nome.includes(r.quando))||{t:alta[0].nome,pilar:'Datas Comemorativas',formato:'Reels',dur:'20–30 s',obj:'Relacionamento',gancho:`Hoje é ${alta[0].nome}.`,cenas:['Abertura com o tema da data','Ligação da data com a barbearia ou o Instituto','Equipe ou cliente participando','Mensagem final da Inova'],cta:'Agende pelo link da bio.',grav:'Adaptar ao tema da data.',legenda:`${alta[0].nome} na Inova. 💈`}; novos.push(postDeRoteiro(r,k)); usados.add(r.t); continue; }
+    if(!dias.includes(dw)) continue;
+    let cand=base.filter(r=>PLANO_DIA[dw].includes(r.pilar)&&!usados.has(r.t)); if(!cand.length) cand=base.filter(r=>!usados.has(r.t)); if(!cand.length) continue;
+    const r=cand[(giro++)%cand.length]; usados.add(r.t); novos.push(postDeRoteiro(r,k)); }
+  if(!novos.length){ toast('Nada a gerar: os dias já têm posts'); return; }
+  if(!(await ask(`Criar ${novos.length} posts planejados em ${MESES[curM]} com roteiros prontos? Os dias que já têm post não são mexidos.`,'Criar posts'))) return;
+  S.posts.push(...novos); save(); renderCronograma(); toast(`${novos.length} posts criados`);
+}
+
+/* ---- confirmação dentro da página ---- */
+function ask(msg,ok){ return new Promise(res=>{ const d=$('#askBox'); $('#askMsg').textContent=msg; $('#askOk').textContent=ok||'Confirmar'; d.classList.add('open'); const done=v=>{ d.classList.remove('open'); res(v); }; $('#askOk').onclick=()=>done(true); $('#askNo').onclick=()=>done(false); }); }
+
+/* ---- downloads ---- */
+async function baixarBlob(nome,blob){
+  if(CAP.dl){ try{ await CAP.dl.save({filename:nome,data:blob}); toast('Arquivo salvo'); return; }catch(e){ if(e&&e.code==='declined'){ toast('Download cancelado'); return; } } }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); }
+
+/* ---- IA: escrever roteiro ---- */
+async function iaRoteiro(){
+  const ai=CAP.ai; if(!ai) return; const tema=$('#pTitulo').value.trim();
+  if(!tema){ toast('Escreva o tema no campo "Tema / título" primeiro'); $('#pTitulo').focus(); return; }
+  const btn=$('#pIA'); btn.disabled=true; btn.textContent='✨ Escrevendo o roteiro…'; const P=plan(); const hol=datasOf($('#pData').value).map(x=>x.nome).join(', ');
+  const prompt=['Você é roteirista de conteúdo de Instagram da Inova Barbearia (barbearia e escola de barbeiros, o Instituto Inova). Escreva UM roteiro em português do Brasil, linguagem simples e direta, para gravar no celular.',
+    'Tema: '+tema,'Formato: '+$('#pFormato').value,'Pilar: '+$('#pPilar').value,'Objetivo: '+$('#pObjetivo').value,hol?'Data comemorativa do dia: '+hol:'',P.tom?'Tom de voz: '+P.tom:'',P.posicionamento?'Posicionamento: '+P.posicionamento:'',P.persona1?'Público: '+P.persona1:'',
+    'Não invente preços, prêmios, números, nomes ou depoimentos: onde precisar, deixe um espaço entre colchetes, como [preço], para preencher.',
+    'Responda só com JSON, sem texto antes ou depois: {"gancho":"frase ou imagem dos 3 primeiros segundos","cenas":["4 a 7 passos, cada um dizendo o que aparece e o que se fala"],"cta":"chamada final","duracao":"ex.: 30 s","audio":"sugestão de áudio","gravacao":"onde gravar, quem aparece, o que separar","legenda":"legenda do post, 2 a 4 parágrafos curtos","hashtags":"5 a 8 hashtags"}'].filter(Boolean).join('\n');
+  try{ const r=await ai.json(prompt,{modelTier:'default'}); const s=v=>v==null?'':String(v);
+    $('#pGancho').value=s(r.gancho); $('#pRoteiro').value=Array.isArray(r.cenas)?r.cenas.map(s).join('\n'):s(r.cenas); $('#pCta').value=s(r.cta); $('#pDur').value=s(r.duracao); $('#pAudio').value=s(r.audio); $('#pGrav').value=s(r.gravacao); $('#pCopy').value=s(r.legenda); if(r.hashtags) $('#pHash').value=s(r.hashtags);
+    toast('Roteiro pronto: revise e salve'); }
+  catch(e){ if(e&&e.code==='not_granted'){ $$('.ia').forEach(b=>b.hidden=true); toast('IA não liberada nesta tela'); } else toast(e&&e.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em 1 minuto.':'Não consegui escrever agora. Tente de novo.'); }
+  finally{ btn.disabled=false; btn.textContent='✨ Escrever roteiro com IA'; }
+}
+
+/* ---- nuvem (salva e sincroniza entre celular e computador) ---- */
+function setNuvem(t){ const n=$('#nuvem'); if(n) n.textContent=t; }
+function metaOf(){ return {listas:S.listas,datas:S.datas,planos:S.planos,rotina:S.rotina,analises:S.analises,barbeiros:S.barbeiros}; }
+function editandoAgora(){ const a=document.activeElement; return $('#modal').classList.contains('open')||$('#kmod').classList.contains('open')||$('#askBox').classList.contains('open')||(a&&a.matches&&a.matches('main input,main textarea,main select')); }
+function aplicarRemoto(ps,ms){
+  if(SYNC.timer||SYNC.busy) return;
+  if(ps){ S.posts=ps.docs.map(d=>({...JSON.parse(JSON.stringify(d.data())),id:d.id})); SYNC.last=new Map(S.posts.map(p=>[p.id,JSON.stringify(p)])); }
+  if(ms&&ms.exists){ const c=JSON.parse(JSON.stringify(ms.data())); ['listas','datas','planos','rotina','analises','barbeiros'].forEach(k=>{ if(c[k]) S[k]=c[k]; }); seedDatas(ANO); SYNC.metaLast=JSON.stringify(metaOf()); }
+  Store.save(S); setNuvem('☁ salvo na nuvem'); if(!editandoAgora()) renderAll();
+}
+function agendarSync(ms){ clearTimeout(SYNC.timer); SYNC.timer=setTimeout(flushSync,ms==null?900:ms); setNuvem('salvando…'); }
+async function flushSync(){
+  SYNC.timer=null; if(!SYNC.db||!SYNC.loaded) return; if(SYNC.busy){ agendarSync(); return; } SYNC.busy=true;
+  try{ const cur=new Map(S.posts.map(p=>[p.id,JSON.stringify(p)]));
+    for(const [id,j] of cur){ if(SYNC.last.get(id)!==j){ await SYNC.db.collection('posts').doc(id).set(JSON.parse(j)); SYNC.last.set(id,j); } }
+    for(const id of [...SYNC.last.keys()]){ if(!cur.has(id)){ await SYNC.db.collection('posts').doc(id).delete(); SYNC.last.delete(id); } }
+    const mj=JSON.stringify(metaOf()); if(mj!==SYNC.metaLast){ await SYNC.db.doc('estado/meta').set(JSON.parse(mj)); SYNC.metaLast=mj; }
+    setNuvem('☁ salvo na nuvem'); }
+  catch(e){ const c=e&&e.code; if(c==='quota_exceeded') setNuvem('nuvem cheia: faça backup'); else if(c==='invalid_argument'||c==='revoked'||c==='not_granted'){ setNuvem('salvo só neste aparelho'); SYNC.db=null; } else { setNuvem('sem conexão: tentando de novo'); SYNC.busy=false; agendarSync(5000); return; } }
+  SYNC.busy=false;
+}
+function iniciarSync(db){
+  SYNC.db=db; setNuvem('conectando à nuvem…'); let gp=null, gm=null;
+  const tm=setTimeout(()=>{ if(!SYNC.loaded) setNuvem('nuvem fora do ar: salvo neste aparelho'); },10000);
+  const pronto=()=>{ if(!gp||!gm||SYNC.loaded) return; SYNC.loaded=true; clearTimeout(tm);
+    if(gp.empty&&!gm.exists){ SYNC.last=new Map(); SYNC.metaLast=''; if(TEVE_LOCAL) agendarSync(0); else setNuvem('☁ nuvem pronta'); }
+    else aplicarRemoto(gp,gm); };
+  db.collection('posts').onSnapshot(s=>{ if(!SYNC.loaded){ if(s.metadata.fromCache) return; gp=s; pronto(); } else aplicarRemoto(s,null); },()=>{ clearTimeout(tm); setNuvem('salvo só neste aparelho'); });
+  db.doc('estado/meta').onSnapshot(s=>{ if(!SYNC.loaded){ if(s.metadata.fromCache) return; gm=s; pronto(); } else aplicarRemoto(null,s); },()=>{ clearTimeout(tm); setNuvem('salvo só neste aparelho'); });
+}
+if(window.claude&&typeof claude.use==='function'){
+  claude.use('downloads').then(d=>{ CAP.dl=d; },()=>{});
+  claude.use('sample').then(a=>{ CAP.ai=a; if(a) $$('.ia').forEach(b=>b.hidden=false); },()=>{});
+  claude.use('db').then(db=>{ if(db) iniciarSync(db); },()=>{});
+}
+if(matchMedia('(max-width:720px)').matches) $('#viewMode').value='agenda';
+/* =====================================================================
+   VÍDEOS — quadro simples: barbeiro, gravar, editar, postar
+   ===================================================================== */
+const VTIPOS={corte:'Corte',fala:'Barbeiro falando',festival:'Festival de prêmios',natal:'Natal e Ano Novo',humor:'Engraçado'};
+const VPILAR={corte:'Cortes de Cabelo',fala:'Tratamentos',festival:'Divulgue-se',natal:'Datas Comemorativas',humor:'Dia a Dia da Empresa'};
+const VETAPAS=[['ideia','💡 Ideia','Planejado'],['gravar','🎥 Gravar','Planejado'],['editar','✂️ Editar','Em produção'],['pronto','📅 Pronto p/ postar','Aprovado'],['postado','✅ Postado','Publicado']];
+const VIDEO_IDEIAS=[
+['corte','Transformação em 15 segundos','Ele chegou assim… olha como saiu.','Mostra o cliente como chegou (2 s)\nClose da máquina no degradê\nCorte acelerado\nGira a cadeira e revela o resultado','Quer sair assim? Agenda no link da bio.'],
+['festival','Vem aí o Festival de Prêmios','Tem prêmio chegando na Inova!','Barbeiro fala animado: vai ter Festival de Prêmios\nMostra os prêmios (ou caixa fechada de suspense)\nFala a data: [data do festival]','Fica ligado e ativa o sininho.'],
+['fala','Barboterapia: por que fazer','Isso aqui não é só fazer a barba.','Barbeiro explica em 1 frase o que é\nToalha quente no rosto do cliente (vapor)\nNavalha devagar\nCliente relaxado no final','Agenda sua barboterapia pelo link da bio.'],
+['humor','Tipos de cliente na cadeira','Todo barbeiro já atendeu esses…','O que dorme na cadeira\nO que fala sem parar\nO que pede só aparar e quer raspar tudo\nBarbeiro olha pra câmera: qual é você?','Marca o amigo que é assim.'],
+['corte','Corte pra confraternização','Festa de fim de ano chegando e o cabelo assim?','Cliente com cabelo grande\nCorte rápido\nResultado pronto pra festa','Últimos horários de dezembro no link da bio.'],
+['festival','Como participar do Festival de Prêmios','Quer ganhar? Presta atenção.','Barbeiro explica as regras em 3 passos: [regra 1], [regra 2], [regra 3]\nMostra os prêmios de novo','Corre que ainda dá tempo.'],
+['natal','Equipe de gorro de Natal','Quem é o Papai Noel da Inova?','Cada barbeiro aparece de gorro, 2 s cada\nTodos juntos no final\nTexto: votem nos comentários','Comenta quem é o Papai Noel.'],
+['fala','Corte pra ceia: quando marcar','Vai cortar pro Natal? Escuta isso.','Barbeiro: não deixa pra última hora\nO ideal é cortar 2 ou 3 dias antes\nMostra a agenda enchendo','Garanta seu horário no link da bio.'],
+['natal','Mensagem de Natal da equipe','Feliz Natal da família Inova!','Equipe reunida de gorro\nCada um fala uma palavra: paz, saúde, família…\nTodos: feliz Natal!','Obrigado por esse ano com a gente.'],
+['natal','Natal: bastidores da semana','A semana mais corrida do ano em 15 segundos.','Agenda lotada\nCortes acelerados de vários clientes\nEquipe cansada e feliz no fim do dia','Feliz Natal!'],
+['humor','O cliente depois da ceia','Cliente chegando na barbearia dia 26…','Cliente entra devagar, com a mão na barriga\nSenta e cochila na cadeira\nBarbeiro olha pra câmera','Marca quem comeu demais.'],
+['festival','Contagem regressiva do Festival','Faltam poucos dias pro Festival de Prêmios!','Mostra um prêmio de cada vez\nTexto: faltam [X] dias\nBarbeiro: você está participando?','Não fica de fora.'],
+['corte','Degradê de perto','Assiste até o fim com som.','Close do pente e da máquina (som real, sem música)\nTransição do degradê bem de perto\nResultado em câmera lenta','Salva pra mostrar pro seu barbeiro.'],
+['fala','Visual pra virada: 3 opções','Qual desses você vai usar na virada?','Barbeiro mostra 3 cortes (fotos ou clientes)\nFala em 1 frase pra quem cada um combina\nPergunta qual é o seu','Comenta 1, 2 ou 3.'],
+['humor','Quando o cliente diz "só aparar"','"Só dá uma aparadinha…"','Cliente fala: só aparar\nBarbeiro pega a máquina sem pente\nCliente faz cara de susto\nRevelação: ficou ótimo','Marca o amigo do só aparar.'],
+['natal','Retrospectiva 2026','2026 passou assim na Inova…','Fotos e vídeos curtos do ano em sequência rápida\nEquipe junta no final\nTexto: obrigado, 2026','Feliz ano novo!'],
+['natal','Feliz 2027','Feliz 2027 da família Inova!','Equipe faz contagem 3, 2, 1\nTodos gritam feliz ano novo','Que 2027 seja de muito estilo.'],
+['corte','Primeiro corte do ano','O primeiro corte de 2027 na Inova.','Cliente sentando\nCorte rápido\nResultado e aperto de mão','Comece o ano no estilo: link na bio.'],
+['festival','Ganhadores do Festival de Prêmios','Chegou a hora: quem ganhou?','Barbeiro com os nomes na mão\nAnuncia cada ganhador\nReação de quem ganhou (se der pra gravar)','Parabéns! Vem mais por aí.'],
+['fala','Cabelo depois da piscina e do sol','Seu cabelo está assim depois do verão?','Barbeiro explica o que o sol e o cloro fazem\nMostra a hidratação sendo feita\nResultado com brilho','Peça a hidratação junto com o corte.'],
+['humor','Barbeiro na segunda de manhã','POV: segunda-feira, 8 da manhã.','Barbeiro chega se arrastando\nToma café\nPrimeiro cliente entra e ele vira outra pessoa','Marca quem é assim na segunda.'],
+['corte','Barba alinhada em 3 passos','O segredo da barba alinhada.','Linha da bochecha\nContorno do pescoço\nToalha quente e navalha\nResultado de frente e de lado','Marca quem precisa ver isso.'],
+['fala','Pomada, cera ou gel?','Cada um serve pra uma coisa.','Mostra os 3 na bancada\nPomada: natural\nCera: fixação forte\nGel: brilho','Na dúvida, pergunta pro seu barbeiro.'],
+['corte','Antes e depois do cliente fiel','Ele corta com a gente há [X] anos.','Foto antiga do cliente (se tiver)\nCorte de hoje\nCliente fala 1 frase sobre a Inova','Obrigado pela confiança.'],
+['humor','Cliente que não larga o celular','Quando o cliente não para de mexer a cabeça…','Cliente no celular mexendo a cabeça\nBarbeiro segura a cabeça dele\nCliente guarda o celular envergonhado','Marca esse cliente.'],
+['fala','Conheça o barbeiro','Você conhece quem cuida do seu visual?','Barbeiro fala o nome e há quanto tempo está na Inova\nQual corte mais gosta de fazer\nUma dica que sempre dá','Agenda com ele pelo link da bio.'],
+['corte','Low, mid ou high fade?','Você sabe a diferença?','3 clientes de lado, um de cada fade\nBarbeiro fala 1 frase de cada\nPergunta: qual é o seu?','Comenta LOW, MID ou HIGH.'],
+['fala','Quanto tempo dura um degradê?','Quanto tempo dura um degradê de verdade?','Degradê no dia do corte\nComo fica depois de 2 semanas\nBarbeiro: volta a cada 15 a 20 dias','Já deixa o retorno agendado.'],
+['humor','Desafio: quem faz o melhor degradê?','Desafio entre os barbeiros da Inova!','Dois barbeiros cortando lado a lado\nCorte acelerado\nRevelação lado a lado','Vota nos comentários: 1 ou 2.'],
+['fala','Barba falhada tem jeito?','Sua barba é falhada? Assiste até o fim.','Barbeiro explica que o desenho certo disfarça\nMostra o antes e o depois\nDica: hidratar e pentear todo dia','Manda BARBA no direct.'],
+['corte','A reação do cliente','Espera a reação dele no final…','Cliente de costas pro espelho\nBarbeiro termina\nGira a cadeira\nReação espontânea','Marca quem merece essa reação.']
+];
+const VIDEO_FALAS=[
+"(Sem fala, só música.) Texto na tela no começo: \"Chegou assim…\" e no final: \"…e saiu assim\".",
+"\"Atenção, clientes Inova! Tá chegando o nosso Festival de Prêmios. Vai ter [prêmio 1], [prêmio 2] e muito mais. Dia [data]. Fica ligado aqui que eu vou explicar como participar!\"",
+"\"Sabe aquela semana pesada? A barboterapia é a pausa que você precisa. Toalha quente, navalha, toalha fria e óleo. Você entra cansado e sai outra pessoa. Já fez? Agenda a sua.\"",
+"(Encenação, cada um com uma frase.) \"O que dorme…\" / \"O que conta a vida inteira…\" / \"O que pede só pra aparar…\" No final o barbeiro pergunta: \"E você, qual é?\"",
+"\"Confraternização da firma chegando e o cabelo desse jeito? Senta aqui que em 30 minutos você tá pronto pra festa.\"",
+"\"Pra participar do Festival de Prêmios é fácil: [regra 1], [regra 2] e [regra 3]. Quanto mais você [ação], mais chance tem. Bora?\"",
+"\"Quem você acha que é o Papai Noel da Inova? Comenta aí!\" (cada barbeiro aparece de gorro fazendo uma pose)",
+"\"Vai cortar pro Natal? Não deixa pra última hora, porque a agenda lota. O ideal é cortar dois ou três dias antes, que o corte assenta e fica natural na foto da ceia.\"",
+"\"Aqui é a equipe Inova e a gente quer te desejar…\" (cada um uma palavra) \"…paz… saúde… família… e muito estilo! Feliz Natal!\"",
+"(Sem fala.) Texto na tela: \"A semana mais corrida do ano\" e no final \"Feliz Natal de toda a equipe Inova\".",
+"(Encenação, sem fala ou com uma frase.) Cliente: \"Faz devagar hoje que eu tô cheio da ceia…\"",
+"\"Faltam só [X] dias pro nosso Festival de Prêmios! Olha esse prêmio aqui… Você já tá participando? Corre!\"",
+"(Sem fala, som real da máquina.) Texto na tela: \"Assiste com som 🔊\".",
+"\"Pra virada eu indico três: o degradê clássico, que combina com todo mundo; o social, mais alinhado; e o [corte], pra quem quer ousar. Qual é o seu? Comenta 1, 2 ou 3.\"",
+"Cliente: \"Só dá uma aparadinha.\" Barbeiro olha pra câmera com a máquina na mão. Texto no final: \"Confia no barbeiro\".",
+"\"2026 foi um ano incrível aqui na Inova. Obrigado a cada cliente e a cada aluno que esteve com a gente. Que venha 2027!\"",
+"\"Três, dois, um… Feliz 2027!\" (equipe toda junta)",
+"\"Primeiro corte do ano aqui na Inova! Começa o ano do jeito certo: com o visual em dia.\"",
+"\"Chegou a hora! Os ganhadores do Festival de Prêmios são… [nome 1], [nome 2], [nome 3]! Parabéns! Passa aqui pra retirar seu prêmio.\"",
+"\"Sol, piscina, mar… seu cabelo sente tudo isso. Fica ressecado e sem brilho. A hidratação devolve a vida do fio. Pede junto com o seu corte.\"",
+"(Encenação, sem fala.) Texto na tela: \"Barbeiro às 8h de segunda\" e depois \"Barbeiro quando o primeiro cliente entra\".",
+"\"O segredo da barba alinhada são três coisas: a linha da bochecha certa, o contorno do pescoço dois dedos acima do pomo de Adão, e toalha quente com navalha no final.\"",
+"\"Pomada deixa natural, com brilho médio. Cera segura mais e fica com efeito seco. Gel dá brilho e fixação forte. Na dúvida, pergunta pro seu barbeiro qual combina com você.\"",
+"\"Esse aqui corta com a gente há [X] anos.\" Cliente: \"[uma frase dele sobre a Inova]\".",
+"(Encenação, sem fala.) Texto na tela: \"Quando o cliente não larga o celular…\"",
+"\"Eu sou o [nome], tô na Inova há [X] anos. O corte que eu mais gosto de fazer é [corte]. E a dica que eu sempre dou é: [dica].\"",
+"\"Low fade começa baixinho, perto da orelha. Mid fade fica na altura da têmpora, é o mais pedido. High fade é alto, pra quem gosta de um visual marcante. Qual é o seu?\"",
+"\"Degradê fica perfeito por uns 15 dias. Depois disso já perde o desenho. Por isso o ideal é voltar a cada 15 ou 20 dias. Já deixa o retorno agendado!\"",
+"\"Desafio aceito! Eu e o [nome] vamos fazer o mesmo corte. Vocês votam nos comentários quem fez melhor: 1 ou 2!\"",
+"\"Sua barba é falhada? Calma, tem jeito. Com o desenho certo, a gente valoriza onde ela é cheia e disfarça as falhas. Em casa, hidrata e penteia todo dia.\"",
+"(Sem fala.) Deixa a reação do cliente falar por si. Texto na tela: \"Espera a reação…\"."
+];
+let vSub='quadro', vFB='', vFT='', vDia=null, vEdit=null;
+const vHoje=()=>iso(new Date());
+const vAdd=(s,n)=>{ const d=parse(s); d.setDate(d.getDate()+n); return iso(d); };
+const vbr=s=>s?`${DOW[parse(s).getDay()].toLowerCase()} ${s.slice(8)}/${s.slice(5,7)}`:'—';
+const vVideos=()=>S.posts.filter(p=>p.video);
+const vBarb=id=>(S.barbeiros.find(b=>b.id===id)||{}).nome||'Sem barbeiro';
+function vEtapa(p){ if(p.status==='Cancelado') return null; if(p.status==='Planejado') return p.etapa==='ideia'?'ideia':'gravar'; return {'Em produção':'editar','Aprovado':'pronto','Publicado':'postado'}[p.status]||'gravar'; }
+function vSetEtapa(p,k){ p.etapa=k; p.status=VETAPAS.find(x=>x[0]===k)[2]; }
+function vZapNum(z){ let d=String(z||'').replace(/\D/g,''); if(d.length===10||d.length===11) d='55'+d; return d; }
+function vTexto(v){ const L=[`*${v.titulo}*`,`🎥 Gravar: ${vbr(v.grava)} · 📅 Postar: ${vbr(v.data)}`,'']; if(v.gancho) L.push(`🎬 *Começo:* ${v.gancho}`); if(v.fala) L.push(`💬 *Exemplo do que falar:*\n${v.fala}`); if(v.roteiro) L.push(`📋 *Roteiro:*\n${v.roteiro.split('\n').filter(Boolean).map(l=>'• '+l).join('\n')}`); if(v.cta) L.push(`👉 *Final:* ${v.cta}`); if(v.obs) L.push(`📝 ${v.obs}`); return L.join('\n'); }
+function vZap(barbId,t){ const b=S.barbeiros.find(x=>x.id===barbId); const n=b?vZapNum(b.zap):''; return 'https://wa.me/'+n+'?text='+encodeURIComponent(t); }
+function vNovo(o){ return {id:uid(),video:true,data:o.posta||'',hora:'',canal:'Instagram',formato:'Reels',pilar:S.listas.pilares.includes(VPILAR[o.tipo])?VPILAR[o.tipo]:S.listas.pilares[0],objetivo:'Engajamento',responsavel:S.listas.responsaveis[0],status:'Planejado',etapa:o.etapa||'gravar',titulo:o.titulo,gancho:o.gancho||'',roteiro:o.roteiro||'',cta:o.cta||'',duracao:'15–30 s',audio:'',gravacao:'',copy:'',hashtags:HASH_PADRAO,link:'',curtidas:'',comentarios:'',compartilhamentos:'',salvamentos:'',alcance:'',impressoes:'',obs:o.obs||'',fala:o.fala||'',tipoVideo:o.tipo,barbeiro:o.barbeiro||'',grava:o.grava||''}; }
+
+function renderVideos(){
+  $$('#vSubs button').forEach(b=>b.classList.toggle('on',b.dataset.s===vSub));
+  $$('.vpane').forEach(p=>p.hidden=p.id!=='vp-'+vSub);
+  if(vSub==='quadro') vQuadro(); else if(vSub==='dia') vDiaRender(); else vBarbRender();
+}
+$('#vSubs').onclick=e=>{ const b=e.target.closest('button'); if(b){ vSub=b.dataset.s; renderVideos(); } };
+
+function vQuadro(){
+  const H=vHoje(), all=vVideos();
+  $('#vStart').innerHTML=all.length?'':`<div class="vstart"><h3>Comece aqui</h3><p class="muted">1) Cadastre os barbeiros (botão Barbeiros acima). 2) Aperte o botão e eu monto <strong>1 vídeo por dia</strong> de amanhã até 30 dias, já com barbeiro, dia de gravar e roteiro. Os vídeos também aparecem no calendário.</p><button class="btn primary" id="vMontar">⚡ Montar 1 vídeo por dia</button></div>`;
+  if(!all.length) $('#vMontar').onclick=vMontar;
+  const grava=all.filter(v=>v.grava===H&&vEtapa(v)==='gravar'), posta=all.filter(v=>v.data===H);
+  $('#vHoje').innerHTML=`<div><b>Gravar hoje</b>${grava.length?`${grava.length} vídeo(s) com ${esc([...new Set(grava.map(v=>vBarb(v.barbeiro)))].join(', '))} · <a href="#" id="vVerDia">ver o dia</a>`:'<span class="muted">nada marcado</span>'}</div><div><b>Postar hoje</b>${posta.length?posta.map(v=>esc(v.titulo)).join(' · '):'<span class="muted">nada marcado</span>'}</div>`;
+  const a=$('#vVerDia'); if(a) a.onclick=e=>{ e.preventDefault(); vDia=H; vSub='dia'; renderVideos(); };
+  $('#vFB').innerHTML='<option value="">Todos os barbeiros</option>'+S.barbeiros.map(b=>`<option value="${esc(b.id)}">${esc(b.nome||'(sem nome)')}</option>`).join(''); $('#vFB').value=vFB;
+  $('#vFT').innerHTML='<option value="">Todos os tipos</option>'+Object.entries(VTIPOS).map(([k,n])=>`<option value="${k}">${n}</option>`).join(''); $('#vFT').value=vFT;
+  const vs=all.filter(v=>(!vFB||v.barbeiro===vFB)&&(!vFT||v.tipoVideo===vFT));
+  $('#vBoard').innerHTML=VETAPAS.map(([k,n],i)=>{ const l=vs.filter(v=>vEtapa(v)===k).sort((a,b)=>(a.data||'9').localeCompare(b.data||'9'));
+    return `<div class="kcol"><h4>${n}<span>${l.length}</span></h4><div class="kcards">${l.map(v=>`<div class="kc kt-${esc(v.tipoVideo)}" data-id="${esc(v.id)}">${i<4?`<button class="btn sm knx" data-nx="${esc(v.id)}" title="Passar para ${VETAPAS[i+1][1]}" aria-label="Avançar etapa">→</button>`:''}<div class="ktp">${esc(VTIPOS[v.tipoVideo]||'')}</div><div class="kh">${esc(v.titulo)}</div><div class="km"><span>👤 ${esc(vBarb(v.barbeiro))}</span><span class="${k==='gravar'&&v.grava&&v.grava<H?'late':''}">🎥 ${vbr(v.grava)}</span><span class="${k!=='postado'&&v.data&&v.data<H?'late':''}">📅 ${vbr(v.data)}</span></div></div>`).join('')||'<div class="muted" style="padding:6px">vazio</div>'}</div></div>`; }).join('');
+  if(!vQuadro.rolou&&matchMedia('(max-width:900px)').matches){ const i=VETAPAS.findIndex(([k])=>vs.some(v=>vEtapa(v)===k)); if(i>0){ const c=$$('#vBoard .kcol')[i]; $('#vBoard').scrollLeft=c.offsetLeft-$('#vBoard').offsetLeft; vQuadro.rolou=true; } }
+}
+$('#vBoard').onclick=e=>{ const nx=e.target.closest('[data-nx]'); if(nx){ const v=S.posts.find(x=>x.id===nx.dataset.nx); const i=VETAPAS.findIndex(x=>x[0]===vEtapa(v)); vSetEtapa(v,VETAPAS[Math.min(i+1,4)][0]); save(); vQuadro(); toast('Foi para '+VETAPAS[Math.min(i+1,4)][1]); return; } const c=e.target.closest('.kc'); if(c) vAbrir(c.dataset.id); };
+$('#vFB').onchange=e=>{ vFB=e.target.value; vQuadro(); }; $('#vFT').onchange=e=>{ vFT=e.target.value; vQuadro(); };
+$('#vNovoBtn').onclick=()=>vAbrir(null);
+
+async function vMontar(){
+  const bs=S.barbeiros.filter(b=>b.nome); if(!bs.length){ toast('Cadastre pelo menos um barbeiro primeiro'); vSub='barb'; renderVideos(); return; }
+  if(!(await ask(`Criar ${VIDEO_IDEIAS.length} vídeos, 1 por dia a partir de amanhã, com barbeiro, dia de gravar e roteiro? Depois você ajusta o que quiser.`,'Criar vídeos'))) return;
+  const H=vHoje(), ini=vAdd(H,1);
+  const diaGrava=p=>{ for(let n=2;n<=6;n++){ const d=vAdd(p,-n); const w=parse(d).getDay(); if((w===2||w===5)&&d>=H) return d; } const d1=vAdd(p,-1); return d1>=H?d1:H; };
+  VIDEO_IDEIAS.forEach((x,i)=>{ const posta=vAdd(ini,i); S.posts.push(vNovo({tipo:x[0],titulo:x[1],gancho:x[2],roteiro:x[3],cta:x[4],fala:VIDEO_FALAS[i]||'',barbeiro:bs[i%bs.length].id,posta,grava:diaGrava(posta)})); });
+  save(); vQuadro(); toast(`${VIDEO_IDEIAS.length} vídeos criados`);
+}
+
+/* editar vídeo */
+function vAbrir(id){
+  vEdit=id; const v=id?S.posts.find(x=>x.id===id):{titulo:'',tipoVideo:'corte',barbeiro:(S.barbeiros[0]||{}).id||'',grava:'',data:'',status:'Planejado',etapa:'ideia',gancho:'',roteiro:'',cta:'',obs:''};
+  $('#kT').textContent=id?'Editar vídeo':'Novo vídeo';
+  $('#kTipo').innerHTML=Object.entries(VTIPOS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+  $('#kBarb').innerHTML='<option value="">Sem barbeiro</option>'+S.barbeiros.map(b=>`<option value="${esc(b.id)}">${esc(b.nome||'(sem nome)')}</option>`).join('');
+  $('#kSt').innerHTML=VETAPAS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+  $('#kTit').value=v.titulo||''; $('#kTipo').value=v.tipoVideo||'corte'; $('#kBarb').value=v.barbeiro||''; $('#kGrava').value=v.grava||''; $('#kPosta').value=v.data||''; $('#kSt').value=vEtapa(v)||'ideia'; $('#kGancho').value=v.gancho||''; $('#kRot').value=v.roteiro||''; $('#kCta').value=v.cta||''; $('#kObs').value=v.obs||''; $('#kFala').value=v.fala||''; vFillModelo();
+  $('#kDel').style.display=id?'':'none'; $('#kmod').classList.add('open');
+}
+const vLer=()=>({fala:$('#kFala').value,titulo:$('#kTit').value.trim()||'Vídeo sem título',tipo:$('#kTipo').value,barbeiro:$('#kBarb').value,grava:$('#kGrava').value,posta:$('#kPosta').value,etapa:$('#kSt').value,gancho:$('#kGancho').value,roteiro:$('#kRot').value,cta:$('#kCta').value,obs:$('#kObs').value});
+const vFechar=()=>{ $('#kmod').classList.remove('open'); vEdit=null; renderAll(); };
+$('#kCan').onclick=vFechar; $('#kmod').addEventListener('click',e=>{ if(e.target.id==='kmod') vFechar(); });
+$('#kSave').onclick=()=>{ const f=vLer(); let v=vEdit&&S.posts.find(x=>x.id===vEdit); if(!v){ v=vNovo(f); S.posts.push(v); }
+  Object.assign(v,{titulo:f.titulo,tipoVideo:f.tipo,pilar:S.listas.pilares.includes(VPILAR[f.tipo])?VPILAR[f.tipo]:v.pilar,barbeiro:f.barbeiro,grava:f.grava,data:f.posta,gancho:f.gancho,roteiro:f.roteiro,cta:f.cta,obs:f.obs,fala:f.fala}); vSetEtapa(v,f.etapa);
+  save(); vFechar(); toast('Salvo'); };
+$('#kDel').onclick=async()=>{ if(await ask('Excluir este vídeo?','Excluir')){ const id=vEdit; S.posts=S.posts.filter(x=>x.id!==id); save(); vFechar(); } };
+$('#kZap').onclick=e=>{ const f=vLer(); const nome=(S.barbeiros.find(b=>b.id===f.barbeiro)||{}).nome; e.currentTarget.href=vZap(f.barbeiro,(nome?`Fala, ${nome}! Roteiro do vídeo:\n\n`:'')+vTexto({...f,data:f.posta})); };
+$('#kCopy').onclick=()=>{ const f=vLer(); copiar(vTexto({...f,data:f.posta})); };
+
+
+function vModelos(){ const tipoDe=r=>/Corte/.test(r.pilar)?'corte':r.quando?'natal':/Dia a Dia|Colaboradores/.test(r.pilar)&&/humor|Tipos|Desafio|melhor/i.test(r.t+r.cenas.join(' '))?'humor':/Cortes|Barba/.test(r.pilar)?'corte':'fala';
+  return [...VIDEO_IDEIAS.map((x,i)=>({tipo:x[0],titulo:x[1],gancho:x[2],roteiro:x[3],cta:x[4],fala:VIDEO_FALAS[i]||''})),
+    ...ROTEIROS.filter(r=>!VIDEO_IDEIAS.some(x=>x[1]===r.t)).map(r=>({tipo:tipoDe(r),titulo:r.t,gancho:r.gancho,roteiro:r.cenas.join('\n'),cta:r.cta,fala:`"${r.gancho}" … depois fale cada passo do roteiro com as suas palavras e feche com: "${r.cta}"`}))]; }
+function vFillModelo(){ const s=$('#kModelo'), M=vModelos(); s.innerHTML='<option value="">— escolher uma ideia —</option>'+Object.entries(VTIPOS).map(([k,n])=>`<optgroup label="${n}">`+M.map((m,i)=>m.tipo===k?`<option value="${i}">${esc(m.titulo)}</option>`:'').join('')+'</optgroup>').join('');
+  s.onchange=()=>{ if(s.value==='') return; const m=M[+s.value]; $('#kTit').value=m.titulo; $('#kTipo').value=m.tipo; $('#kGancho').value=m.gancho; $('#kRot').value=m.roteiro; $('#kCta').value=m.cta; $('#kFala').value=m.fala; }; }
+/* dia de gravação */
+function vProx(){ const H=vHoje(); return vVideos().filter(v=>v.grava&&v.grava>=H&&vEtapa(v)==='gravar').map(v=>v.grava).sort()[0]||H; }
+function vDiaRender(){
+  if(!vDia) vDia=vProx(); $('#vDData').value=vDia;
+  const vs=vVideos().filter(v=>v.grava===vDia).sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+  if(!vs.length){ $('#vDiaList').innerHTML=`<div class="vpessoa"><h3>${vbr(vDia)}</h3><p class="muted" style="margin:0">Nenhum vídeo para gravar neste dia.</p></div>`; return; }
+  const g={}; vs.forEach(v=>(g[v.barbeiro||'']=g[v.barbeiro||'']||[]).push(v));
+  $('#vDiaList').innerHTML=`<p class="muted" style="margin:0">${vbr(vDia)}: ${vs.length} vídeo(s) com ${Object.keys(g).length} barbeiro(s)</p>`+Object.entries(g).map(([b,l])=>`<div class="vpessoa"><h3>👤 ${esc(vBarb(b))}<a class="btn vzap sm" href="#" data-zapdia="${esc(b)}" target="_blank" rel="noopener">${l.length===1?'Mandar o roteiro':'Mandar os '+l.length+' roteiros'} no WhatsApp</a></h3><ol>${l.map(v=>`<li><a href="#" data-ed="${esc(v.id)}"><strong>${esc(v.titulo)}</strong></a> <span class="muted">· ${esc(VTIPOS[v.tipoVideo]||'')} · posta ${vbr(v.data)}${vEtapa(v)!=='gravar'?' · '+esc((VETAPAS.find(x=>x[0]===vEtapa(v))||[])[1]||''):''}</span>${v.gancho?`<br><span class="muted">🎬 ${esc(v.gancho)}</span>`:''}${v.fala?`<br><span class="muted">💬 ${esc(v.fala)}</span>`:''}</li>`).join('')}</ol><button class="btn sm" data-gravou="${esc(b)}">Marcar como gravados → Editar</button></div>`).join('');
+}
+$('#vDiaList').onclick=e=>{ const z=e.target.closest('[data-zapdia]'), ed=e.target.closest('[data-ed]'), g=e.target.closest('[data-gravou]');
+  if(z){ const b=z.dataset.zapdia; const l=vVideos().filter(v=>v.grava===vDia&&(v.barbeiro||'')===b); const nome=(S.barbeiros.find(x=>x.id===b)||{}).nome; z.href=vZap(b,`Fala${nome?', '+nome:''}! Gravação ${vbr(vDia)}: ${l.length} vídeo(s).\n\n`+l.map((v,i)=>`${i+1}) `+vTexto(v)).join('\n\n———\n\n')); }
+  if(ed){ e.preventDefault(); vAbrir(ed.dataset.ed); }
+  if(g){ vVideos().filter(v=>v.grava===vDia&&(v.barbeiro||'')===g.dataset.gravou&&vEtapa(v)==='gravar').forEach(v=>vSetEtapa(v,'editar')); save(); vDiaRender(); toast('Foram para Editar'); } };
+$('#vDData').onchange=e=>{ vDia=e.target.value||vHoje(); vDiaRender(); };
+$('#vDPrev').onclick=()=>{ vDia=vAdd(vDia,-1); vDiaRender(); }; $('#vDNext').onclick=()=>{ vDia=vAdd(vDia,1); vDiaRender(); }; $('#vDProx').onclick=()=>{ vDia=vProx(); vDiaRender(); };
+
+/* barbeiros */
+function vBarbRender(){
+  if(!S.barbeiros.length) S.barbeiros=[{id:uid(),nome:'',zap:''},{id:uid(),nome:'',zap:''},{id:uid(),nome:'',zap:''}];
+  $('#vBarbList').innerHTML=S.barbeiros.map(b=>`<div class="vbr" data-b="${esc(b.id)}"><input type="text" placeholder="Nome do barbeiro" value="${esc(b.nome)}" data-k="nome" aria-label="Nome"><input type="text" placeholder="WhatsApp com DDD" inputmode="tel" value="${esc(b.zap)}" data-k="zap" aria-label="WhatsApp"><button class="btn danger sm" data-rm="${esc(b.id)}">Remover</button></div>`).join('');
+}
+$('#vBarbList').oninput=e=>{ const r=e.target.closest('[data-b]'); if(!r) return; const b=S.barbeiros.find(x=>x.id===r.dataset.b); b[e.target.dataset.k]=e.target.value; save(); };
+$('#vBarbList').onclick=async e=>{ const rm=e.target.closest('[data-rm]'); if(!rm) return; if(await ask('Remover este barbeiro? Os vídeos dele ficam sem barbeiro.','Remover')){ S.barbeiros=S.barbeiros.filter(b=>b.id!==rm.dataset.rm); save(); vBarbRender(); } };
+$('#vAddBarb').onclick=()=>{ S.barbeiros.push({id:uid(),nome:'',zap:''}); vBarbRender(); };
+
+renderVideos();
+</script>
+</body>
+</html>
+
+</body></html>
