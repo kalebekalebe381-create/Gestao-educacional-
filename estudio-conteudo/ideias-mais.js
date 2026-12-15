@@ -8,19 +8,19 @@
   }
   f('O Festival de Prêmios tá rolando!', '"Tá valendo! O Festival de Prêmios começou."',
     ['Barbeiro animado de frente pra câmera.', 'Mostra os prêmios em cima da bancada.', 'Fala como participa em uma frase.', 'Aponta pro link da bio.'],
-    'Tá valendo! O Festival de Prêmios da Inova já começou. Tem [prêmio 1], [prêmio 2] e muito mais. Pra participar é só [regra]. Corre que vai até [data].',
-    'O Festival de Prêmios tá rolando! Como participar: [regra]. Vai até [data].');
+    'Tá valendo! O Festival de Prêmios da Inova já começou. Tem moto elétrica, cafeteira, brindes, procedimentos e muito mais. Pra participar é só fazer a partir de R$ 200 em serviços aqui na Inova. Corre que vai até [data].',
+    'O Festival de Prêmios tá rolando! Como participar: a partir de R$ 200 em serviços aqui na Inova você já concorre. Vai até [data].');
   f('Como participar em 15 segundos', '"Quer ganhar? Presta atenção que é rapidinho."',
     ['Texto na tela: 1, 2, 3.', 'Barbeiro mostra cada passo com a mão.', 'Prêmio aparece no final.'],
     'Pra participar do Festival é simples: um, [passo 1]. Dois, [passo 2]. Três, [passo 3]. Pronto, já tá concorrendo.',
     'Três passos e você já tá concorrendo. Salva pra não esquecer.');
   f('Prêmio do dia', '"Olha o que você pode levar pra casa."',
     ['Close do prêmio girando na mão.', 'Barbeiro fala o que é.', 'Lembra como participa.'],
-    'Esse aqui é um dos prêmios do Festival: [prêmio]. Quer levar? É só [regra]. Amanhã eu mostro outro.',
+    'Esse aqui é um dos prêmios do Festival: [prêmio]. Quer levar? É só fazer a partir de R$ 200 em serviços aqui na Inova. Amanhã eu mostro outro.',
     'Prêmio do dia no Festival de Prêmios Inova. Qual você quer ganhar?');
   f('Unboxing dos prêmios', '"Chegaram os prêmios do Festival!"',
     ['Caixa fechada na bancada.', 'Abrindo devagar.', 'Cada prêmio aparecendo.', 'Equipe reagindo.'],
-    'Chegou a caixa dos prêmios do Festival. Olha isso: [prêmio 1]… [prêmio 2]… Quem vai levar?',
+    'Chegou a caixa dos prêmios do Festival. Olha isso: a moto elétrica… a cafeteira… Quem vai levar?',
     'Os prêmios chegaram. Bora participar?');
   f('Cliente participando', '"Ele já tá concorrendo. E você?"',
     ['Cliente na cadeira mostrando o cupom/ponto (com autorização).', 'Barbeiro explica rapidinho.', 'Cliente fala qual prêmio quer.'],
@@ -40,7 +40,7 @@
     'Marca o amigo que vem com você no Festival.');
   f('Faltam X dias pra acabar', '"Atenção: o Festival tá acabando."',
     ['Número grande na tela.', 'Prêmios na bancada.', 'Barbeiro chama com urgência.'],
-    'Faltam só [X] dias pro Festival de Prêmios acabar. Se você ainda não tá participando, é agora. [regra].',
+    'Faltam só [X] dias pro Festival de Prêmios acabar. Se você ainda não tá participando, é agora: a partir de R$ 200 em serviços aqui na Inova você já concorre.',
     'Últimos dias do Festival de Prêmios. Não fica de fora.');
   f('Bastidores: separando os prêmios', '"Olha a gente separando os prêmios."',
     ['Mesa com os prêmios.', 'Equipe organizando e embalando.', 'Laço, sacola, etiqueta.'],
@@ -78,10 +78,10 @@
   ];
 
   grupo('Festival (stories)').textos = [
-    'O Festival de Prêmios tá rolando! Como participar: [regra].',
+    'O Festival de Prêmios tá rolando! Como participar: a partir de R$ 200 em serviços aqui na Inova você já concorre.',
     'Prêmio do dia: [prêmio]. Quer levar?',
     'Faltam [X] dias pro fim do Festival.',
-    'Enquete: qual prêmio você quer? [prêmio 1] ou [prêmio 2]',
+    'Enquete: qual prêmio você quer? moto elétrica ou cafeteira',
     'Caixinha: tem dúvida sobre o Festival? Pergunta aqui.',
     'Quantos cupons você já tem? (slider)',
     'Sorteio dia [data] às [hora]. Ativa o lembrete.',
