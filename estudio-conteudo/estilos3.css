@@ -27,3 +27,13 @@
 .zap-box .btn{margin-top:10px}
 .dia-lista{gap:8px;flex-wrap:wrap}
 .zap-b{flex:none}
+.barb-card{margin-top:12px}
+.barb-linha{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}
+.barb-nome{width:84px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barb-barra{flex:1;height:10px;background:#eef2f0;border-radius:6px;display:flex;overflow:hidden}
+.barb-barra i{display:block;height:100%;background:var(--verde)}
+.barb-barra i.pend{background:var(--ouro)}
+.barb-num{width:40px;text-align:right;font-size:13px;color:var(--suave);font-weight:600}
+.subf{margin-top:-4px}
+.subf button{font-size:12.5px;padding:6px 11px}
+.capa-txt{font-weight:800;letter-spacing:.02em;color:var(--verde)}
