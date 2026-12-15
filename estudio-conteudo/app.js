@@ -553,7 +553,7 @@
     var g = B.find(function (x) { return x.tipo === storyTipo; }) || B[0];
     return '<h3 id="bancoStories">Banco de stories</h3><div class="sub">Textos prontos pra copiar e postar. Na caixinha, você mesmo pode responder as perguntas da lista.</div>' +
       '<div class="filtros">' + B.map(function (x) { return '<button data-stipo="' + esc(x.tipo) + '" class="' + (x.tipo === g.tipo ? 'ativo' : '') + '">' + esc(x.tipo) + '</button>'; }).join('') + '</div>' +
-      g.textos.map(function (t, n) { return '<div class="card story-item"><span>' + esc(t) + '</span><button class="btn peq" data-stxt="' + n + '">Copiar</button></div>'; }).join('');
+      g.textos.map(function (t, n) { return '<div class="card story-item"><span>' + esc(t) + '</span><div class="story-bts"><button class="btn peq" data-stxt="' + n + '">Copiar</button>' + (g.reels ? '<button class="btn peq" data-sreel="' + n + '">Virar reels</button>' : '') + '</div></div>'; }).join('');
   }
 
   function telaEventos() {
@@ -740,6 +740,25 @@
     $$('[data-scopia]', r).forEach(function (el) { el.onclick = function () { var q = STORIES.find(function (x) { return String(x.dow) === el.dataset.scopia; }); copiar(q.ex); }; });
     $$('[data-stipo]', r).forEach(function (el) { el.onclick = function () { storyTipo = el.dataset.stipo; render(); var b = $('#bancoStories'); if (b) b.scrollIntoView(); }; });
     $$('[data-stxt]', r).forEach(function (el) { el.onclick = function () { var g = (window.STORY_BANCO || []).find(function (x) { return x.tipo === storyTipo; }); if (g) copiar(g.textos[+el.dataset.stxt]); }; });
+    $$('[data-sreel]', r).forEach(function (el) {
+      el.onclick = function () {
+        var g = (window.STORY_BANCO || []).find(function (x) { return x.tipo === storyTipo; }); if (!g) return;
+        var t = g.textos[+el.dataset.sreel], pergunta = /\?$/.test(t.trim());
+        var curto = t.length > 60 ? t.slice(0, 57).trim() + '...' : t;
+        var ideia = pergunta ? {
+          id: 'st', cat: 'camera', titulo: 'Reels: ' + curto, duracao: '15 a 30s', rosto: true,
+          gancho: '"' + t + '"', cenas: ['Texto na tela com a pergunta (como se fosse da caixinha).', 'Barbeiro lê a pergunta em voz alta.', 'Responde em 2 ou 3 frases, olhando pra câmera.', 'Fecha chamando pra mandar mais perguntas.'],
+          fala: 'Me perguntaram: "' + t + '" [Responda em 2 ou 3 frases, simples e direto.] Tem outra dúvida? Manda aqui que eu respondo.',
+          legenda: t + ' Respondido! Manda sua dúvida nos comentários.', dica: 'Grave várias respostas no mesmo dia. Use a função de responder com vídeo se a pergunta veio de comentário.'
+        } : {
+          id: 'st', cat: 'servico', titulo: 'Dica rápida: ' + curto, duracao: '10 a 15s', rosto: true,
+          gancho: '"' + t + '"', cenas: ['Barbeiro de frente, já falando a dica (sem "oi, tudo bem").', 'Mostra o produto, o gesto ou o jeito certo.', 'Fecha apontando pra legenda.'],
+          fala: t + ' Salva essa dica e manda pra quem precisa.',
+          legenda: t + ' Salva essa dica.', dica: 'Vídeo bem curto, uma dica só. Dá pra gravar várias no mesmo dia com barbeiros diferentes.'
+        };
+        var p = criarPost('', ideia, ''); salvar(); aviso('Foi pro Quadro como reels'); folhaPost(p.id);
+      };
+    });
     on('#sAnt', function () { storySeg = somaDias(storySeg, -7); render(); });
     on('#sProx', function () { storySeg = somaDias(storySeg, 7); render(); });
     on('#sHoje', function () { storySeg = ''; render(); });
