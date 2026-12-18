@@ -681,7 +681,7 @@
       '<div class="filtros">' + chips.map(function (c) { return '<button data-cat="' + c[0] + '" class="' + (filtroIdeia.cat === c[0] ? 'ativo' : '') + '">' + c[1] + '</button>'; }).join('') +
       '<select id="iMais" class="mais-sel' + (emMais ? ' ativo' : '') + '"><option value="">Mais…</option>' + mais.map(function (c) { return '<option value="' + c[0] + '"' + (filtroIdeia.cat === c[0] ? ' selected' : '') + '>' + esc(c[1]) + '</option>'; }).join('') + '</select></div>' +
       (filtroIdeia.cat === 'didat' ? '<div class="filtros subf">' + [['', 'Tudo'], ['rapida', 'Dica rápida'], ['trat', 'Tratamento'], ['corte', 'Corte'], ['barba', 'Barba'], ['cliente', 'Pro cliente']].map(function (c) { return '<button data-sub="' + c[0] + '" class="' + ((filtroIdeia.sub || '') === c[0] ? 'ativo' : '') + '">' + c[1] + '</button>'; }).join('') + '</div>' : '') +
-      (lista.length ? lista.map(cardIdeia).join('') : '<div class="vazio">Nenhuma ideia encontrada.</div>') +
+      (lista.length ? '<div class="lista-ideias">' + lista.map(cardIdeia).join('') + '</div>' : '<div class="vazio">Nenhuma ideia encontrada.</div>') +
       (tot > lista.length ? '<button class="btn" id="iMaisIdeias">Ver mais (' + (tot - lista.length) + ')</button>' : '') +
       '<button class="link" id="iNova">+ Cadastrar minha ideia</button>';
     var cats = [['', 'Todas'], ['didat', 'Didático (tudo)'], ['novas', 'Ainda não usadas'], ['fav', 'Favoritas'], ['minhas', 'Minhas ideias'], ['semrosto', 'Sem rosto']].concat(Object.keys(window.CATEGORIAS).filter(function (k) { return k !== 'evento'; }).map(function (k) { return [k, window.CATEGORIAS[k].nome]; }));
