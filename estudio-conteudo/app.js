@@ -37,6 +37,18 @@
     try { localStorage.setItem(CHAVE, JSON.stringify(D)); } catch (e) {}
   }
   garanteMulher();
+  // posts ainda não gravados recebem o roteiro revisado (se você não editou o roteiro)
+  (function () {
+    var banco = {}; (window.BANCO_IDEIAS || []).forEach(function (i) { banco[i.id] = i; });
+    var mudou = 0;
+    (D.posts || []).forEach(function (p) {
+      var i = p.ideia, b = i && banco[i.origem];
+      if (!b || i.mexido || i.revisao === 2 || ['planejado', 'enviado'].indexOf(p.status) < 0 || i.titulo !== b.titulo) return;
+      ['gancho', 'cenas', 'fala', 'legenda', 'edicao'].forEach(function (k) { if (b[k] !== undefined) i[k] = b[k]; });
+      i.revisao = 2; mudou = 1;
+    });
+    if (mudou) localStorage.setItem(CHAVE, JSON.stringify(D));
+  })();
   function ehMulher() { var c = cli(); return c.tipo === 'mulher'; }
   function prof(pl) { return ehMulher() ? (pl ? 'profissionais' : 'profissional') : (pl ? 'barbeiros' : 'barbeiro'); }
   function trocaTermos(root) {
@@ -110,6 +122,59 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function aviso(t) { var a = $('#aviso'); a.textContent = t; a.classList.add('mostra'); clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.classList.remove('mostra'); }, 2200); }
+  var PADRAO_CAMPOS = [
+    ['nomeTela', 'Nome na tela', 'Use {nome} pro nome de quem gravou'],
+    ['fonte', 'Fonte', ''],
+    ['legenda', 'Legenda (texto falado na tela)', ''],
+    ['cores', 'Cores', ''],
+    ['capa', 'Capa do reels', ''],
+    ['musica', 'Música', ''],
+    ['final', 'Final do vídeo', ''],
+    ['formato', 'Formato e cortes', ''],
+    ['whatsEditor', 'WhatsApp de quem edita', 'Ex.: 61 99999-9999']
+  ];
+  function padraoBase() {
+    var m = ehMulher(), marca = m ? 'Inova Mulher' : 'Inova Barbearia';
+    return {
+      nomeTela: '{nome} · ' + marca,
+      fonte: 'Inter SemiBold em tudo (títulos e capa em Inter Bold). Nunca misturar com outra fonte.',
+      legenda: 'Minimalista: 2 a 4 palavras por vez, sem ponto final. Cinza claro #C4C4C4 ou branco, sem caixa, sem emoji e sem efeito. No terço de baixo, acima da legenda do Instagram.',
+      cores: m ? 'Vinho, rosé, branco e preto do Inova Mulher. Nada de outras cores.' : 'Preto, branco, cinza e azul-turquesa da Inova. Nada de outras cores.',
+      capa: 'Frame bonito do próprio vídeo + título de 2 a 4 palavras em Inter Bold branco, centralizado. Logo pequeno no canto de baixo.',
+      musica: 'Áudio em alta do Instagram ou trilha da biblioteca da empresa (ex.: Good For You). Quando tiver fala, música bem baixa.',
+      final: 'Últimos 2 segundos: logo ' + marca + ' + "Agenda pelo link da bio".',
+      formato: 'Vertical 9:16, 1080x1920, 30 fps. Começa direto no gancho (sem "oi, tudo bem"), corta pausas e respiros, punch-in leve pra esconder os cortes.',
+      whatsEditor: ''
+    };
+  }
+  function padrao() {
+    D.padrao = D.padrao || {}; var b = padraoBase(), s = D.padrao[cli().id] || {};
+    Object.keys(s).forEach(function (k) { if (s[k] !== undefined && s[k] !== '') b[k] = s[k]; });
+    return b;
+  }
+  function nomeNaTela(nome) { return padrao().nomeTela.replace(/\{nome\}/g, nome || '[nome]'); }
+  function edicaoDe(i) {
+    var E = window.EDICAO_CAT || {}, c = (i.cat || '').replace(/^m_/, '');
+    var alias = { cabelo: 'servico', unhas: 'servico', olhar: 'servico', pele: 'servico', dica: 'dicas', bastidor: 'bastidores', viral: 'trend' };
+    return i.edicao || E[i.cat] || E[c] || E[alias[c]] || E.camera || '';
+  }
+  function textoPadrao() {
+    var P = padrao(), t = '*PADRÃO DE EDIÇÃO · ' + (ehMulher() ? 'INOVA MULHER' : 'INOVA BARBEARIA') + '*\n';
+    PADRAO_CAMPOS.forEach(function (c) { if (c[0] !== 'whatsEditor' && P[c[0]]) t += '\n*' + c[1] + ':* ' + (c[0] === 'nomeTela' ? nomeNaTela('[nome]') : P[c[0]]); });
+    return t + '\n';
+  }
+  function textoEditor(p) {
+    var i = p.ideia, b = equipe().find(function (e) { return e.id === p.barbeiro; });
+    var t = '*EDIÇÃO DE REELS*\n*' + i.titulo + '*\n\n';
+    if (b) t += 'Nome na tela: ' + nomeNaTela(b.nome) + '\n';
+    t += 'Duração: ' + (i.duracao || '15 a 30s') + '\nTexto da capa: ' + capaDe(i) + '\n';
+    t += '\n*Edição deste vídeo*\n' + edicaoDe(i) + '\n';
+    t += '\n*Começo (primeiros 3 segundos)*\n' + (i.gancho || '') + '\n';
+    if (i.cenas && i.cenas.length) { t += '\n*Ordem das cenas*\n'; i.cenas.forEach(function (c, n) { t += (n + 1) + '. ' + c + '\n'; }); }
+    if (i.fala) t += '\n*Fala*\n' + i.fala + '\n';
+    if (i.legenda) t += '\n*Legenda do post*\n' + i.legenda + '\n';
+    return t + '\n' + textoPadrao();
+  }
   function cat(c) { return window.CATEGORIAS[c] || { nome: c, cor: '#888' }; }
   function copiar(t) {
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { aviso('Copiado!'); }, function () { prompt('Copie:', t); });
@@ -117,7 +182,7 @@
   }
   function statusNome(s) { var x = STATUS.find(function (y) { return y[0] === s; }); return x ? x[1] : s; }
   function postsDoDia(dia) { return posts().filter(function (p) { return p.data === dia; }).sort(function (a, b) { return (a.hora || '').localeCompare(b.hora || ''); }); }
-  function copiaIdeia(i) { return JSON.parse(JSON.stringify({ origem: i.id, cat: i.cat, titulo: i.titulo, duracao: i.duracao, rosto: i.rosto, gancho: i.gancho, cenas: i.cenas || [], fala: i.fala, anotacao: i.anotacao || '', legenda: i.legenda, dica: i.dica })); }
+  function copiaIdeia(i) { return JSON.parse(JSON.stringify({ origem: i.id, cat: i.cat, titulo: i.titulo, duracao: i.duracao, rosto: i.rosto, gancho: i.gancho, cenas: i.cenas || [], fala: i.fala, anotacao: i.anotacao || '', legenda: i.legenda, dica: i.dica, edicao: i.edicao || '' })); }
 
   // ---------- sugestão automática ----------
   function usos(id) { return posts().filter(function (p) { return p.ideia.origem === id; }).length; }
@@ -375,6 +440,7 @@
     if (i.fala) h += '<div class="rot-tit">Fala</div><p>' + esc(i.fala) + '</p>';
     if (i.legenda) h += '<div class="rot-tit">Legenda</div><p>' + esc(i.legenda) + '</p>';
     if (i.dica) h += '<div class="rot-tit">Dica de gravação</div><p>' + esc(i.dica) + '</p>';
+    if (!i.pauta) { var P = padrao(); h += '<div class="rot-tit">Edição</div><p>' + esc(edicaoDe(i)) + '</p><div class="padrao-mini"><b>Padrão:</b> ' + esc(P.fonte.split('.')[0]) + ' · legenda de 2 a 4 palavras · ' + esc(P.cores.split('.')[0]) + ' · nome na tela "' + esc(nomeNaTela('Nome')) + '"</div>'; }
     if (i.busca) h += '<a class="btn insta" target="_blank" rel="noopener" href="https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(i.busca) + '">Ver exemplos no Instagram</a><div class="mini" style="text-align:center;margin-top:6px">Busca: ' + esc(i.busca) + '</div>';
     return h + '</div>';
   }
@@ -403,6 +469,7 @@
       '<div class="linha-btns"><div style="flex:1"><label>Dia da gravação</label><input type="date" id="fGravData" value="' + (p.dataGravacao || p.data) + '"></div><div style="flex:1"><label>Hora</label><input type="time" id="fGravHora" value="' + (p.horaGravacao || '') + '"></div></div>' +
       '<button class="btn whats" id="fWhats">Mandar roteiro no WhatsApp</button>' +
       '<button class="btn ouro" id="fGravar">Modo gravação (cenas e teleprompter)</button>' +
+      '<button class="btn" id="fEditor">Mandar pra edição no WhatsApp</button>' +
       blocoRoteiro(p.ideia) +
       '<label>Observação pro barbeiro</label><textarea id="fNotas" placeholder="Ex.: chegar 10 min antes, usar camisa preta">' + esc(p.notas) + '</textarea>' +
       '<div class="linha-btns"><button class="btn" id="fLeg">Copiar legenda</button><button class="btn" id="fRot">Copiar roteiro</button></div>' +
@@ -416,6 +483,7 @@
         $('#fWhats', r).onclick = function () { guarda(); abrirWhats(p); folhaPost(id); };
         $('#fLeg', r).onclick = function () { copiar(p.ideia.legenda || ''); };
         $('#fGravar', r).onclick = function () { guarda(); fecharFolha(); modoGravacao(p.ideia, p); };
+        $('#fEditor', r).onclick = function () { guarda(); abrirUrlWhats(padrao().whatsEditor, textoEditor(p)); };
         $('#fRot', r).onclick = function () { guarda(); copiar(textoRoteiro(p)); };
         $('#fTrocar', r).onclick = function () {
           var nova = sugerir(p.ideia.cat, [p.ideia.origem]); if (!nova) return;
@@ -481,7 +549,7 @@
           var t = $('#eTit', r).value.trim(); if (!t) { aviso('Coloque um título'); return; }
           i.titulo = t; i.cat = $('#eCat', r).value; i.duracao = $('#eDur', r).value; i.rosto = $('#eRosto', r).value === '1';
           i.gancho = $('#eGan', r).value; i.cenas = $('#eCenas', r).value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
-          i.fala = $('#eFala', r).value; i.legenda = $('#eLeg', r).value; i.dica = $('#eDica', r).value;
+          i.fala = $('#eFala', r).value; i.legenda = $('#eLeg', r).value; i.dica = $('#eDica', r).value; i.mexido = 1;
           if (i.rascunho && (i.gancho.trim() || i.cenas.length || i.fala.trim())) delete i.rascunho;
           if (pronto) pronto(); else fecharFolha();
         };
@@ -778,6 +846,9 @@
       '<label>Posts por dia</label><select id="mPpd">' + [1, 2, 3].map(function (n) { return '<option' + (n === (c.postsPorDia || 2) ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select>' +
       '<button class="btn" id="mNovoCli">Adicionar outro cliente</button></div>' +
       '<button class="btn" id="mEventos">Eventos (festival, cursos, workshops)</button>' +
+      '<h3>Padrão de edição</h3><div class="card"><div class="sub" style="margin:0 0 6px">Vale pra todos os vídeos ' + (ehMulher() ? 'do Inova Mulher' : 'da barbearia') + '. Aparece em cada roteiro e vai junto quando você manda pra edição.</div>' +
+      PADRAO_CAMPOS.map(function (c) { var v = padrao()[c[0]]; return '<label>' + c[1] + '</label>' + (c[0] === 'whatsEditor' || c[0] === 'nomeTela' ? '<input data-pad="' + c[0] + '" value="' + esc(v) + '" placeholder="' + esc(c[2]) + '">' : '<textarea data-pad="' + c[0] + '" rows="2">' + esc(v) + '</textarea>') + (c[0] === 'nomeTela' ? '<div class="mini">' + esc(c[2]) + '. Fica assim: ' + esc(nomeNaTela('Luckas')) + '</div>' : ''); }).join('') +
+      '<div class="linha-btns"><button class="btn" id="padCopiar">Copiar padrão</button><button class="btn whats" id="padZap">Mandar pra edição</button></div><button class="btn peq" id="padVolta" style="margin-top:6px">Voltar ao padrão original</button></div>' +
       '<h3>Equipe (' + equipe().length + ')</h3>' + blocoBarbeiros() + equipe().map(function (e) { return '<div class="card dia-lista" data-membro="' + e.id + '"><span><b>' + esc(e.nome) + '</b>' + (e.especialidade ? ' · ' + esc(e.especialidade) : '') + '</span><span class="sub" style="margin:0">' + (function () { var st = statsBarb(e.id); return st.feitos + ' vídeo' + (st.feitos === 1 ? '' : 's') + (st.ultimo ? ' · último ' + dataCurta(st.ultimo) : ''); })() + ' · ' + (e.whats ? 'WhatsApp ok' : 'sem WhatsApp') + '</span>' + (function () { var n = pendentesDe(e.id).length; return '<button class="btn whats peq zap-b" data-zapb="' + e.id + '">' + (n ? 'Mandar ' + n + ' roteiro' + (n > 1 ? 's' : '') : 'WhatsApp') + '</button>'; })() + '</div>'; }).join('') +
       '<button class="btn ouro" id="mNovoMembro">Cadastrar ' + prof() + '</button>' +
       '<h3>Ideias escondidas</h3><div class="card">' + (D.escondidas.length ? D.escondidas.length + ' ideia(s) escondida(s). <button class="btn peq" id="mVoltar">Mostrar de novo</button>' : 'Nenhuma.') + '</div>' +
@@ -982,6 +1053,10 @@
     on('#voltaHoje', function () { verCal = false; render(); window.scrollTo(0, 0); });
     on('#qBarb', function () { verBarb = !verBarb; render(); });
     on('#mEventos', function () { ir('eventos'); });
+    $$('[data-pad]', r).forEach(function (el) { el.onchange = function () { D.padrao = D.padrao || {}; var o = D.padrao[cli().id] = D.padrao[cli().id] || {}; o[el.dataset.pad] = el.value.trim(); salvar(); if (el.dataset.pad === 'nomeTela') render(); }; });
+    on('#padCopiar', function () { copiar(textoPadrao()); });
+    on('#padZap', function () { abrirUrlWhats(padrao().whatsEditor, textoPadrao()); });
+    on('#padVolta', function () { if (D.padrao) D.padrao[cli().id] = {}; salvar(); render(); aviso('Padrão original de volta'); });
     on('#voltaAjustes', function () { ir('mais'); });
     on('#iMaisIdeias', function () { ideiaLimite += 25; render(); });
     var im = $('#iMais'); if (im) im.onchange = function () { filtroIdeia.cat = im.value; filtroIdeia.sub = ''; ideiaLimite = 25; render(); };
