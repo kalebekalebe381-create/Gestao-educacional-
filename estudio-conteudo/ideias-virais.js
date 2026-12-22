@@ -6,9 +6,10 @@
   C.m_viral = { nome: 'Instagram', cor: '#e0563b' };
   var DICA = 'Use um áudio que esteja em alta no Reels na semana (veja em "Usar áudio" nos reels que aparecem pra você). Grave em pé, luz de frente, e corte tudo que não for engraçado. Mostre cliente só com autorização.';
   var n = 0;
+  var BUSCA = ["trend será barbearia", "eu acho chique homem barbearia", "corte 2016 vs 2026 barbearia", "estalo antes e depois barbearia", "asmr degradê barbearia", "reação cliente espelho barbearia", "corte feito em casa barbeiro conserta", "lista de natal barbeiro humor", "referência do cliente barbeiro humor", "faz o que você achar melhor barbeiro", "tira só um dedinho barbeiro", "responde rápido barbeiro", "duelo de barbeiros", "barbeiro narrando futebol", "corte com ia barbearia trend", "expectativa realidade barbearia natal", "cliente que não conversa barbeiro humor", "pai e filho corte barbearia", "ano novo corte novo barbearia", "tipos de barbeiro humor", "trend será salão de beleza", "eu acho chique mulher salão", "corte com ia chanel salão", "revelação da cor cabelo reação", "estalo antes e depois cabelo salão", "sobrancelha 2016 vs 2026", "lista de natal manicure humor", "trend das cores unhas amigas", "expectativa realidade cabelo festa", "penteados rápidos réveillon", "faz o que achar melhor cabeleireira", "mãe e filha salão de beleza", "asmr lavatório salão", "responde rápido cabeleireira", "unhas réveillon", "tipos de cliente salão de beleza humor"];
   function v(pub, titulo, dur, gancho, cenas, fala, legenda, rosto) {
     n++;
-    I.push({ id: 'v' + String(n).padStart(3, '0'), publico: pub || undefined, cat: pub ? 'm_viral' : 'viral', titulo: titulo, duracao: dur, rosto: rosto !== false, gancho: gancho, cenas: cenas, fala: fala, legenda: legenda, dica: DICA });
+    I.push({ busca: BUSCA[n - 1], id: 'v' + String(n).padStart(3, '0'), publico: pub || undefined, cat: pub ? 'm_viral' : 'viral', titulo: titulo, duracao: dur, rosto: rosto !== false, gancho: gancho, cenas: cenas, fala: fala, legenda: legenda, dica: DICA });
   }
   var B = '', M = 'mulher';
 

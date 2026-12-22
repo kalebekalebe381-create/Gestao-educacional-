@@ -375,6 +375,7 @@
     if (i.fala) h += '<div class="rot-tit">Fala</div><p>' + esc(i.fala) + '</p>';
     if (i.legenda) h += '<div class="rot-tit">Legenda</div><p>' + esc(i.legenda) + '</p>';
     if (i.dica) h += '<div class="rot-tit">Dica de gravação</div><p>' + esc(i.dica) + '</p>';
+    if (i.busca) h += '<a class="btn insta" target="_blank" rel="noopener" href="https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(i.busca) + '">Ver exemplos no Instagram</a><div class="mini" style="text-align:center;margin-top:6px">Busca: ' + esc(i.busca) + '</div>';
     return h + '</div>';
   }
 
