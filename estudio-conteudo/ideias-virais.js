@@ -2,8 +2,8 @@
 // Ideias próprias, só inspiradas no formato da trend. Áudio: use o que estiver em alta no Reels na hora de postar.
 (function () {
   var I = window.BANCO_IDEIAS, C = window.CATEGORIAS;
-  C.viral = { nome: 'Em alta (humor e trends)', cor: '#e0563b' };
-  C.m_viral = { nome: 'Em alta (humor e trends)', cor: '#e0563b' };
+  C.viral = { nome: 'Instagram', cor: '#e0563b' };
+  C.m_viral = { nome: 'Instagram', cor: '#e0563b' };
   var DICA = 'Use um áudio que esteja em alta no Reels na semana (veja em "Usar áudio" nos reels que aparecem pra você). Grave em pé, luz de frente, e corte tudo que não for engraçado. Mostre cliente só com autorização.';
   var n = 0;
   function v(pub, titulo, dur, gancho, cenas, fala, legenda, rosto) {

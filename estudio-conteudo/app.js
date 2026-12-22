@@ -671,8 +671,8 @@
     else if (filtroIdeia.cat) lista = lista.filter(function (i) { return i.cat === filtroIdeia.cat; });
     if (filtroIdeia.busca) { var b = filtroIdeia.busca.toLowerCase(); lista = lista.filter(function (i) { return (i.titulo + ' ' + i.gancho + ' ' + i.fala).toLowerCase().indexOf(b) >= 0; }); }
     var tot = lista.length; lista = lista.slice(0, ideiaLimite);
-    var chips = (ehMulher() ? [['', 'Todas'], ['m_viral', 'Em alta'], ['m_dica', 'Dica rápida'], ['m_cabelo', 'Cabelo'], ['m_unhas', 'Unhas'], ['m_olhar', 'Olhar'], ['m_pele', 'Pele'], ['m_festival', 'Festival'], ['m_trend', 'Humor'], ['novas', 'Não usadas']]
-      : [['', 'Todas'], ['viral', 'Em alta'], ['didat', 'Dicas'], ['festival', 'Festival'], ['natal', 'Natal'], ['trend', 'Trend'], ['novas', 'Não usadas']]).filter(function (c) { return !c[0] || c[0] === 'didat' || c[0] === 'novas' || window.CATEGORIAS[c[0]]; });
+    var chips = (ehMulher() ? [['', 'Todas'], ['m_viral', 'Instagram'], ['m_dica', 'Dica rápida'], ['m_cabelo', 'Cabelo'], ['m_unhas', 'Unhas'], ['m_olhar', 'Olhar'], ['m_pele', 'Pele'], ['m_festival', 'Festival'], ['m_trend', 'Humor'], ['novas', 'Não usadas']]
+      : [['', 'Todas'], ['viral', 'Instagram'], ['didat', 'Dicas'], ['festival', 'Festival'], ['natal', 'Natal'], ['trend', 'Trend'], ['novas', 'Não usadas']]).filter(function (c) { return !c[0] || c[0] === 'didat' || c[0] === 'novas' || window.CATEGORIAS[c[0]]; });
     var usadas = {}; todasIdeias().forEach(function (i) { usadas[i.cat] = 1; });
     var mais = [['fav', 'Favoritas'], ['minhas', 'Minhas ideias'], ['semrosto', 'Sem rosto']].concat(Object.keys(usadas).filter(function (k) { return k !== 'evento' && window.CATEGORIAS[k] && !chips.some(function (c) { return c[0] === k; }); }).map(function (k) { return [k, window.CATEGORIAS[k].nome]; }));
     var emMais = mais.some(function (c) { return c[0] === filtroIdeia.cat; });
