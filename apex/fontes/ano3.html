@@ -1,0 +1,42 @@
+<meta charset=utf8><link rel=stylesheet href=base.css><style>html,body,#st{width:1080px;height:100vh}.t{position:absolute;left:0;right:0;text-align:center}canvas{position:absolute;left:0;top:0;width:1080px;height:100vh}
+.g{-webkit-background-clip:text!important;color:transparent}</style><body><div id=st></div><script src=common.js></script><script src=fxano.js></script><script>(async()=>{
+await Promise.all(['100px A','100px B','600 30px M','600 30px S'].map(f=>document.fonts.load(f,'FELIZ 2027')));
+const q=new URLSearchParams(location.search),v=+q.get('v'),w=q.get('c')=='b',H=innerHeight,s=H>1500,W=1080,L='#B5F23A',G='#174E35';
+const R=(n=>()=>(n=(n*16807)%2147483647)/2147483647)(91);
+// montanha facetada: pico, base, meia largura, cores claras/escuras
+let gid=0,defs='';const lg=(a,b,y1,y2)=>{const i='g'+gid++;defs+=`<linearGradient id=${i} gradientUnits=userSpaceOnUse x1=0 x2=0 y1=${y1} y2=${y2}><stop offset=0 stop-color="${a}"/><stop offset=1 stop-color="${b}"/></linearGradient>`;return `url(#${i})`};
+const mt=(x,y,l,r,b,cl,cd,cap)=>{const h=b-y,A=lg(cl[0],cl[1],y,b),D=lg(cd[0],cd[1],y,b);
+ const rid=[[x,y],[x-h*.012,y+h*.13],[x+h*.05,y+h*.3],[x+h*.0,y+h*.5],[x+h*.075,y+h*.72],[x+h*.03,b]];
+ let o=`<polygon points="${rid.join(' ')} ${x-l},${b}" fill="${A}"/><polygon points="${rid.join(' ')} ${x+r},${b}" fill="${D}"/>`;
+ o+=`<polygon points="${x-l*.32},${y+h*.32} ${x-h*.012},${y+h*.13} ${x+h*.05},${y+h*.3} ${x-l*.18},${y+h*.56}" fill="#fff" opacity="${w?(cl==dk[0]?.06:.16):.05}"/><polygon points="${x+r*.3},${y+h*.3} ${x+r*.62},${y+h*.62} ${x+h*.075},${y+h*.72} ${x+h*.05},${y+h*.3}" fill="#000" opacity="${w?.035:.12}"/>`;
+ if(cap){const k=cap,ly=y+k,p=k/h;o+=`<polygon points="${x},${y} ${x-l*p},${ly} ${x-l*p*.45},${ly-k*.16} ${x-h*.006},${ly+k*.16} " fill="${L}"/><polygon points="${x},${y} ${x+r*p},${ly} ${x+r*p*.45},${ly-k*.2} ${x-h*.006},${ly+k*.16}" fill="#8fcb22"/>`}return o};
+const bg=(cx,cy)=>w?`radial-gradient(900px 800px at ${cx}px ${cy}px,#fff 0,#fbfaf4 45%,#eef1e8 100%)`:`radial-gradient(900px 800px at ${cx}px ${cy}px,#23704e 0,#134230 45%,#071710 100%)`;
+const gold=w?'linear-gradient(180deg,#a87525 12%,#e6c060 48%,#9a6718 86%)':'linear-gradient(180deg,#c4923f 10%,#f6e09a 48%,#bd8433 88%)';
+const num=(top,fs)=>`<div class="t g n" style="top:${top}px;font:${fs}px/1.1 A;letter-spacing:-.012em;background:${gold};filter:drop-shadow(0 ${w?6:9}px ${w?10:15}px ${w?'#5a3e0c40':'#000a'})">2027</div>`;
+const fel=(top,fs=112,c=w?G:'#fff')=>`<div class=t style="top:${top}px;font:${fs}px/1 B;letter-spacing:.36em;text-indent:.36em;color:${c}">FELIZ</div>`;
+const msg=(top,t,c)=>`<div class=t style="top:${top}px;font:600 37px/1.4 M;color:${c}">${t}</div>`;
+const logo=(top,c,f=48)=>`<div class=t style="top:${top}px;display:flex;justify-content:center">${LK(f,c)}</div>`;
+const gr=`<svg class=a width=1080 height=${H} style="opacity:${w?.16:.3};mix-blend-mode:${w?'multiply':'overlay'}"><filter id=n><feTurbulence type=fractalNoise baseFrequency=.85 numOctaves=2 /><feColorMatrix type=saturate values=0 /></filter><rect width=1080 height=${H} filter=url(#n) /></svg>`;
+const svg=m=>`<svg class=a width=1080 height=${H} viewBox="0 0 1080 ${H}"><defs>DEFS</defs>${m}</svg>`;
+const far=w?[['#dbe7dc','#eef2ea'],['#cfdfd2','#e8eee5']]:[['#22694a','#0e3324'],['#1a553b','#0c2b1e']],mid=w?[['#a9c9b3','#dfeade'],['#8fb79d','#d0e0d2']]:[['#2b7a55','#0c2c1f'],['#1d5d41','#081d14']],dk=w?[['#2a7a55','#174E35'],['#1c5f42','#0f3b28']]:[['#2f8a60','#0e3a28'],['#1c6043','#08231a']];
+const o=s?285:0,st=document.querySelector('#st');let h='',F=null;
+if(v==1){const P=300+(s?330:0);
+ h=`<div class=a style="inset:0;background:${bg(540,P)}"></div><canvas id=fx></canvas>`+svg(mt(120,P+230,420,420,H,far[0],far[1])+mt(965,P+190,420,420,H,far[0],far[1])+mt(540,P,650,650,H,w?[['#a9c9b3','#f3f5ee'][0],'#f3f5ee']:mid[0],w?['#8fb79d','#e9eee5']:mid[1],120))
+ +(w?`<div class=a style="inset:0;background:radial-gradient(560px 300px at 540px ${P+470}px,#fffc,#fff0)"></div>`:'')+fel(P+208)+num(P+296,374)+msg(P+728,'Que o seu escritório suba<br>mais alto neste ano.',w?G:'#f6e7b9')+logo(P+890,w?G:'#fff');
+ F={dark:!w,b:[[540,P-42,s?245:225,36,7],[148,P-(s?270:60),s?190:125,24,21],[932,P-(s?330:110),s?210:145,24,33]],c:60,ch:P+200,seed:9}}
+if(v==2){const Y=(s?250:0),B=790+Y;let ray='';for(let i=0;i<72;i++){const a=i/72*Math.PI*2,r1=430,r2=i%2?500:i%6==0?660:560;ray+=`<line x1=${540+Math.cos(a)*r1} y1=${560+Y+Math.sin(a)*r1} x2=${540+Math.cos(a)*r2} y2=${560+Y+Math.sin(a)*r2} stroke="${w?'#c79a3c':'#e3bd62'}" stroke-width=${i%6==0?4:2.4} stroke-linecap=round opacity=${i%2?.55:.9} />`}
+ h=`<div class=a style="inset:0;background:${bg(540,560+Y)}"></div>`+svg(`<circle cx=540 cy=${560+Y} r=402 fill="${w?'#fff6da':'#f0d98a'}" fill-opacity="${w?1:.13}" stroke="${w?'#c79a3c':'#e3bd62'}" stroke-width=4 />${ray}`)
+ +fel(270+Y,104)+num(372+Y,400)+svg(mt(110,B-60,420,460,H,mid[0],mid[1])+mt(985,B-100,460,420,H,mid[0],mid[1])+mt(540,B-70,760,760,H+60,dk[0],dk[1],78))
+ +msg(1000+Y+(s?150:0),'Um novo ano começa.<br>O próximo pico também.','#fff')+logo(1175+Y+(s?150:0),'#fff')}
+if(v==3){const Y=s?300:0;
+ h=`<div class=a style="inset:0;background:${bg(540,460+Y)}"></div><canvas id=fx></canvas>`+svg(mt(90,900+Y,460,480,H,mid[0],mid[1])+mt(1000,860+Y,480,440,H,mid[0],mid[1])+mt(540,800+Y,760,760,H+60,dk[0],dk[1],92))+fel(118+Y,112)+msg(1010+Y+(s?150:0),'Que cada passo deste ano<br>leve você mais alto.','#fff')+logo(1180+Y+(s?150:0),'#fff')}
+st.innerHTML=(h+gr).replaceAll('DEFS',defs);if(F)fx(F);
+if(v==3){const Y=s?300:0,c=document.querySelector('#fx');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);
+ const m=document.createElement('canvas');m.width=W;m.height=600;const y=m.getContext('2d',{willReadFrequently:true});y.font='396px A';y.textAlign='center';y.fillText('2027',540,460);const d=y.getImageData(0,0,W,600).data,In=(a,b)=>a>=0&&b>=0&&a<W&&b<600&&d[((b|0)*W+(a|0))*4+3]>128;
+ const C=w?['#e0b850','#c08e2e','#a06f1b','#8a5c12']:['#fff6d0','#f5dd90','#e0b558','#bd8935'];const ox=0,oy=215+Y;
+ // faíscas saindo da borda
+ x.lineCap='round';for(let i=0;i<60000;i++){const a=R()*W,b=R()*600;if(!In(a,b))continue;const e=[[7,0],[-7,0],[0,7],[0,-7]].find(k=>!In(a+k[0],b+k[1]));if(!e||R()>.2)continue;const an=Math.atan2(e[1],e[0])+(R()-.5)*1.5,l=10+Math.pow(R(),3)*62;const X=a+ox,Z=b+oy,E=[X+Math.cos(an)*l,Z+Math.sin(an)*l+l*.1];const g=x.createLinearGradient(X,Z,...E);g.addColorStop(0,C[1]+'cc');g.addColorStop(1,C[2]+'22');x.strokeStyle=g;x.lineWidth=1.3;x.beginPath();x.moveTo(X,Z);x.lineTo(...E);x.stroke();x.fillStyle=C[R()*3|0];x.beginPath();x.arc(...E,1+R()*2,0,7);x.fill()}
+ x.globalAlpha=w?.5:.35;x.fillStyle=w?'#c9973a':'#b98a35';x.font='396px A';x.textAlign='center';x.fillText('2027',540,460+oy);x.globalAlpha=1;x.shadowColor=w?'#b9842a50':'#f3c65a';x.shadowBlur=w?3:9;
+ for(let i=0;i<52000;i++){const a=R()*W,b=R()*600;if(!In(a,b))continue;const ed=!In(a+9,b)||!In(a-9,b)||!In(a,b+9)||!In(a,b-9);const z=ed?1.6+R()*2.6:.8+R()*2.4;x.globalAlpha=ed?1:.55+R()*.45;x.fillStyle=C[Math.min(3,(R()*4)|0)];x.beginPath();x.arc(a+ox,b+oy,z,0,7);x.fill()}
+ x.globalAlpha=1;x.shadowBlur=0;for(let i=0;i<150;i++){x.globalAlpha=.3+R()*.6;x.fillStyle=C[R()*4|0];x.beginPath();x.arc(R()*W,R()*(830+Y),.8+R()*2.6,0,7);x.fill()}}
+document.body.dataset.ok=1})()</script>
